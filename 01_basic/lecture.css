@@ -122,3 +122,13 @@ ul.plain,ol.steps{list-style:none;margin:0;padding:0}
 .vsc-row.on .vsc-path{color:#E8F4FF}
 .vsc-side{margin-left:auto;color:#9A9A9A;font-size:18px;white-space:nowrap}
 .vsc-note{display:block;text-align:right;margin:14px 48px 0;font-family:var(--f-ui);font-size:16px;color:#8B949E}
+
+@media print{
+  @page{size:1280px 960px;margin:0}
+  html,body{height:auto;overflow:visible;display:block;padding:0;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .bar{display:none !important}
+  .viewport,.frame,.stage{display:block;position:static;width:auto !important;height:auto !important;max-width:none;max-height:none;overflow:visible;transform:none !important;left:auto !important;top:auto !important;border-radius:0;box-shadow:none;aspect-ratio:auto}
+  .slide{display:flex !important;position:relative;inset:auto;width:1280px;height:960px;break-after:page;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .slide:last-of-type{break-after:auto;page-break-after:auto}
+  .slide.on{animation:none}
+}

@@ -1,0 +1,321 @@
+<title>특강 GitHub Desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="lecture.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F7F9FC; --cover:#F4F8FF; --grid:#E4EBF5; --card:#FFFFFF; --card-hi:#E5F6F3;
+  --teal:#0F766E; --teal-l:#0F766E; --teal-ink:#fff; --yel:#C2410C; --yel-c:#C2410C; --blue:#1D4ED8;
+  --white:#142033; --off:#1E293B; --gray:#475569; --muted:#64748B; --sub:#334155;
+  --chrome:#E7EDF5; --chrome-fg:#334155;
+}
+body{background:var(--chrome)}
+.frame{box-shadow:0 16px 40px rgba(30,50,80,.12)}
+.frame:fullscreen{background:#F7F9FC}
+.card{border:1px solid #E2E8F0;box-shadow:0 8px 22px rgba(20,40,80,.05)}
+.y{color:#C2410C}
+.editor{background:#fff;border:1px solid #E2E8F0}
+.editor .tab{background:#F1F5F9;border-bottom:1px solid #E2E8F0;color:#334155}
+.editor pre{color:#1E293B}
+.bar button,.bar a{background:#fff;color:#1E293B;border:1px solid #D5DEEA}
+.bar button:hover,.bar a:hover{background:#F8FAFC}
+.dotsnav button{background:#C5D0E0}
+.talk{gap:20px}
+.rail{display:flex;gap:8px;flex:none}
+.rail b{font-size:14px;font-weight:700;color:#475569;background:#E8EEF6;border-radius:999px;padding:7px 14px}
+.rail b.on{background:#F5C518;color:#111}
+.chip{background:#E8EEF6;color:#1E293B;border-radius:999px;padding:10px 18px}
+.chip.on{background:#F5C518;color:#111}
+.say{margin:0;font-size:44px;font-weight:900;line-height:1.25;letter-spacing:-.02em}
+.subl{margin:0;font-size:22px;line-height:1.5;color:var(--sub)}
+.talk .foot{color:#64748B}
+.steps li{align-items:flex-start}
+.steps li .body{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:6px}
+.flow .flow-step{appearance:none;text-align:left;font:inherit;color:inherit;cursor:pointer;opacity:.28;transform:none}
+.flow .flow-step.is-on{opacity:1;transform:none;background:#fff;box-shadow:0 8px 22px rgba(20,40,80,.05)}
+.flow .flow-step.is-now{background:var(--card-hi);box-shadow:0 0 0 3px var(--teal)}
+.mail-shot{margin:4px 0 0;align-self:flex-start;width:min(820px,100%);background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:12px 16px 14px;box-shadow:0 8px 22px rgba(20,40,80,.06)}
+.mail-shot span{display:block;margin-bottom:8px;font-size:15px;font-weight:700;color:#64748B}
+.mail-shot img{display:block;width:100%;height:auto;max-height:250px;object-fit:contain;object-position:left center}
+</style>
+
+<div class="viewport">
+<div class="frame" id="frame">
+<div class="stage" id="stage">
+
+<!-- 1 -->
+<section class="slide cover" aria-label="표지">
+  <div style="font-size:18px;font-weight:700"><span style="color:var(--blue)">AI 리빠나 Academy</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--sub)">특강</span></div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:28px">
+    <div style="font-size:28px;font-weight:700;color:var(--sub)">오늘은 버튼만으로</div>
+    <div style="font-size:92px;font-weight:900;color:var(--yel-c);line-height:1.02;letter-spacing:-.03em">GitHub Desktop</div>
+    <div style="font-size:32px;font-weight:700;color:var(--off);margin-top:8px">내 소스를 공유하고, 버전을 남깁니다</div>
+  </div>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;gap:10px;font-size:18px;font-weight:700">
+      <span class="chip">계정</span>
+      <span class="chip">설치</span>
+      <span class="chip">커밋</span>
+      <span class="chip on">올리기</span>
+    </div>
+    <p style="margin:0;font-size:20px;color:var(--sub);line-height:1.5">Git이 이미 들어 있습니다. 따로 설치하거나 명령어를 외우지 않습니다.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide talk flow" aria-label="네 단계">
+  <div class="rail" id="stepRail"><b>1 계정</b><b>2 설치</b><b>3 커밋</b><b>4 올리기</b></div>
+  <h2 class="say">이 네 단계만<br>따라오시면 됩니다</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px">
+    <button type="button" class="card flow-step" style="padding:28px 22px"><b class="y" style="font-size:18px">1</b><p style="margin:12px 0 0;font-size:26px;font-weight:700">계정</p><p class="g" style="margin:8px 0 0;font-size:16px">github.com 가입</p></button>
+    <button type="button" class="card flow-step" style="padding:28px 22px"><b class="y" style="font-size:18px">2</b><p style="margin:12px 0 0;font-size:26px;font-weight:700">설치</p><p class="g" style="margin:8px 0 0;font-size:16px">Desktop 로그인</p></button>
+    <button type="button" class="card flow-step" style="padding:28px 22px"><b class="y" style="font-size:18px">3</b><p style="margin:12px 0 0;font-size:26px;font-weight:700">커밋</p><p class="g" style="margin:8px 0 0;font-size:16px">내 컴퓨터에 세이브</p></button>
+    <button type="button" class="card flow-step" style="padding:28px 22px"><b class="y" style="font-size:18px">4</b><p style="margin:12px 0 0;font-size:26px;font-weight:700">올리기</p><p class="g" style="margin:8px 0 0;font-size:16px">GitHub에 업로드</p></button>
+  </div>
+  <div class="foot">특강 · GitHub Desktop</div>
+</section>
+
+<!-- 3 -->
+<section class="slide talk" aria-label="계정">
+  <div class="rail"><b class="on">1 계정</b><b>2 설치</b><b>3 커밋</b><b>4 올리기</b></div>
+  <h2 class="say">github.com 에서 Sign up</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+    <ol class="steps" style="gap:16px;font-size:22px">
+      <li><span class="num">1</span>오른쪽 위 <b class="y">Sign up</b></li>
+      <li><span class="num">2</span>이메일 · 비밀번호 · 사용자 이름</li>
+      <li><span class="num">3</span>메일로 온 인증 코드</li>
+      <li><span class="num">4</span>가입한 <b class="y">이메일</b>을 메모</li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card" style="padding:22px 24px;font-size:20px;line-height:1.5"><b class="y">계정이 있어야 올립니다</b><p class="g" style="margin:8px 0 0;font-size:17px">로그인과 저장소 만들기가 이 계정입니다.</p></div>
+      <div class="card" style="padding:22px 24px;font-size:20px;line-height:1.5"><b class="y">이메일이 이름표입니다</b><p class="g" style="margin:8px 0 0;font-size:17px">커밋 작성자가 이 주소로 계정에 연결됩니다. 주소가 다르면 내 커밋이 계정에 붙지 않습니다.</p></div>
+    </div>
+  </div>
+  <figure class="mail-shot">
+    <span>메일로 온 인증 코드</span>
+    <img src="img/github-launch-code.png" alt="GitHub 가입 메일. Your GitHub launch code, 코드 요청됨, 8자리 숫자와 코드 복사 버튼">
+  </figure>
+  <div class="foot">특강 · GitHub Desktop</div>
+</section>
+
+<!-- 4 -->
+<section class="slide talk" aria-label="설치">
+  <div class="rail"><b>1 계정</b><b class="on">2 설치</b><b>3 커밋</b><b>4 올리기</b></div>
+  <h2 class="say">Desktop 설치 후 로그인</h2>
+  <ol class="steps" style="gap:18px;font-size:24px">
+    <li><span class="num">1</span><span class="body"><span><b class="code y">desktop.github.com</b> → Download</span><span class="g" style="font-size:18px">옵션 없이 설치되고, 끝나면 프로그램이 열립니다.</span></span></li>
+    <li><span class="num">2</span><b>Sign in to GitHub.com</b></li>
+    <li><span class="num">3</span>브라우저에서 방금 만든 계정으로 승인</li>
+    <li><span class="num">4</span>이메일이 가입 주소와 같으면 <b class="y">Finish</b></li>
+  </ol>
+  <div class="foot">특강 · GitHub Desktop</div>
+</section>
+
+<!-- 5 -->
+<section class="slide talk" aria-label="폴더 연결">
+  <div class="rail"><b>1 계정</b><b>2 설치</b><b class="on">3 커밋</b><b>4 올리기</b></div>
+  <h2 class="say">챗봇 폴더를 저장소로 엽니다</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card" style="padding:24px 26px">
+      <b class="y" style="font-size:22px">이미 파일이 있는 폴더</b>
+      <p style="margin:14px 0 0;font-size:20px;line-height:1.55"><b>File → Add local repository</b><br>프로젝트 폴더를 고릅니다.</p>
+      <p class="g" style="margin:12px 0 0;font-size:18px;line-height:1.5">저장소가 아니면 안내가 나옵니다.<br><b class="y">create a repository</b>를 누릅니다.</p>
+    </div>
+    <div class="card" style="padding:24px 26px;background:var(--card-hi)">
+      <b class="t" style="font-size:22px">빈 폴더에서 새로</b>
+      <p style="margin:14px 0 0;font-size:20px;line-height:1.55"><b>File → New repository</b><br>이름 <b class="code">myproject</b></p>
+      <p class="g" style="margin:12px 0 0;font-size:18px;line-height:1.5">Local path를 정하고<br><b>Create repository</b></p>
+    </div>
+  </div>
+  <div class="foot">특강 · GitHub Desktop</div>
+</section>
+
+<!-- 6 -->
+<section class="slide talk" aria-label="gitignore">
+  <div class="rail"><b>1 계정</b><b>2 설치</b><b class="on">3 커밋</b><b>4 올리기</b></div>
+  <h2 class="say">커밋 전에 .gitignore</h2>
+  <p class="subl">여기 적힌 파일은 Changes에 나타나지 않습니다.</p>
+  <div style="display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start">
+    <div class="editor"><div class="tab"><b>≡</b>.gitignore</div>
+<pre style="font-size:22px;line-height:1.7">.venv/
+.env
+__pycache__/</pre></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card" style="padding:16px 22px;font-size:18px;line-height:1.45"><b class="code y">.venv/</b> <span class="g">가상환경. 용량이 크고, requirements.txt로 다시 만듭니다.</span></div>
+      <div class="card" style="padding:16px 22px;font-size:18px;line-height:1.45;background:var(--card-hi)"><b class="code y">.env</b> <span class="g">API 키가 들어 있습니다.</span></div>
+      <div class="card" style="padding:16px 22px;font-size:18px;line-height:1.45"><b class="code y">__pycache__/</b> <span class="g">파이썬이 만드는 임시 파일입니다.</span></div>
+    </div>
+  </div>
+  <div class="foot">특강 · GitHub Desktop</div>
+</section>
+
+<!-- 7 -->
+<section class="slide talk" aria-label="첫 커밋">
+  <div class="rail"><b>1 계정</b><b>2 설치</b><b class="on">3 커밋</b><b>4 올리기</b></div>
+  <h2 class="say">Changes에서 첫 커밋</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+    <ol class="steps" style="gap:16px;font-size:22px">
+      <li><span class="num">1</span>왼쪽 <b class="y">Changes</b></li>
+      <li><span class="num">2</span><span class="body">올릴 파일만 체크<span class="g" style="font-size:16px">app.py · requirements.txt 는 체크, .env 는 해제</span></span></li>
+      <li><span class="num">3</span>Summary <b class="code y">챗봇 화면 추가</b></li>
+      <li><span class="num">4</span><b>Commit to main</b></li>
+    </ol>
+    <div class="card" style="padding:28px 30px;font-size:22px;line-height:1.55"><b class="y">main</b><p style="margin:12px 0 0">기본 작업 줄기의 이름입니다.<br>지금은 기본 위치에 저장한다고 보면 됩니다.</p></div>
+  </div>
+  <div class="foot">특강 · GitHub Desktop</div>
+</section>
+
+<!-- 8 -->
+<section class="slide talk" aria-label="Publish">
+  <div class="rail"><b>1 계정</b><b>2 설치</b><b>3 커밋</b><b class="on">4 올리기</b></div>
+  <h2 class="say">처음 한 번은 Publish repository</h2>
+  <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px">
+    <ol class="steps" style="gap:16px;font-size:22px">
+      <li><span class="num">1</span>위쪽 <b class="y">Publish repository</b></li>
+      <li><span class="num">2</span>Name은 폴더 이름 그대로</li>
+      <li><span class="num">3</span><span class="body"><b>Keep this code private</b><span class="g" style="font-size:17px;line-height:1.45">체크는 나만 보는 비공개, 해제는 공개입니다.<br>기본값은 체크입니다. 포트폴리오면 해제하고, 연습이면 그대로 둡니다.</span></span></li>
+      <li><span class="num">4</span><b>Publish repository</b></li>
+    </ol>
+    <div style="background:#fff;color:#1F2328;border:1px solid #E2E8F0;box-shadow:0 8px 22px rgba(20,40,80,.08);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px">
+      <b style="font-size:20px">Publish repository</b>
+      <div class="code" style="border:2px solid var(--yel);border-radius:8px;padding:8px 12px">myproject</div>
+      <div style="background:#FFF8E1;border:2px solid var(--yel);border-radius:8px;padding:8px 12px;font-size:16px">☑ Keep this code private</div>
+      <span style="align-self:flex-end;background:#1F883D;color:#fff;border-radius:8px;padding:8px 14px;font-weight:700">Publish repository</span>
+    </div>
+  </div>
+  <div class="foot">특강 · GitHub Desktop</div>
+</section>
+
+<!-- 9 -->
+<section class="slide talk" aria-label="매일 세 번">
+  <div class="rail"><b>1 계정</b><b>2 설치</b><b>3 커밋</b><b class="on">4 올리기</b></div>
+  <h2 class="say">다음부터는 이 세 번</h2>
+  <p class="subl">Publish는 처음 한 번입니다.</p>
+  <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch">
+    <div class="card" style="padding:32px 18px;text-align:center"><b style="font-size:28px">저장</b><p class="g" style="margin:10px 0 0">Ctrl + S</p></div>
+    <span class="arrow">›</span>
+    <div class="card" style="padding:32px 18px;text-align:center"><b style="font-size:28px">Commit to main</b><p class="g" style="margin:10px 0 0">한 줄 메모와 함께 세이브</p></div>
+    <span class="arrow">›</span>
+    <div class="card" style="padding:32px 18px;text-align:center;background:var(--card-hi);box-shadow:0 0 0 3px var(--teal)"><b class="t" style="font-size:28px">Push origin</b><p class="g" style="margin:10px 0 0">GitHub에 업로드</p></div>
+  </div>
+  <p class="y" style="margin:0;font-size:26px;font-weight:700">저장, 커밋, 푸시. 이 세 번이 습관이 되면 됩니다.</p>
+  <div class="foot">특강 · GitHub Desktop</div>
+</section>
+
+<!-- 10 -->
+<section class="slide talk" aria-label="History">
+  <div class="rail"><b>1 계정</b><b>2 설치</b><b>3 커밋</b><b class="on">4 올리기</b></div>
+  <h2 class="say">한 줄이 세이브 포인트입니다</h2>
+  <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:22px">
+    <div class="editor" style="font-family:var(--f-ui)">
+      <div class="tab">HISTORY</div>
+      <div style="color:#1E293B;font-size:18px">
+        <div style="padding:14px 18px;background:#DBEAFE">챗봇 제목 변경<span style="display:block;color:#1D4ED8;font-size:14px">방금</span></div>
+        <div style="padding:14px 18px">입력 검사 추가<span style="display:block;color:#64748B;font-size:14px">어제</span></div>
+        <div style="padding:14px 18px">챗봇 화면 추가<span style="display:block;color:#64748B;font-size:14px">첫 커밋 · 맨 아래</span></div>
+      </div>
+    </div>
+    <div class="card" style="padding:28px 26px;font-size:22px;line-height:1.55"><b class="y">Fetch origin</b><p style="margin:14px 0 0">다른 컴퓨터나 GitHub 웹에서 올린 내용이 있으면, 이 버튼으로 받아 옵니다.</p></div>
+  </div>
+  <div class="foot">특강 · GitHub Desktop</div>
+</section>
+
+<!-- 11 -->
+<section class="slide" aria-label="마무리" style="justify-content:center;gap:28px">
+  <div style="font-size:18px;font-weight:700;color:var(--teal-l)">특강 끝</div>
+  <h2 class="say">저장 → 커밋 → 푸시</h2>
+  <p class="subl">계정, 설치, 커밋, 올리기. 이 네 단계면 내 소스가 GitHub에 있습니다.</p>
+  <div class="foot">특강 · GitHub Desktop</div>
+</section>
+
+</div>
+</div>
+</div>
+
+<nav class="bar" aria-label="슬라이드 이동">
+  <a href="index.html" aria-label="목차로">H</a>
+  <button type="button" id="prev" aria-label="이전 슬라이드">◀ 이전</button>
+  <span class="count" id="count" aria-live="polite">1 / 11</span>
+  <button type="button" id="next" aria-label="다음 슬라이드">다음 ▶</button>
+  <div class="dotsnav" id="dots"></div>
+  <span class="hint">← → 방향키 · H 목차 · F 전체화면</span>
+  <button type="button" id="fs">전체화면</button>
+</nav>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage'), frame=document.getElementById('frame');
+  const count=document.getElementById('count'), dots=document.getElementById('dots');
+  const flowSlide=document.querySelector('.flow');
+  const flowSteps=flowSlide?[...flowSlide.querySelectorAll('.flow-step')]:[];
+  const railSteps=flowSlide?[...flowSlide.querySelectorAll('#stepRail b')]:[];
+  let i=0, flowIdx=-1;
+  function paintFlow(){
+    flowSteps.forEach((el,k)=>{
+      el.classList.toggle('is-on',flowIdx>=0&&k<=flowIdx);
+      el.classList.toggle('is-now',k===flowIdx);
+    });
+    railSteps.forEach((el,k)=>el.classList.toggle('on',k===flowIdx));
+  }
+  flowSteps.forEach((el,k)=>el.addEventListener('click',()=>{flowIdx=k;paintFlow()}));
+  slides.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+'번 슬라이드');b.onclick=()=>go(k);dots.appendChild(b)});
+  function go(n){
+    const next=Math.max(0,Math.min(slides.length-1,n));
+    if(flowSlide&&slides[next]===flowSlide&&next!==i){
+      flowIdx=next>i?-1:flowSteps.length-1;
+      paintFlow();
+    }
+    i=next;
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    [...dots.children].forEach((d,k)=>d.setAttribute('aria-current',String(k===i)));
+    count.textContent=(i+1)+' / '+slides.length;
+    try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+  }
+  function forward(){
+    if(flowSlide&&slides[i]===flowSlide&&flowIdx<flowSteps.length-1){flowIdx++;paintFlow();return}
+    go(i+1);
+  }
+  function back(){
+    if(flowSlide&&slides[i]===flowSlide&&flowIdx>-1){flowIdx--;paintFlow();return}
+    go(i-1);
+  }
+  function fit(){
+    const fs=document.fullscreenElement===frame;
+    if(fs){frame.style.width='';frame.style.height=''}
+    else{
+      const vp=frame.parentElement.getBoundingClientRect();
+      const W=stage.offsetWidth, H=stage.offsetHeight;
+      const box=Math.min(vp.width/W,vp.height/H);
+      frame.style.width=(W*box)+'px';
+      frame.style.height=(H*box)+'px';
+    }
+    const r=frame.getBoundingClientRect();
+    const W=stage.offsetWidth, H=stage.offsetHeight;
+    const sc=Math.min(r.width/W,r.height/H);
+    stage.style.transform='scale('+sc+')';
+    stage.style.left=((r.width-W*sc)/2)+'px';
+    stage.style.top=((r.height-H*sc)/2)+'px';
+  }
+  function toggleFs(){
+    if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen().catch(()=>{})}
+    else if(frame.requestFullscreen){frame.requestFullscreen().catch(()=>{})}
+  }
+  document.getElementById('prev').onclick=()=>back();
+  document.getElementById('next').onclick=()=>forward();
+  document.getElementById('fs').onclick=toggleFs;
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();forward()}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();back()}
+    else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='f'||e.key==='F')toggleFs();
+  });
+  new ResizeObserver(fit).observe(frame.parentElement);
+  window.addEventListener('resize',fit);
+  document.addEventListener('fullscreenchange',fit);
+  const m=/^#s(\d+)$/.exec(location.hash||'');
+  go(m?parseInt(m[1],10)-1:0); fit();
+})();
+</script>
