@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 서비스 개발 기초</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+:root{
+  --bg:#0F1B2D; --card:#1E2E47; --teal:#14B8A6; --teal-l:#5EEAD4; --yel:#FACC15;
+  --white:#FFFFFF; --gray:#94A3B8; --line:#334866;
+  --f:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:var(--f)}
+main{max-width:880px;margin:0 auto;padding:72px 28px}
+p.kicker{margin:0;color:var(--teal-l);font-weight:700;letter-spacing:.04em}
+h1{margin:12px 0 8px;font-size:48px;font-weight:900;letter-spacing:-.02em}
+.sub{margin:0 0 40px;color:var(--gray);font-size:18px}
+nav{display:flex;flex-direction:column;gap:16px}
+a.lec{display:flex;align-items:center;gap:22px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px}
+a.lec:hover{border-color:var(--teal);box-shadow:0 0 0 3px rgba(20,184,166,.25)}
+a.lec:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.num{flex:none;background:var(--yel);color:#111;font-weight:900;border-radius:12px;padding:10px 16px;font-size:18px}
+.lec b{display:block;font-size:24px}
+.lec span{display:block;margin-top:6px;color:var(--gray);font-size:16px}
+.go{margin-left:auto;color:var(--teal-l);font-size:28px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">AI 서비스 개발</p>
+  <h1>기초 강의</h1>
+  <p class="sub">슬라이드를 눌러 해당 강의로 이동합니다.</p>
+  <nav>
+    <a class="lec" href="1강_개발환경구축_4단계.html">
+      <span class="num">1강</span>
+      <div><b>개발환경 구축</b><span>VS Code · Python · 가상환경 · hello world</span></div>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+    <a class="lec" href="2강_라이브러리설치_첫웹화면.html">
+      <span class="num">2강</span>
+      <div><b>라이브러리 설치와 첫 웹 화면</b><span>pip · requirements.txt · Streamlit · 웹 화면</span></div>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+    <a class="lec" href="3강_AI개발에필요한Python.html">
+      <span class="num">3강</span>
+      <div><b>AI 개발에 필요한 Python</b><span>자료형 · 조건·반복 · 함수 · 클래스·모듈</span></div>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+  </nav>
+  <p class="sub" style="margin:36px 0 16px">별도 강의</p>
+  <nav>
+    <a class="lec" href="별도_Git_GitHub_처음쓰는법.html">
+      <span class="num">별도</span>
+      <div><b>Git/GitHub 처음 쓰는 법</b><span>설치 · add · commit · push</span></div>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+  </nav>
+</main>
+</body>
+</html>

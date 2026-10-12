@@ -1,0 +1,417 @@
+<title>AI 서비스 개발 기초 2강</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="lecture.css">
+
+<div class="viewport">
+<div class="frame" id="frame">
+<div class="stage" id="stage">
+
+<!-- 1 cover -->
+<section class="slide cover" aria-label="표지">
+  <div style="font-size:18px;font-weight:700"><span style="color:var(--blue)">01.기초 | 2강</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--sub)">라이브러리 설치와 첫 웹 화면</span></div>
+  <div style="display:flex;justify-content:space-between;flex:1">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;gap:16px;margin-top:2px"><span class="badge" style="background:var(--yel-c);color:#111">기초 2강</span><span class="badge" style="border:2px solid var(--off);color:var(--off)">짧은 코드</span></div>
+      <div style="font-size:92px;font-weight:900;color:var(--yel-c);line-height:1.02;letter-spacing:-.03em;margin-top:18px">라이브러리<br>설치</div>
+      <div style="font-size:34px;font-weight:700;color:var(--sub);margin-top:10px">하고 <span style="color:var(--off)">웹 화면</span>을 브라우저에 띄웁니다</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:auto;font-size:16px;font-weight:700">
+        <span style="background:#232A36;border-radius:999px;padding:9px 18px">라이브러리</span><span style="color:var(--blue)">›</span>
+        <span style="background:#232A36;border-radius:999px;padding:9px 18px">requirements.txt</span><span style="color:var(--blue)">›</span>
+        <span style="background:#232A36;border-radius:999px;padding:9px 18px">Streamlit</span><span style="color:var(--blue)">›</span>
+        <span style="background:var(--yel-c);color:#111;border-radius:999px;padding:9px 18px">웹 화면</span>
+      </div>
+    </div>
+    <div style="position:relative;width:440px">
+      <div class="browser" style="position:absolute;right:0;top:8px;width:420px">
+        <div class="bbar"><div class="dots"><i style="background:#FF6B6B"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i></div><span class="url">localhost:8501</span></div>
+        <div class="page" style="padding:22px 26px 28px"><b style="font-size:26px;line-height:1.3">안녕하세요, 리빠나입니다</b><span style="font-size:15px">파이썬만으로 만든 첫 웹 화면입니다</span></div>
+      </div>
+      <div class="code" style="position:absolute;right:0;bottom:6px;width:440px;background:#1B1F27;border:1px solid #3A404B;border-radius:10px;padding:16px 22px;font-size:18px;line-height:1.5;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.5)">
+        <span style="color:var(--yel-c);font-weight:700">(.venv)</span> <span style="color:#8A919C">&gt; streamlit run app.py</span><br><span style="color:#8A919C">Local URL:</span> <span style="color:#9FD88A;font-weight:700">http://localhost:8501</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 flow -->
+<section class="slide flow" aria-label="전체 흐름">
+  <div class="hd"><span class="pill">FLOW</span><h2>기초 2강 전체 흐름</h2></div>
+  <div class="flow-row">
+    <div class="card flow-step" style="padding:26px 24px;height:330px;display:flex;flex-direction:column"><b class="t" style="font-size:15px">STEP 1</b><h3 style="font-size:27px;margin:12px 0 0;line-height:1.3">라이브러리<br>알기</h3><ul class="g" style="margin:auto 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.9"><li>라이브러리란?</li><li>핵심 라이브러리 지도</li></ul></div>
+    <span class="arrow flow-arrow">›</span>
+    <div class="card flow-step" style="padding:26px 24px;height:330px;display:flex;flex-direction:column"><b class="t" style="font-size:15px">STEP 2</b><h3 style="font-size:27px;margin:12px 0 0;line-height:1.3">한 번에<br>설치하기</h3><ul class="g" style="margin:auto 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.9"><li>requirements.txt</li><li>pip install -r</li></ul></div>
+    <span class="arrow flow-arrow">›</span>
+    <div class="card flow-step" style="padding:26px 24px;height:330px;display:flex;flex-direction:column"><b class="t" style="font-size:15px">STEP 3</b><h3 style="font-size:27px;margin:12px 0 0;line-height:1.3">Streamlit<br>첫 화면</h3><ul class="g" style="margin:auto 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.9"><li>app.py 코드 3줄</li><li>streamlit run</li></ul></div>
+    <span class="arrow flow-arrow">›</span>
+    <div class="card flow-step" style="padding:26px 24px;height:330px;display:flex;flex-direction:column"><b class="t" style="font-size:15px">STEP 4</b><h3 style="font-size:27px;margin:12px 0 0;line-height:1.3">웹 화면<br>띄우기</h3><ul class="g" style="margin:auto 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.9"><li>제목과 문장</li><li>브라우저에서 확인</li></ul></div>
+  </div>
+  <p class="y" style="margin:0;font-size:20px;font-weight:700">오늘 끝나면, 라이브러리를 설치하고 간단한 웹 화면을 띄울 수 있습니다</p>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 3 ready: venv on -->
+<section class="slide" aria-label="시작 전 가상환경 켜기">
+  <div class="hd"><span class="pill">READY</span><h2>시작 전에 꼭! 가상환경 켜기</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:14px"><span class="num">1</span><div><b style="font-size:20px">VS Code 열기</b><div class="g" style="font-size:15px">1강 프로젝트 폴더</div></div></div>
+    <div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:14px"><span class="num">2</span><div><b style="font-size:20px">새 터미널</b><div class="g" style="font-size:15px">Terminal → New Terminal</div></div></div>
+    <div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:14px"><span class="num">3</span><div><b style="font-size:20px">가상환경 켜기</b><div class="code y" style="font-size:15px">activate</div></div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:26px">
+    <div class="term" style="padding:16px 24px 18px;font-size:19px"><div class="dots"><i style="background:#FF6B6B"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i></div>
+<pre><span class="g">PS D:\myproject&gt; </span><b>.venv\Scripts\activate</b>
+<span style="display:inline-block;background:#3A2E12;border:2px solid var(--yel);border-radius:8px;padding:4px 12px;box-shadow:0 0 0 4px rgba(250,204,21,.16)"><b class="y">(.venv)</b> <span style="color:#FDE68A">PS D:\myproject&gt;</span></span></pre></div>
+    <div style="background:var(--warn-bg);border-radius:12px;padding:22px 26px"><b class="y" style="font-size:19px">왜 먼저 켜야 할까?</b><p style="margin:10px 0 0;font-size:17px;line-height:1.6">이번 프로젝트에서 쓸 파이썬에<br>라이브러리가 깔리게 하려고요</p></div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>프롬프트 맨 앞에 (.venv)가 보이면 시작</div>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 4 library concept -->
+<section class="slide" aria-label="STEP 1 라이브러리란">
+  <div class="hd"><span class="pill">STEP 1</span><h2>라이브러리란?</h2></div>
+  <p style="margin:0;font-size:24px">다른 개발자가 미리 만들어 둔 <b class="y">코드 묶음</b> — 직접 만들지 않고 가져다 씁니다</p>
+  <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch">
+    <div class="card" style="padding:26px 24px;text-align:center;display:flex;flex-direction:column;gap:12px"><span style="font-size:15px" class="g">1강에서 준비</span><b style="font-size:26px">주방</b><span class="code t" style="font-size:17px">Python 3.11</span></div><span class="arrow">›</span>
+    <div class="card" style="padding:26px 24px;text-align:center;display:flex;flex-direction:column;gap:12px"><span style="font-size:15px" class="g">1강에서 준비</span><b style="font-size:26px">도구 상자</b><span class="code t" style="font-size:17px">.venv</span></div><span class="arrow">›</span>
+    <div class="card" style="padding:26px 24px;text-align:center;display:flex;flex-direction:column;gap:12px;background:var(--card-hi);box-shadow:0 0 0 3px var(--teal)"><span style="font-size:15px" class="y"><b>오늘 채울 것</b></span><b style="font-size:26px">조리도구</b><span class="code y" style="font-size:17px">라이브러리</span></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:28px">
+    <div class="code" style="background:#3A2E12;border:3px solid var(--yel);border-radius:12px;font-size:26px;font-weight:700;padding:16px 28px;box-shadow:0 0 0 6px rgba(250,204,21,.18);white-space:nowrap"><b class="y">(.venv)</b> <span style="color:#FDE68A">PS D:\myproject&gt;</span> <b class="y">pip install</b></div>
+    <span style="font-size:20px">= 도구 가게에서 조리도구를 가져와 <b class="t">도구 상자(.venv)</b>에 넣는 명령</span>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>콘솔에 (.venv) PS D:\myproject&gt; pip install</div>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 5 pip missing -->
+<section class="slide" aria-label="pip가 실행되지 않는다면">
+  <div class="hd"><span class="pill">STEP 1</span><h2>pip가 실행되지 않는다면</h2></div>
+  <p style="margin:0;font-size:22px">Scripts 폴더 안에 <b class="y">pip</b>가 있는지 확인하고, 없으면 설치합니다</p>
+  <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch">
+    <div class="card" style="padding:24px 28px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;gap:14px"><span class="num">1</span><b style="font-size:24px">Scripts 폴더 확인</b></div>
+      <div class="code" style="background:#3A2E12;border:3px solid var(--yel);border-radius:12px;padding:16px 18px;font-size:20px;font-weight:700;box-shadow:0 0 0 6px rgba(250,204,21,.16)">D:\myproject\.venv\Scripts\</div>
+      <p style="margin:0;font-size:20px;line-height:1.5">이 폴더에 <b class="y">pip.exe</b>가 있는지 봅니다</p>
+    </div>
+    <span class="arrow">›</span>
+    <div class="card" style="padding:24px 28px;display:flex;flex-direction:column;gap:16px;background:var(--card-hi);box-shadow:0 0 0 3px var(--teal)">
+      <div style="display:flex;align-items:center;gap:14px"><span class="num">2</span><b style="font-size:24px">없으면 pip 설치</b></div>
+      <div class="term" style="padding:16px 18px;font-size:17px"><pre><span class="g">(.venv) PS D:\myproject&gt;</span>
+<b class="y">python -m ensurepip --upgrade</b></pre></div>
+      <p style="margin:0;font-size:20px;line-height:1.5">끝난 뒤 다시 <b class="t">pip install</b></p>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>pip.exe가 없으면 python -m ensurepip --upgrade</div>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 6 library map -->
+<section class="slide" aria-label="STEP 1 라이브러리 지도">
+  <div class="hd"><span class="pill">STEP 1</span><h2>AI 서비스 개발 라이브러리 지도</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+    <div class="card" style="padding:24px 26px;outline:3px solid var(--yel);box-shadow:0 0 0 7px rgba(250,204,21,.14)">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b class="y" style="font-size:22px">기초</b><span style="background:var(--yel);color:#3D2F00;font-size:13px;font-weight:700;border-radius:10px;padding:4px 12px">지금 설치</span></div>
+      <div style="display:flex;flex-direction:column;gap:16px;margin-top:20px">
+        <div><b class="code" style="font-size:19px;background:#3A2E12;border-radius:6px;padding:2px 8px">streamlit</b> <span class="y" style="font-size:13px;font-weight:700">오늘</span><div class="g" style="font-size:15px;margin-top:6px">파이썬만으로 웹 화면 만들기</div></div>
+        <div><b class="code" style="font-size:19px">openai</b><div class="g" style="font-size:15px;margin-top:6px">AI 모델에 질문하고 답 받기</div></div>
+        <div><b class="code" style="font-size:19px">python-dotenv</b><div class="g" style="font-size:15px;margin-top:6px">API 키를 코드 밖에 안전하게 보관</div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:24px 26px">
+      <b class="t" style="font-size:22px">핵심</b>
+      <div style="display:flex;flex-direction:column;gap:16px;margin-top:20px">
+        <div><b class="code" style="font-size:19px">fastapi</b><div class="g" style="font-size:15px;margin-top:6px">다른 서비스가 호출하는 API 서버</div></div>
+        <div><b class="code" style="font-size:19px">uvicorn</b><div class="g" style="font-size:15px;margin-top:6px">API 서버를 실행하는 엔진</div></div>
+        <div><b class="code" style="font-size:19px">langchain</b><div class="g" style="font-size:15px;margin-top:6px">AI 기능을 블록처럼 조립하기</div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:24px 26px">
+      <b class="t" style="font-size:22px">심화</b>
+      <div style="display:flex;flex-direction:column;gap:16px;margin-top:20px">
+        <div><b class="code" style="font-size:19px">langgraph</b><div class="g" style="font-size:15px;margin-top:6px">스스로 판단하는 AI 에이전트</div></div>
+        <div><b class="code" style="font-size:19px">벡터DB</b> <span class="g" style="font-size:14px">(예: chromadb)</span><div class="g" style="font-size:15px;margin-top:6px">내 문서를 검색하는 RAG</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="y" style="margin:0;font-size:20px;font-weight:700">오늘은 이름만 기억하세요. 필요한 강의에서 하나씩 꺼내 씁니다</p>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 6 three basics -->
+<section class="slide" aria-label="STEP 1 오늘 설치할 기초 3종">
+  <div class="hd"><span class="pill">STEP 1</span><h2>오늘 설치할 기초 3종</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+    <div style="background:#123F3D;border:2px solid var(--teal-l);border-radius:14px;padding:30px 30px;height:300px;display:flex;flex-direction:column">
+      <span style="align-self:flex-start;background:var(--yel);color:#3D2F00;font-size:14px;font-weight:700;border-radius:10px;padding:4px 14px">오늘 사용</span>
+      <b class="code" style="font-size:30px;margin-top:26px">streamlit</b>
+      <p style="margin:14px 0 0;font-size:19px;line-height:1.5">웹 화면 담당</p>
+      <p class="t" style="margin:auto 0 0;font-size:16px">HTML 몰라도 파이썬만으로 화면 완성</p>
+    </div>
+    <div class="card" style="padding:30px 30px;height:300px;display:flex;flex-direction:column">
+      <span style="align-self:flex-start;border:2px solid var(--gray);color:var(--gray);font-size:14px;font-weight:700;border-radius:10px;padding:2px 14px">이후 강의에서 사용</span>
+      <b class="code" style="font-size:30px;margin-top:26px">openai</b>
+      <p style="margin:14px 0 0;font-size:19px;line-height:1.5">AI 두뇌 연결 담당</p>
+      <p class="g" style="margin:auto 0 0;font-size:16px">GPT 모델에 질문을 보내고 답을 받음</p>
+    </div>
+    <div class="card" style="padding:30px 30px;height:300px;display:flex;flex-direction:column">
+      <span style="align-self:flex-start;border:2px solid var(--gray);color:var(--gray);font-size:14px;font-weight:700;border-radius:10px;padding:2px 14px">이후 강의에서 사용</span>
+      <b class="code" style="font-size:30px;margin-top:26px">python-dotenv</b>
+      <p style="margin:14px 0 0;font-size:19px;line-height:1.5">비밀번호 금고 담당</p>
+      <p class="g" style="margin:auto 0 0;font-size:16px">API 키를 .env 파일에 따로 보관</p>
+    </div>
+  </div>
+  <p class="g" style="margin:0;font-size:18px">미리 한 번에 설치해 두면, 다음 강의는 바로 코드부터 시작할 수 있어요</p>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 7 requirements.txt -->
+<section class="slide" aria-label="STEP 2 requirements.txt 만들기">
+  <div class="hd"><span class="pill">STEP 2</span><h2>requirements.txt 만들기</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <ol class="steps" style="gap:22px"><li><span class="num">1</span>새 파일 → <b class="code y">requirements.txt</b> 저장</li><li><span class="num">2</span>라이브러리 이름 세 줄 입력</li><li><span class="num">3</span>Ctrl + S 로 저장</li></ol>
+      <div class="editor"><div class="tab"><b>≡</b>requirements.txt</div>
+<pre><span style="color:#858585">1</span>  streamlit
+<span style="color:#858585">2</span>  openai
+<span style="color:#858585">3</span>  python-dotenv</pre></div>
+    </div>
+    <div class="card" style="padding:30px 34px">
+      <h3 class="y" style="margin:0;font-size:24px">requirements.txt란?</h3>
+      <p style="margin:12px 0 0;font-size:20px">이 프로젝트의 <b>"장보기 목록"</b></p>
+      <ul style="margin:26px 0 0;padding:22px 0 0 20px;border-top:1px solid var(--line);font-size:18px;line-height:2">
+        <li>목록 한 장으로 한 번에 설치</li>
+        <li>다른 컴퓨터에서도 똑같이 재현</li>
+        <li>나중에 배포 서버도 이 파일을 읽어요</li>
+      </ul>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 중요사항</b>파일 이름은 정확히 requirements.txt · 한 줄에 하나씩</div>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 8 pip install -->
+<section class="slide" aria-label="STEP 2 한 번에 설치">
+  <div class="hd"><span class="pill">STEP 2</span><h2>한 번에 설치하고 확인하기</h2></div>
+  <div style="display:grid;grid-template-columns:1.65fr 1fr;gap:26px">
+    <div class="term" style="padding:16px 24px 18px;font-size:17px"><div class="dots"><i style="background:#FF6B6B"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i></div>
+<pre><b class="y">(.venv)</b> <span class="g">PS D:\myproject&gt; </span><b>pip install -r requirements.txt</b>
+<span style="color:var(--muted)">Collecting streamlit ...
+Collecting openai ...
+......</span>
+<span class="t">Successfully installed ... streamlit ... openai ...</span>
+
+<b class="y">(.venv)</b> <span class="g">PS D:\myproject&gt; </span><b>pip list</b>
+<span style="color:var(--muted)">Package          Version</span>
+<span style="display:inline-block;background:#123F3D;border-radius:6px;padding:0 8px;margin-left:-8px">openai           x.x.x
+python-dotenv    x.x.x
+streamlit        x.x.x</span></pre></div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card" style="padding:22px 26px"><b class="y" style="font-size:19px">-r 의 뜻</b><p style="margin:10px 0 0;font-size:17px;line-height:1.6">"이 목록 파일을 읽어서<br>설치해 줘"</p></div>
+      <div class="card" style="padding:22px 26px"><b class="t" style="font-size:19px">하나만 설치할 때는</b><p class="code" style="margin:10px 0 0;font-size:17px">pip install streamlit</p></div>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>pip list에 기초 3종이 모두 보이면 OK</div>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 9 streamlit first code -->
+<section class="slide" aria-label="STEP 3 Streamlit 첫 코드">
+  <div class="hd"><span class="pill">STEP 3</span><h2>Streamlit 첫 코드, 단 3줄</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:36px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card" style="padding:26px 30px"><h3 class="y" style="margin:0 0 12px;font-size:22px">Streamlit이란?</h3><p style="margin:0;font-size:18px;line-height:1.6">파이썬 코드만으로<br>웹 화면을 만드는 라이브러리</p></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div style="background:var(--red-bg);color:var(--red);border-radius:12px;font-size:17px;font-weight:700;text-align:center;padding:16px 6px;line-height:1.5">보통 웹<br><span style="font-size:14px">HTML·CSS·JS</span></div>
+        <div style="background:var(--teal);color:var(--teal-ink);border-radius:12px;font-size:17px;font-weight:700;text-align:center;padding:16px 6px;line-height:1.5">Streamlit<br><span style="font-size:14px">Python만 ✓</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <span style="font-size:19px"><span class="num" style="display:inline-grid;width:32px;height:32px;font-size:15px;margin-right:10px;vertical-align:middle">1</span>새 파일 → <b class="code y">app.py</b> 로 저장</span>
+      <div class="editor"><div class="tab"><b>py</b>app.py</div>
+<pre style="font-size:17px"><span class="kw">import</span> <span class="nm">streamlit</span> <span class="kw">as</span> <span class="nm">st</span>
+<span class="nm">st</span>.<span class="fn">title</span>(<span class="st">"안녕하세요, 리빠나입니다"</span>)
+<span class="nm">st</span>.<span class="fn">write</span>(<span class="st">"파이썬만으로 만든 첫 웹 화면입니다"</span>)</pre></div>
+      <span style="font-size:19px"><span class="num" style="display:inline-grid;width:32px;height:32px;font-size:15px;margin-right:10px;vertical-align:middle">2</span>Ctrl + S 로 저장</span>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 중요사항</b>파일 이름을 streamlit.py로 짓지 마세요 (이름 충돌)</div>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 10 streamlit run -->
+<section class="slide" aria-label="STEP 3 실행하기">
+  <div class="hd"><span class="pill">STEP 3</span><h2>웹 화면 띄우기</h2></div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start">
+    <div class="term" style="padding:16px 24px 18px;font-size:16px"><div class="dots"><i style="background:#FF6B6B"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i></div>
+<pre><b class="y">(.venv)</b> <span class="g">PS D:\myproject&gt; </span><b>streamlit run app.py</b>
+
+<span style="color:var(--muted)">Welcome to Streamlit! ...</span>
+<span>Email: </span><span style="background:#3A2E12;border:2px solid var(--yel);border-radius:6px;padding:0 8px" class="y">Enter ↵</span> <span style="color:var(--muted)"># 처음 한 번만</span>
+
+<span class="g">You can now view your app in your browser.</span>
+<span class="g">Local URL: </span><b class="t">http://localhost:8501</b></pre></div>
+    <div class="browser"><div class="bbar"><div class="dots"><i style="background:#FF6B6B"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i></div><span class="url">localhost:8501</span></div>
+      <div class="page" style="padding:26px 30px 34px"><b style="font-size:28px;line-height:1.3">안녕하세요, 리빠나입니다</b><span style="font-size:16px">파이썬만으로 만든 첫 웹 화면입니다</span></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+    <div style="background:var(--red-bg);border:2px solid var(--red);border-radius:12px;padding:12px 22px;font-size:19px;font-weight:700"><span class="r">✕</span>&nbsp; <span class="code">python app.py</span></div>
+    <div style="background:#123F3D;border:2px solid var(--teal-l);border-radius:12px;padding:12px 22px;font-size:19px;font-weight:700"><span class="t">✓</span>&nbsp; <span class="code">streamlit run app.py</span></div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>브라우저에 제목과 문장이 보이면 OK</div>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 12 code to screen -->
+<section class="slide" aria-label="STEP 4 코드와 화면">
+  <div class="hd"><span class="pill">STEP 4</span><h2>코드가 웹 화면이 됩니다</h2></div>
+  <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:stretch">
+    <div class="editor"><div class="tab"><b>py</b>app.py</div>
+<pre style="font-size:20px;line-height:1.7"><span class="kw">import</span> <span class="nm">streamlit</span> <span class="kw">as</span> <span class="nm">st</span>
+
+<span class="hl"><span class="nm">st</span>.<span class="fn">title</span>(<span class="st">"안녕하세요, 리빠나입니다"</span>)</span>
+<span class="hl"><span class="nm">st</span>.<span class="fn">write</span>(<span class="st">"파이썬만으로 만든 첫 웹 화면입니다"</span>)</span></pre></div>
+    <div class="browser"><div class="bbar"><div class="dots"><i style="background:#FF6B6B"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i></div><span class="url">localhost:8501</span></div>
+      <div class="page" style="padding:28px 30px 36px;gap:14px"><b style="font-size:28px;line-height:1.3">안녕하세요, 리빠나입니다</b><span style="font-size:17px">파이썬만으로 만든 첫 웹 화면입니다</span></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+    <div class="card" style="padding:16px 22px;font-size:18px;line-height:1.5"><b class="y">st.title</b>&nbsp; 화면의 <b>큰 제목</b><br><span class="g" style="font-size:16px">안녕하세요, 리빠나입니다</span></div>
+    <div class="card" style="padding:16px 22px;font-size:18px;line-height:1.5;background:var(--card-hi);box-shadow:0 0 0 3px var(--teal)"><b class="y">st.write</b>&nbsp; 제목 아래 <b>문장</b><br><span class="g" style="font-size:16px">파이썬만으로 만든 첫 웹 화면입니다</span></div>
+  </div>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 13 confirm in browser -->
+<section class="slide" aria-label="STEP 4 웹 화면 확인">
+  <div class="hd"><span class="pill">STEP 4</span><h2>브라우저에 웹 화면 띄우기</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:start">
+    <ol class="steps" style="gap:22px"><li><span class="num">1</span>Ctrl + S 로 저장</li><li><span class="num">2</span><b class="code y">streamlit run app.py</b></li><li><span class="num">3</span>주소 <b class="t">localhost:8501</b></li></ol>
+    <div class="browser"><div class="bbar"><div class="dots"><i style="background:#FF6B6B"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i></div><span class="url">localhost:8501</span></div>
+      <div class="page" style="padding:28px 30px 36px;gap:14px"><b style="font-size:28px;line-height:1.3">안녕하세요, 리빠나입니다</b><span style="font-size:17px">파이썬만으로 만든 첫 웹 화면입니다</span></div>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>브라우저에 제목과 문장이 보이면 성공!</div>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 15 errors -->
+<section class="slide" aria-label="TIP 자주 나는 에러" style="gap:20px">
+  <div class="hd"><span class="pill">TIP</span><h2>자주 나는 에러 5가지</h2></div>
+  <div style="display:flex;flex-direction:column;gap:12px;font-size:16px">
+    <div class="card" style="padding:12px 22px;line-height:1.7"><b class="r">증상</b>&nbsp; activate 시 "스크립트를 실행할 수 없으므로…"<br><b style="color:var(--green)">해결</b>&nbsp; <span class="g code" style="font-size:15px">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</span> <span class="g">입력 → Y</span></div>
+    <div class="card" style="padding:12px 22px;line-height:1.7;background:var(--card-hi)"><b class="r">증상</b>&nbsp; 'streamlit'은(는) 내부 또는 외부 명령이 아닙니다<br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">(.venv)가 켜져 있는지 확인, 또는</span> <span class="g code" style="font-size:15px">python -m streamlit run app.py</span></div>
+    <div class="card" style="padding:12px 22px;line-height:1.7"><b class="r">증상</b>&nbsp; ModuleNotFoundError: No module named 'streamlit'<br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">가상환경을 켜고 다시 설치, 인터프리터가 ('.venv': venv)인지 확인</span></div>
+    <div class="card" style="padding:12px 22px;line-height:1.7"><b class="r">증상</b>&nbsp; 브라우저가 자동으로 안 열림<br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">터미널의 Local URL</span> <span class="g code" style="font-size:15px">http://localhost:8501</span> <span class="g">을 직접 주소창에 입력</span></div>
+    <div class="card" style="padding:12px 22px;line-height:1.7"><b class="r">증상</b>&nbsp; 코드를 고쳤는데 화면이 그대로<br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">파일 저장(Ctrl + S) 후 브라우저에서 Rerun 클릭</span></div>
+  </div>
+  <div class="foot">기초 2강 · 라이브러리 설치와 첫 웹 화면</div>
+</section>
+
+<!-- 16 ending -->
+<section class="slide" aria-label="마무리" style="flex-direction:row;align-items:center;gap:60px;padding:60px 64px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:22px">
+    <span style="font-size:60px;line-height:1" aria-hidden="true">🎉</span>
+    <h2 style="margin:0;font-size:56px;font-weight:900;line-height:1.25">첫 웹 화면<br>완성!</h2>
+    <p class="t" style="margin:16px 0 0;font-size:20px;font-weight:700">라이브러리 설치 &nbsp;<span style="color:var(--muted)">·</span>&nbsp; 웹 화면 띄우기</p>
+    <p style="margin:10px 0 0;font-size:18px">서버 끄기 → 터미널에서 <b class="code y">Ctrl + C</b></p>
+    <p class="g" style="margin:0;font-size:18px">에러가 났다면 → 에러 메시지를 그대로 댓글로 남겨주세요</p>
+  </div>
+  <div style="background:var(--teal);color:var(--teal-ink);border-radius:18px;width:460px;min-height:420px;padding:32px 34px;display:flex;flex-direction:column;gap:8px">
+    <b style="font-size:16px;letter-spacing:.08em">NEXT</b>
+    <b style="font-size:36px;line-height:1">3강</b>
+    <b style="font-size:22px;line-height:1.35;margin-top:8px">AI 개발에 필요한<br>Python만 골라 배우기</b>
+    <ul style="margin:12px 0 0;padding-left:22px;font-size:18px;font-weight:700;line-height:1.55"><li>Python ① 자료형·조건·반복</li><li>Python ② 함수·클래스·모듈</li><li>Git/GitHub 처음 쓰는 법</li></ul>
+  </div>
+</section>
+
+</div>
+</div>
+</div>
+
+<nav class="bar" aria-label="슬라이드 이동">
+  <a href="index.html" id="home" aria-label="목차로">H</a>
+  <button type="button" id="prev" aria-label="이전 슬라이드">◀ 이전</button>
+  <span class="count" id="count" aria-live="polite">1 / 16</span>
+  <button type="button" id="next" aria-label="다음 슬라이드">다음 ▶</button>
+  <div class="dotsnav" id="dots"></div>
+  <span class="hint">← → 방향키 · H 목차 · F 전체화면</span>
+  <button type="button" id="fs">전체화면</button>
+</nav>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage'), frame=document.getElementById('frame');
+  const count=document.getElementById('count'), dots=document.getElementById('dots');
+  const flowSlide=document.querySelector('.flow');
+  const flowSteps=[...flowSlide.querySelectorAll('.flow-step')];
+  const flowArrows=[...flowSlide.querySelectorAll('.flow-arrow')];
+  let i=0, flowIdx=0;
+  function paintFlow(){
+    flowSteps.forEach((el,k)=>el.classList.toggle('is-on',k===flowIdx));
+    flowArrows.forEach((el,k)=>el.classList.toggle('is-on',k===flowIdx-1));
+  }
+  slides.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+'번 슬라이드');b.onclick=()=>go(k);dots.appendChild(b)});
+  function go(n,flowAt){
+    const next=Math.max(0,Math.min(slides.length-1,n));
+    if(slides[next]===flowSlide){
+      flowIdx=flowAt!=null?flowAt:(next>i?0:flowSteps.length-1);
+      if(next===i) flowIdx=0;
+      paintFlow();
+    }
+    i=next;
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    [...dots.children].forEach((d,k)=>d.setAttribute('aria-current',String(k===i)));
+    count.textContent=(i+1)+' / '+slides.length;
+    try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+  }
+  function forward(){
+    if(slides[i]===flowSlide && flowIdx<flowSteps.length-1){flowIdx++;paintFlow();return}
+    go(i+1);
+  }
+  function back(){
+    if(slides[i]===flowSlide && flowIdx>0){flowIdx--;paintFlow();return}
+    go(i-1);
+  }
+  function fit(){
+    const fs=document.fullscreenElement===frame;
+    if(fs){frame.style.width='';frame.style.height=''}
+    else{
+      const vp=frame.parentElement.getBoundingClientRect();
+      const W=stage.offsetWidth, H=stage.offsetHeight;
+      const box=Math.min(vp.width/W,vp.height/H);
+      frame.style.width=(W*box)+'px';
+      frame.style.height=(H*box)+'px';
+    }
+    const r=frame.getBoundingClientRect();
+    const W=stage.offsetWidth, H=stage.offsetHeight;
+    const sc=Math.min(r.width/W,r.height/H);
+    stage.style.transform='scale('+sc+')';
+    stage.style.left=((r.width-W*sc)/2)+'px';
+    stage.style.top=((r.height-H*sc)/2)+'px';
+  }
+  function toggleFs(){
+    if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen().catch(()=>{})}
+    else if(frame.requestFullscreen){frame.requestFullscreen().catch(()=>{})}
+  }
+  document.getElementById('prev').onclick=()=>back();
+  document.getElementById('next').onclick=()=>forward();
+  document.getElementById('fs').onclick=toggleFs;
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();forward()}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();back()}
+    else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='h'||e.key==='H'){e.preventDefault();location.href='index.html'}
+    else if(e.key==='f'||e.key==='F')toggleFs();
+  });
+  new ResizeObserver(fit).observe(frame.parentElement);
+  window.addEventListener('resize',fit);
+  document.addEventListener('fullscreenchange',fit);
+  const m=/^#s(\d+)$/.exec(location.hash||'');
+  go(m?parseInt(m[1],10)-1:0); fit();
+})();
+</script>
