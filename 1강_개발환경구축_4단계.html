@@ -1,0 +1,363 @@
+<title>AI 서비스 개발 기초 1강</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="lecture.css">
+
+<div class="viewport">
+<div class="frame" id="frame">
+<div class="stage" id="stage">
+
+<!-- 1 cover -->
+<section class="slide cover" aria-label="표지">
+  <div style="font-size:18px;font-weight:700"><span style="color:var(--blue)">01.기초 1강</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--sub)">AI 서비스 개발 환경 구축하기</span></div>
+  <div style="display:flex;justify-content:space-between;flex:1">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;gap:16px;margin-top:2px"><span class="badge" style="background:var(--yel-c);color:#111">기초 1강</span><span class="badge" style="border:2px solid var(--off);color:var(--off)">왕초보 OK</span></div>
+      <div style="font-size:42px;font-weight:900;color:var(--off);margin-top:22px">AI 서비스 개발의</div>
+      <div style="font-size:132px;font-weight:900;color:var(--yel-c);line-height:1.05;letter-spacing:-.02em">첫 단추</div>
+      <div style="font-size:38px;font-weight:700;color:var(--sub)"><span style="color:var(--off)">개발 환경</span>부터 끼웁니다</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:auto;font-size:16px;font-weight:700">
+        <span style="background:#232A36;border-radius:999px;padding:9px 18px">VS Code</span><span style="color:var(--blue)">›</span>
+        <span style="background:#232A36;border-radius:999px;padding:9px 18px">Python 3.11</span><span style="color:var(--blue)">›</span>
+        <span style="background:#232A36;border-radius:999px;padding:9px 18px">가상환경</span><span style="color:var(--blue)">›</span>
+        <span style="background:var(--yel-c);color:#111;border-radius:999px;padding:9px 18px">hello world</span>
+      </div>
+    </div>
+    <div style="position:relative;width:420px">
+      <svg viewBox="0 0 360 360" width="360" height="360" style="position:absolute;right:24px;top:0;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))" aria-hidden="true">
+        <circle cx="180" cy="180" r="180" fill="#FFCC33"/>
+        <circle cx="180" cy="180" r="143" fill="none" stroke="#D9A400" stroke-width="6"/>
+        <g fill="#2A2108"><circle cx="138" cy="138" r="19"/><circle cx="222" cy="138" r="19"/><circle cx="138" cy="222" r="19"/><circle cx="222" cy="222" r="19"/></g>
+        <g stroke="#4DA3FF" stroke-width="10" stroke-linecap="round"><line x1="138" y1="138" x2="222" y2="222"/><line x1="222" y1="138" x2="138" y2="222"/></g>
+      </svg>
+      <div class="code" style="position:absolute;right:0;bottom:6px;width:420px;background:#1B1F27;border:1px solid #3A404B;border-radius:10px;padding:16px 22px;font-size:19px;line-height:1.5;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.5)">
+        <span style="color:var(--yel-c);font-weight:700">(.venv)</span> <span style="color:#8A919C">&gt; python test.py</span><br><span style="color:#9FD88A;font-weight:700">hello world</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 flow -->
+<section class="slide flow" aria-label="전체 흐름">
+  <div class="hd"><span class="pill">FLOW</span><h2>기초 1강 전체 흐름</h2></div>
+  <div class="flow-row">
+    <div class="card flow-step" style="padding:26px 24px;height:330px;display:flex;flex-direction:column"><b class="t" style="font-size:15px">STEP 1</b><h3 style="font-size:27px;margin:12px 0 0;line-height:1.3">VS Code<br>설치</h3><ul class="g" style="margin:auto 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.9"><li>공식 사이트 다운로드</li><li>설치 후 실행</li></ul></div>
+    <span class="arrow flow-arrow">›</span>
+    <div class="card flow-step" style="padding:26px 24px;height:330px;display:flex;flex-direction:column"><b class="t" style="font-size:15px">STEP 2</b><h3 style="font-size:27px;margin:12px 0 0;line-height:1.3">Python<br>설치</h3><ul class="g" style="margin:auto 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.9"><li>3.11.9 installer</li><li>PATH 체크·확인</li></ul></div>
+    <span class="arrow flow-arrow">›</span>
+    <div class="card flow-step" style="padding:26px 24px;height:330px;display:flex;flex-direction:column"><b class="t" style="font-size:15px">STEP 3</b><h3 style="font-size:27px;margin:12px 0 0;line-height:1.3">가상환경<br>만들기</h3><ul class="g" style="margin:auto 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.9"><li>venv 만들고 켜기</li><li>인터프리터 선택</li></ul></div>
+    <span class="arrow flow-arrow">›</span>
+    <div class="card flow-step" style="padding:26px 24px;height:330px;display:flex;flex-direction:column"><b class="t" style="font-size:15px">STEP 4</b><h3 style="font-size:27px;margin:12px 0 0;line-height:1.3">실행!<br>hello world</h3><ul class="g" style="margin:auto 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.9"><li>test.py 작성</li><li>python test.py</li></ul></div>
+  </div>
+  <p class="y" style="margin:0;font-size:20px;font-weight:700">4단계만 끝내면, 다음 강의부터 바로 AI 코드를 짤 수 있는 환경이 완성됩니다</p>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 4 step1 -->
+<section class="slide" aria-label="STEP 1 VS Code 설치">
+  <div class="hd"><span class="pill">STEP 1</span><h2>VS Code 설치</h2></div>
+  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start">
+    <ol class="steps"><li><span class="num">1</span>"VS Code 다운로드" 검색</li><li><span class="num">2</span>공식 사이트 접속</li><li><span class="num">3</span>내 운영체제에 맞게 Download 클릭</li><li><span class="num">4</span>설치 파일 실행 → 동의 → Next 반복</li><li><span class="num">5</span>시작 메뉴에서 VS Code 실행</li></ol>
+    <div class="card" style="padding:32px 34px"><h3 class="y" style="margin:0;font-size:24px">VS Code란?</h3><p style="margin:12px 0 44px;font-size:18px">코드를 작성하는 편집기</p><p class="g" style="margin:0;font-size:16px">반드시 공식 사이트에서</p><p class="code t" style="margin:8px 0 0;font-size:20px">code.visualstudio.com</p></div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>VS Code 첫 화면이 뜨면 편집기 준비 끝</div>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 5 python download -->
+<section class="slide" aria-label="STEP 2 Python 다운로드">
+  <div class="hd"><span class="pill">STEP 2</span><h2>Python 3.11.9 다운로드</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div style="background:var(--red-bg);color:var(--red);border-radius:12px;font-size:22px;font-weight:700;text-align:center;padding:22px 0">최신 버전 ✕</div>
+        <div style="background:var(--teal);color:var(--teal-ink);border-radius:12px;font-size:22px;font-weight:700;text-align:center;padding:22px 0">3.11 버전 ✓</div>
+      </div>
+      <div class="card" style="padding:28px 32px"><h3 class="y" style="margin:0 0 14px;font-size:22px">왜 3.11일까?</h3><p style="margin:0;font-size:18px;line-height:1.6">AI 라이브러리는 최신 파이썬을 바로 지원하지 않는 경우가 많아요</p></div>
+    </div>
+    <ol class="steps" style="gap:30px;padding-top:18px"><li><span class="num">1</span>"파이썬 다운로드" 검색</li><li><span class="num">2</span>python.org → 상단 Downloads</li><li><span class="num">3</span>목록에서 Python 3.11.9 찾기</li><li><span class="num">4</span>Windows installer (64-bit) 다운로드</li></ol>
+  </div>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 6 similar names -->
+<section class="slide" aria-label="STEP 2 파일 구분">
+  <div class="hd"><span class="pill">STEP 2</span><h2>이름이 비슷해요, 꼭 구분하세요!</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+    <div style="background:var(--red-bg);border:2px solid var(--red);border-radius:14px;padding:30px 34px;height:330px;display:flex;flex-direction:column"><span class="r" style="font-size:52px;font-weight:700;line-height:1">✕</span><p class="code" style="font-size:23px;font-weight:700;margin:34px 0 0;line-height:1.4">Windows embeddable package<br>(64-bit)</p><p class="r" style="margin:auto 0 0;font-size:19px;font-weight:700">압축 패키지 — 받지 마세요</p></div>
+    <div style="background:#123F3D;border:2px solid var(--teal-l);border-radius:14px;padding:30px 34px;height:330px;display:flex;flex-direction:column"><span class="t" style="font-size:52px;font-weight:700;line-height:1">✓</span><p class="code" style="font-size:23px;font-weight:700;margin:34px 0 0;line-height:1.4">Windows installer<br>(64-bit)</p><p class="t" style="margin:auto 0 0;font-size:19px;font-weight:700">설치 버전 — 이걸 받으세요</p></div>
+  </div>
+  <p class="g" style="margin:0;font-size:17px">Python 3.11.9 페이지 하단 Files 목록에서 선택</p>
+  <div class="check-hot"><b>✓ 체크포인트</b>Python 3.11 버전 Windows installer</div>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 7 PATH check -->
+<section class="slide" aria-label="STEP 2 PATH 체크">
+  <div class="hd"><span class="pill">STEP 2</span><h2>오늘 가장 중요한 체크!</h2></div>
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:44px;align-items:start">
+    <div style="background:#E2E8F0;color:#1E293B;border-radius:12px;padding:30px 34px;font-family:Arial,sans-serif;display:flex;flex-direction:column;gap:14px">
+      <b style="font-size:23px">Install Python 3.11.9 (64-bit)</b>
+      <span style="font-size:18px;color:#94A3B8;margin-top:10px">→&nbsp; Install Now</span>
+      <span style="font-size:22px;font-weight:800;color:#0F766E;background:#CCFBF1;border:3px solid #0F766E;border-radius:10px;padding:14px 16px;box-shadow:0 0 0 4px rgba(15,118,110,.2)">→&nbsp; Customize installation</span>
+      <span style="font-size:14px;color:#475569;margin-top:30px">☐&nbsp; Use admin privileges when installing py.exe</span>
+      <span style="font-size:22px;font-weight:700;background:#FEF9C3;border:3px solid #DC2626;border-radius:10px;padding:12px 16px">☑&nbsp; Add python.exe to PATH</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <span class="y" style="font-size:42px;font-weight:900">먼저 체크!</span>
+      <p style="margin:0;font-size:20px;line-height:1.5">첫 화면 맨 아래<br>체크박스입니다</p>
+      <div style="background:#233650;border-radius:12px;padding:20px 22px;margin-top:40px"><b class="r" style="font-size:18px;line-height:1.5">환경 변수에서 확인하고 수동 설정도 가능</b></div>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 중요사항</b>Customize installation을 선택 · PATH는 먼저 체크</div>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 8 install options -->
+<section class="slide" aria-label="STEP 2 설치 옵션">
+  <div class="hd"><span class="pill">STEP 2</span><h2>Python 설치 옵션</h2></div>
+  <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:14px">
+    <div class="card" style="padding:26px 16px;text-align:center;height:180px;display:flex;flex-direction:column;justify-content:center;gap:16px"><b style="font-size:21px;line-height:1.3">Customize<br>installation</b><span class="t" style="font-size:16px">선택</span></div><span class="arrow">›</span>
+    <div class="card" style="padding:26px 16px;text-align:center;height:180px;display:flex;flex-direction:column;justify-content:center;gap:16px"><b style="font-size:21px;line-height:1.3">Optional<br>Features</b><span class="t" style="font-size:16px">그대로 Next</span></div><span class="arrow">›</span>
+    <div class="card" style="padding:26px 16px;text-align:center;height:180px;display:flex;flex-direction:column;justify-content:center;gap:16px;background:var(--card-hi);box-shadow:0 0 0 3px var(--teal)"><b style="font-size:21px;line-height:1.3">설치 위치<br>변경</b><span class="y" style="font-size:16px;font-weight:700">찾기 쉬운 폴더로</span></div><span class="arrow">›</span>
+    <div class="card" style="padding:26px 16px;text-align:center;height:180px;display:flex;flex-direction:column;justify-content:center;gap:16px"><b style="font-size:21px;line-height:1.3">Install</b><span class="t" style="font-size:16px">클릭</span></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:36px">
+    <div class="code y" style="background:var(--term);border:3px solid var(--yel);border-radius:12px;font-size:34px;font-weight:700;padding:20px 60px;box-shadow:0 0 0 6px rgba(250,204,21,.18)">D:\Python3119</div>
+    <span style="font-size:19px">D 드라이브가 없다면 →&nbsp; <span class="code">C:\Python3119</span></span>
+  </div>
+  <p class="g" style="margin:0;font-size:18px">경로는 짧고 단순하게 → 나중에 찾기 쉬워요</p>
+  <div class="check-hot"><b>✓ 중요사항</b>찾기 쉬운 폴더에 설치 · D:\Python3119</div>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 9 PATH verify -->
+<section class="slide" aria-label="STEP 2 PATH 등록 확인">
+  <div class="hd"><span class="pill">STEP 2</span><h2>PATH 등록 확인</h2></div>
+  <p style="margin:0;font-size:19px"><b class="y">PATH란?</b>&nbsp; 어디서든 python만 입력하면 실행되도록, 파이썬 위치를 알려주는 설정</p>
+  <div class="card t" style="padding:16px 24px;font-size:20px;font-weight:700">내 PC 속성 &nbsp;›&nbsp; 고급 시스템 설정 &nbsp;›&nbsp; 환경 변수 &nbsp;›&nbsp; 사용자 변수 Path</div>
+  <div style="display:grid;grid-template-columns:1.65fr 1fr;gap:24px">
+    <div class="code y" style="background:var(--term);border:3px solid var(--yel);border-radius:12px;padding:30px 34px;font-size:32px;font-weight:700;line-height:1.8;box-shadow:0 0 0 6px rgba(250,204,21,.18)">D:\Python3119\</div>
+    <div style="background:var(--warn-bg);border-radius:12px;padding:24px 28px"><b class="y" style="font-size:19px">주의</b><p style="margin:10px 0 0;font-size:18px;line-height:1.5">시스템 변수가 아니라<br>위쪽 "사용자 변수"를 보세요</p></div>
+  </div>
+  <div class="check-hot"><b>✓ 중요사항</b>파이썬 설치 폴더가 보여야 합니다</div>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 10 venv concept -->
+<section class="slide" aria-label="STEP 3 가상환경이란">
+  <div class="hd"><span class="pill">STEP 3</span><h2>가상환경이란?</h2></div>
+  <p style="margin:0;font-size:24px">프로젝트마다 따로 쓰는 <b class="y">독립된 파이썬 공간</b></p>
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:30px">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div class="card" style="outline:2px solid var(--teal);padding:20px 22px"><b style="font-size:20px">프로젝트 A</b><p class="g" style="margin:4px 0 16px;font-size:14px">챗봇 서비스</p><div class="code t" style="background:var(--term);border-radius:8px;padding:10px;text-align:center;font-size:14px">.venv · 라이브러리 v1.0</div></div>
+        <div class="card" style="outline:2px solid var(--teal);padding:20px 22px"><b style="font-size:20px">프로젝트 B</b><p class="g" style="margin:4px 0 16px;font-size:14px">이미지 분석</p><div class="code t" style="background:var(--term);border-radius:8px;padding:10px;text-align:center;font-size:14px">.venv · 라이브러리 v2.0</div></div>
+      </div>
+      <div class="code" style="background:var(--teal);color:var(--teal-ink);border-radius:10px;padding:16px;text-align:center;font-weight:700;font-size:17px">Python 3.11.9 &nbsp;(D:\Python3119)</div>
+    </div>
+    <div class="card" style="padding:26px 30px"><h3 class="y" style="margin:0 0 16px;font-size:21px">왜 필요할까?</h3><ul style="margin:0;padding-left:20px;font-size:18px;line-height:2"><li>라이브러리 버전 충돌 방지</li><li>프로젝트별로 깔끔하게 관리</li><li>망가지면 폴더째 지우고 다시</li></ul></div>
+  </div>
+  <p class="g" style="margin:0;font-size:17px">비유: 하나의 주방(파이썬)에 요리마다 따로 쓰는 도구 상자(.venv)</p>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 10 venv create -->
+<section class="slide" aria-label="STEP 3 가상환경 만들기">
+  <div class="hd"><span class="pill">STEP 3</span><h2>가상환경 만들기</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:14px"><span class="num">1</span><b style="font-size:20px">VS Code 열기</b></div>
+    <div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:14px"><span class="num">2</span><div><b style="font-size:20px">새 프로젝트</b><div class="code y" style="font-size:18px">myproject</div></div></div>
+    <div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:14px"><span class="num">3</span><div><b style="font-size:20px">새 터미널</b><div class="g" style="font-size:15px">Terminal → New Terminal</div></div></div>
+  </div>
+  <div class="term" style="padding:16px 24px 18px;font-size:18px"><div class="dots"><i style="background:#FF6B6B"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i></div>
+<pre><span class="g">PS D:\myproject&gt; </span><b>python -m venv .venv</b>      <span style="color:var(--muted)"># ④ 가상환경 만들기</span>
+<span class="g">PS D:\myproject&gt; </span><b>.venv\Scripts\activate</b>    <span style="color:var(--muted)"># ⑤ 가상환경 켜기</span>
+<span style="display:inline-block;background:#3A2E12;border:2px solid var(--yel);border-radius:8px;padding:4px 12px;box-shadow:0 0 0 4px rgba(250,204,21,.16)"><b class="y">(.venv)</b> <span style="color:#FDE68A">PS D:\myproject&gt;</span></span></pre></div>
+  <p style="margin:0;font-size:19px"><b class="code t">.venv</b> 폴더가 프로젝트 안에 생기고, 프롬프트 앞에 <b class="code y">(.venv)</b>가 붙으면 켜진 상태예요</p>
+  <div class="check-hot"><b>✓ 체크포인트</b>프롬프트 맨 앞에 (.venv)가 보이면 성공</div>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 11 interpreter -->
+<section class="slide" id="interpSlide" aria-label="STEP 3 인터프리터 선택">
+  <div class="hd"><span class="pill">STEP 3</span><h2>인터프리터를 가상환경으로</h2></div>
+  <p style="margin:0;font-size:24px;font-weight:700"><b class="y">인터프리터란?</b>&nbsp; "어떤 파이썬으로 실행할지" 정하는 것</p>
+  <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:30px">
+      <ol class="steps" style="gap:26px"><li style="background:#3A2E12;border:3px solid var(--yel);border-radius:12px;padding:12px 16px;box-shadow:0 0 0 6px rgba(250,204,21,.16)"><span class="num">1</span><b class="y" style="font-size:26px">Ctrl + Shift + P</b></li><li><span class="num">2</span>Python: Select Interpreter</li><li><span class="num">3</span>('.venv': venv) 선택</li></ol>
+      <p class="g" style="margin:0;font-size:16px;line-height:1.6">오른쪽 아래 Python 표시를<br>클릭해도 같은 메뉴가 열려요</p>
+    </div>
+    <div style="background:#252526;border:1px solid #3C3C3C;border-radius:8px;padding:12px 0;font-family:Arial,sans-serif;font-size:16px;color:#CCCCCC">
+      <div style="padding:8px 20px">Select Interpreter</div>
+      <div style="padding:8px 20px">+ Enter interpreter path...</div>
+      <div style="background:#04395E;border:2px solid var(--teal);margin:8px 6px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><div><b style="color:#fff">Python 3.11.9 ('.venv': venv)</b><br><span class="code" style="color:#9CDCFE;font-size:15px">.\.venv\Scripts\python.exe</span></div><span style="background:var(--yel);color:#3D2F00;font-size:13px;font-weight:700;border-radius:10px;padding:4px 12px">선택</span></div>
+      <div style="padding:12px 22px">Python 3.11.9 64-bit<br><span class="code" style="color:#888;font-size:15px">D:\Python3119\python.exe</span></div>
+    </div>
+  </div>
+  <p class="t" style="margin:0;font-size:17px">VS Code가 "새 환경이 감지됨" 알림을 띄우면 Yes를 눌러도 같은 결과예요</p>
+  <div class="check-hot"><b>✓ 체크포인트</b>('.venv': venv)를 선택하면 성공</div>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 14 run -->
+<section class="slide" aria-label="STEP 4 실행">
+  <div class="hd"><span class="pill">STEP 4</span><h2>실행! hello world</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:14px"><span class="num">1</span><div><b style="font-size:20px">파일</b><div class="g" style="font-size:15px">File</div></div></div>
+    <div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:14px"><span class="num">2</span><div><b style="font-size:20px">새 파일</b><div class="g" style="font-size:15px">New File</div></div></div>
+    <div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:14px"><span class="num">3</span><div><b style="font-size:20px">Python 파일</b><div class="y" style="font-size:15px;font-weight:700">선택</div></div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1.55fr;gap:26px">
+    <div class="card" style="padding:18px 24px;display:flex;flex-direction:column;gap:8px"><b class="y" style="font-size:18px">④ test.py 만들기</b><span class="g" style="font-size:15px">새 파일 → test.py로 저장</span><div class="code" style="background:var(--term);border-radius:10px;padding:14px;text-align:center;font-size:20px;margin:6px 0"><span style="color:var(--blue)">print</span>(<span style="color:#9FD88A">"hello world"</span>)</div><b class="y" style="font-size:18px">⑤ 터미널에 입력 &nbsp;→</b></div>
+    <div class="term" style="font-size:24px"><div class="dots"><i style="background:#FF6B6B"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i></div>
+<pre><b class="y">(.venv)</b> <span class="g">PS D:\myproject&gt;</span>
+<b>python test.py</b>
+<b class="t">hello world</b></pre></div>
+  </div>
+  <p class="g" style="margin:0;font-size:17px">(.venv)가 붙은 상태에서 실행해야 가상환경의 파이썬이 쓰여요</p>
+  <div class="check-hot"><b>✓ 체크포인트</b>터미널에 hello world 출력 → 미션 성공!</div>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 15 errors -->
+<section class="slide" aria-label="TIP 자주 나는 에러" style="gap:20px">
+  <div class="hd"><span class="pill">TIP</span><h2>자주 나는 에러 5가지</h2></div>
+  <div style="display:flex;flex-direction:column;gap:12px;font-size:16px">
+    <div class="card" style="padding:12px 22px;line-height:1.7"><b class="r">증상</b>&nbsp; 'python'은(는) 내부 또는 외부 명령이 아닙니다<br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">설치 파일 다시 실행 → Modify/재설치하며 PATH 체크</span></div>
+    <div class="card" style="padding:12px 22px;line-height:1.7"><b class="r">증상</b>&nbsp; python 입력 시 Microsoft Store가 열림<br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">설정 → 앱 → 고급 앱 설정 → 앱 실행 별칭 → python.exe 끄기</span></div>
+    <div class="card" style="padding:12px 22px;line-height:1.7;background:var(--card-hi)"><b class="r">증상</b>&nbsp; activate 시 "스크립트를 실행할 수 없으므로…"<br><b style="color:var(--green)">해결</b>&nbsp; <span class="g code" style="font-size:15px">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</span> <span class="g">입력 → Y</span></div>
+    <div class="card" style="padding:12px 22px;line-height:1.7"><b class="r">증상</b>&nbsp; VS Code 터미널에서만 python이 안 됨<br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">VS Code를 완전히 껐다가 다시 켜기</span></div>
+    <div class="card" style="padding:12px 22px;line-height:1.7"><b class="r">증상</b>&nbsp; (.venv) 인터프리터가 목록에 안 보임<br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">Python 확장 설치 확인, VS Code에서 프로젝트 폴더를 열었는지 확인</span></div>
+  </div>
+  <div class="foot">기초 1강 · AI 서비스 개발 환경 구축하기</div>
+</section>
+
+<!-- 16 ending -->
+<section class="slide" aria-label="마무리" style="flex-direction:row;align-items:center;gap:60px;padding:60px 64px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:22px">
+    <span style="font-size:60px;line-height:1" aria-hidden="true">🎉</span>
+    <h2 style="margin:0;font-size:56px;font-weight:900;line-height:1.25">개발 환경 4단계<br>완성!</h2>
+    <p class="t" style="margin:16px 0 0;font-size:20px;font-weight:700">VS Code &nbsp;<span style="color:var(--muted)">·</span>&nbsp; Python 3.11 &nbsp;<span style="color:var(--muted)">·</span>&nbsp; 가상환경 &nbsp;<span style="color:var(--muted)">·</span>&nbsp; hello world</p>
+    <p class="g" style="margin:20px 0 0;font-size:18px">에러가 났다면 → 에러 메시지를 그대로 댓글로 남겨주세요</p>
+  </div>
+  <div style="background:var(--teal);color:var(--teal-ink);border-radius:18px;width:400px;height:400px;padding:36px;display:flex;flex-direction:column;gap:10px">
+    <b style="font-size:16px;letter-spacing:.08em">NEXT</b>
+    <b style="font-size:36px">2강</b>
+    <ul style="margin:14px 0 0;padding-left:22px;font-size:19px;font-weight:700;line-height:1.6"><li>필요한 라이브러리 설치·사용하기</li><li>간단한 웹 화면 띄우기</li></ul>
+    <span style="margin-top:auto;font-size:16px;color:#0B4A44">오늘 만든 .venv 위에서 시작해요</span>
+  </div>
+</section>
+
+<div class="shot-layer" id="shotLayer" aria-hidden="true">
+  <div class="vsc" role="img" aria-label="Select Interpreter, Python 3.11.9">
+    <div class="vsc-h">Select Interpreter</div>
+    <div class="vsc-in">Selected interpreter: .\.venv\Scripts\python.exe</div>
+    <div class="vsc-row on"><b>+</b> Create Virtual Environment...</div>
+    <div class="vsc-row">Enter interpreter path...</div>
+    <div class="vsc-row"><span>Use Python from `python.defaultInterpreterPath` setting</span><span class="vsc-path">.\.venv\Scripts\python.exe</span></div>
+    <div class="vsc-row rec"><b>Python 3.11.9 (venv)</b><span class="vsc-path">.\.venv\Scripts\python.exe</span><span class="vsc-side">Recommended</span></div>
+    <div class="vsc-row"><b>Python 3.11.9</b><span class="vsc-path">D:\python3119\python.exe</span></div>
+    <div class="vsc-row"><b>Python 3.11.9</b><span class="vsc-path">D:\Python311\python.exe</span></div>
+    <div class="vsc-row"><b>Python 3.11.9 (venv)</b><span class="vsc-path">.\.venv\Scripts\python.exe</span><span class="vsc-side">Workspace</span></div>
+    <span class="vsc-note">클릭하면 닫기 · 다음을 다시 누르면 넘어갑니다</span>
+  </div>
+</div>
+
+</div>
+</div>
+</div>
+
+<nav class="bar" aria-label="슬라이드 이동">
+  <a href="index.html" id="home" aria-label="목차로">H</a>
+  <button type="button" id="prev" aria-label="이전 슬라이드">◀ 이전</button>
+  <span class="count" id="count" aria-live="polite">1 / 16</span>
+  <button type="button" id="next" aria-label="다음 슬라이드">다음 ▶</button>
+  <div class="dotsnav" id="dots"></div>
+  <span class="hint">← → 방향키 · H 목차 · F 전체화면</span>
+  <button type="button" id="fs">전체화면</button>
+</nav>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage'), frame=document.getElementById('frame');
+  const count=document.getElementById('count'), dots=document.getElementById('dots');
+  const flowSlide=document.querySelector('.flow');
+  const interpSlide=document.getElementById('interpSlide');
+  const shot=document.getElementById('shotLayer');
+  const flowSteps=[...flowSlide.querySelectorAll('.flow-step')];
+  const flowArrows=[...flowSlide.querySelectorAll('.flow-arrow')];
+  let i=0, flowIdx=0;
+  function paintFlow(){
+    flowSteps.forEach((el,k)=>el.classList.toggle('is-on',k===flowIdx));
+    flowArrows.forEach((el,k)=>el.classList.toggle('is-on',k===flowIdx-1));
+  }
+  slides.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+'번 슬라이드');b.onclick=()=>go(k);dots.appendChild(b)});
+  function go(n,flowAt){
+    const next=Math.max(0,Math.min(slides.length-1,n));
+    if(slides[next]===flowSlide){
+      flowIdx=flowAt!=null?flowAt:(next>i?0:flowSteps.length-1);
+      if(next===i) flowIdx=0;
+      paintFlow();
+    }
+    i=next;
+    closeShot();
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    [...dots.children].forEach((d,k)=>d.setAttribute('aria-current',String(k===i)));
+    count.textContent=(i+1)+' / '+slides.length;
+    try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+  }
+  function closeShot(){shot.classList.remove('on');shot.setAttribute('aria-hidden','true')}
+  function openShot(){shot.classList.add('on');shot.setAttribute('aria-hidden','false')}
+  function forward(){
+    if(shot.classList.contains('on')){go(i+1);return}
+    if(slides[i]===flowSlide && flowIdx<flowSteps.length-1){flowIdx++;paintFlow();return}
+    if(slides[i]===interpSlide){openShot();return}
+    go(i+1);
+  }
+  function back(){
+    if(slides[i]===flowSlide && flowIdx>0){flowIdx--;paintFlow();return}
+    go(i-1);
+  }
+  function fit(){
+    const fs=document.fullscreenElement===frame;
+    if(fs){frame.style.width='';frame.style.height=''}
+    else{
+      const vp=frame.parentElement.getBoundingClientRect();
+      const W=stage.offsetWidth, H=stage.offsetHeight;
+      const box=Math.min(vp.width/W,vp.height/H);
+      frame.style.width=(W*box)+'px';
+      frame.style.height=(H*box)+'px';
+    }
+    const r=frame.getBoundingClientRect();
+    const W=stage.offsetWidth, H=stage.offsetHeight;
+    const sc=Math.min(r.width/W,r.height/H);
+    stage.style.transform='scale('+sc+')';
+    stage.style.left=((r.width-W*sc)/2)+'px';
+    stage.style.top=((r.height-H*sc)/2)+'px';
+  }
+  function toggleFs(){
+    if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen().catch(()=>{})}
+    else if(frame.requestFullscreen){frame.requestFullscreen().catch(()=>{})}
+  }
+  shot.addEventListener('click',closeShot);
+  document.getElementById('prev').onclick=()=>back();
+  document.getElementById('next').onclick=()=>forward();
+  document.getElementById('fs').onclick=toggleFs;
+  document.addEventListener('keydown',e=>{
+    if(shot.classList.contains('on')&&e.key==='Escape'){e.preventDefault();closeShot();return}
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();forward()}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();back()}
+    else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='h'||e.key==='H'){e.preventDefault();location.href='index.html'}
+    else if(e.key==='f'||e.key==='F')toggleFs();
+  });
+  new ResizeObserver(fit).observe(frame.parentElement);
+  window.addEventListener('resize',fit);
+  document.addEventListener('fullscreenchange',fit);
+  const m=/^#s(\d+)$/.exec(location.hash||'');
+  go(m?parseInt(m[1],10)-1:0); fit();
+})();
+</script>
