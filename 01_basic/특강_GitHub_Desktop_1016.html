@@ -100,6 +100,16 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
 .dots button{width:10px;height:10px;padding:0;border-radius:50%;background:#2A3854;border:none}
 .dots button[aria-current="true"]{background:var(--y)}
 .hint{margin-left:auto}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto!important;overflow:visible!important;display:block!important;background:#0B1424!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar{display:none!important}
+  .viewport,.frame,.stage{display:block!important;position:static!important;width:1920px!important;height:auto!important;min-height:0!important;transform:none!important;left:auto!important;top:auto!important;overflow:visible!important;padding:0!important;margin:0!important;border-radius:0!important}
+  .slide{display:flex!important;position:relative!important;width:1920px;height:1080px;inset:auto!important;overflow:hidden;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+}
 </style>
 </head>
 <body>
@@ -300,27 +310,27 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
 <!-- 6 용어 -->
 <section class="slide">
   <div class="top"><span class="kick yy">용어</span></div>
-  <h2>꼭 알아야 할 용어 9개</h2>
-  <div class="grid3 fill">
-    <div class="card g" style="display:flex;flex-direction:column;gap:18px;padding:26px 30px">
+  <h2>꼭 알아야 할 용어 5개</h2>
+  <div class="grid2 fill">
+    <div class="card g" style="display:flex;flex-direction:column;gap:22px;padding:36px 40px">
       <span class="pill g" style="align-self:flex-start">내 컴퓨터에서</span>
-      <div><div style="font-size:30px;font-weight:900" class="git">Repository</div><div style="font-size:22px;color:var(--sub);line-height:1.45">저장소. 프로젝트 폴더와 버전 기록 전체</div></div>
-      <div><div style="font-size:30px;font-weight:900" class="git">Stage</div><div style="font-size:22px;color:var(--sub);line-height:1.45">이번 커밋에 넣을 파일 고르기 · Desktop에선 체크박스</div></div>
-      <div><div style="font-size:30px;font-weight:900" class="git">Commit</div><div style="font-size:22px;color:var(--sub);line-height:1.45">지금 상태를 한 버전으로 저장</div></div>
-      <div><div style="font-size:30px;font-weight:900" class="git">Branch · main</div><div style="font-size:22px;color:var(--sub);line-height:1.45">작업 줄기. 기본 줄기 이름은 main</div></div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly">
+        <div><div style="font-size:42px;font-weight:900" class="git">Repository</div><div style="font-size:26px;color:var(--sub);line-height:1.45;margin-top:8px">저장소. 프로젝트 폴더와 버전 기록 전체. 이름은 보통 프로젝트 이름과 같게 합니다.</div></div>
+        <div><div style="font-size:42px;font-weight:900" class="git">Commit</div><div style="font-size:26px;color:var(--sub);line-height:1.45;margin-top:8px">지금 상태를 한 버전으로 저장</div></div>
+      </div>
     </div>
-    <div class="card h" style="display:flex;flex-direction:column;gap:18px;padding:26px 30px">
+    <div class="card h" style="display:flex;flex-direction:column;gap:22px;padding:36px 40px">
       <span class="pill h" style="align-self:flex-start">GitHub와 주고받기</span>
-      <div><div style="font-size:30px;font-weight:900" class="hub">Push</div><div style="font-size:22px;color:var(--sub);line-height:1.45">내 커밋을 GitHub에 올리기</div></div>
-      <div><div style="font-size:30px;font-weight:900" class="hub">Fetch</div><div style="font-size:22px;color:var(--sub);line-height:1.45">GitHub에 새 변경이 있는지 <b class="tx">확인만</b></div></div>
-      <div><div style="font-size:30px;font-weight:900" class="hub">Pull</div><div style="font-size:22px;color:var(--sub);line-height:1.45">새 변경을 내 컴퓨터로 <b class="tx">받아서 합치기</b></div></div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly">
+        <div><div style="font-size:42px;font-weight:900" class="hub">Push</div><div style="font-size:26px;color:var(--sub);line-height:1.45;margin-top:8px">내 커밋을 GitHub에 올리기</div></div>
+        <div><div style="font-size:42px;font-weight:900" class="hub">Fetch</div><div style="font-size:26px;color:var(--sub);line-height:1.45;margin-top:8px">GitHub에 새 변경이 있는지 <b style="color:var(--tx)">확인만</b></div></div>
+        <div><div style="font-size:42px;font-weight:900" class="hub">Pull</div><div style="font-size:26px;color:var(--sub);line-height:1.45;margin-top:8px">새 변경을 내 컴퓨터로 <b style="color:var(--tx)">받아서 합치기</b></div></div>
+      </div>
     </div>
-    <div class="card yb" style="display:flex;flex-direction:column;gap:18px;padding:26px 30px">
-      <span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill y">함께 작업하기</span><span class="pill r" style="font-size:17px">실습은 심화</span></span>
-      <div><div style="font-size:30px;font-weight:900" class="yy">Merge</div><div style="font-size:22px;color:var(--sub);line-height:1.45">두 갈래의 작업을 하나로 합치기</div></div>
-      <div><div style="font-size:30px;font-weight:900" class="yy">Pull Request</div><div style="font-size:22px;color:var(--sub);line-height:1.45">"내 변경을 합쳐 주세요" 요청. 확인 후 Merge</div></div>
-      <div style="margin-top:auto;font-size:22px;color:var(--sub);line-height:1.6;border-top:1.5px solid var(--line);padding-top:16px">순서<br><b style="color:var(--tx)">Stage → Commit → Push → Pull</b></div>
-    </div>
+  </div>
+  <div class="note" style="display:flex;flex-direction:column;gap:12px">
+    <div><span class="pill y" style="margin-right:14px;font-size:20px">참고</span><b>Stage</b>는 원래 Git에 있는 단계입니다. Desktop에는 따로 없고, 파일을 선택하는 것이 Stage입니다.</div>
+    <div><span class="pill y" style="margin-right:14px;font-size:20px">이후 협업</span><b>Branch</b>는 작업 줄기이고 기본 이름은 main, <b>Merge</b>는 두 갈래를 합치기, <b>Pull Request</b>는 내 변경을 합쳐 달라는 요청입니다.</div>
   </div>
   <div class="foot"><span>특강 · Git과 GitHub</span><span>06</span></div>
 </section>
@@ -338,14 +348,15 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
     <div class="card" style="border-color:var(--git);border-top-width:12px;display:flex;flex-direction:column;gap:16px">
       <span class="pill g" style="align-self:flex-start;font-size:24px">STEP 2</span>
       <div style="font-size:46px;font-weight:900" class="git">내 컴퓨터에서</div>
-      <ol class="steps s2s" style="gap:14px"><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">1</span>프로젝트 폴더 연결</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">2</span>.gitignore 설정</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">3</span>Desktop 화면 익히기</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">4</span>첫 커밋</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">5</span>되돌리기 · History</li></ol>
+      <ol class="steps s2s" style="gap:14px"><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">1</span>프로젝트별 Repository 설정</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">2</span>.gitignore 설정</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">3</span>Desktop 화면 익히기</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">4</span>첫 커밋</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">5</span>되돌리기 · History</li></ol>
     </div>
     <div class="card" style="border-color:var(--hub);border-top-width:12px;display:flex;flex-direction:column;gap:16px">
       <span class="pill h" style="align-self:flex-start;font-size:24px">STEP 3</span>
       <div style="font-size:46px;font-weight:900" class="hub">GitHub로</div>
-      <ol class="steps s3s" style="gap:14px"><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">1</span>Publish로 첫 업로드</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">2</span>매일 저장·커밋·푸시</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">3</span>Fetch · Pull 받기</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">4</span><span>Merge · PR 용어<small style="font-size:20px">실습은 심화 과정</small></span></li></ol>
+      <ol class="steps s3s" style="gap:14px"><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">1</span>Publish로 첫 업로드</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">2</span>매일 저장·커밋·푸시</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">3</span>Fetch · Pull 받기</li></ol>
     </div>
   </div>
+  <div class="note"><span class="pill y" style="margin-right:14px;font-size:20px">참고</span><b>Branch, Merge, Pull Request</b>는 심화 과정에서 합니다.</div>
   <div class="foot"><span>특강 · GitHub Desktop</span><span>07</span></div>
 </section>
 
@@ -390,14 +401,14 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
   <div class="foot"><span>특강 · GitHub Desktop</span><span>09</span></div>
 </section>
 
-<!-- 10 폴더 연결 -->
+<!-- 10 Repository 설정 -->
 <section class="slide">
   <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 on">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">1 / 6</span></div>
-  <h2>AI 개발 프로젝트 폴더를 연결합니다</h2>
+  <h2>프로젝트별 Repository를 설정합니다</h2>
   <p class="lead">예) <span class="code git">d:\myproject\aidev_base01</span></p>
   <div class="grid2 fill">
     <div class="card g" style="display:flex;flex-direction:column;gap:18px">
-      <span class="pill g" style="align-self:flex-start">오늘은 이쪽</span>
+      <span class="pill g" style="align-self:flex-start">Case 1</span>
       <h3 style="margin:0">이미 파일이 있는 폴더</h3>
       <ol class="steps s2s" style="gap:16px">
         <li style="font-size:27px"><span class="n" style="width:46px;height:46px;font-size:23px">1</span><span><span class="code">File → Add local repository</span></span></li>
@@ -407,7 +418,7 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
       <p style="font-size:23px;margin-top:auto">파일이 이미 있으니 README는 만들지 않습니다.</p>
     </div>
     <div class="card" style="display:flex;flex-direction:column;gap:18px">
-      <span class="pill" style="align-self:flex-start;background:var(--panel2);color:var(--sub)">참고</span>
+      <span class="pill h" style="align-self:flex-start">Case 2</span>
       <h3 style="margin:0">빈 폴더에서 새로 시작</h3>
       <ol class="steps s2s" style="gap:16px">
         <li style="font-size:27px"><span class="n" style="width:46px;height:46px;font-size:23px">1</span><span><span class="code">File → New repository</span></span></li>
@@ -416,7 +427,7 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
       </ol>
     </div>
   </div>
-  <div class="note">연결되면 왼쪽 위 <b>Current repository</b>에 폴더 이름이 보입니다.</div>
+  <div class="note">설정되면 왼쪽 위 <b>Current repository</b>에 프로젝트 이름이 보입니다.</div>
   <div class="foot"><span>특강 · GitHub Desktop</span><span>10</span></div>
 </section>
 
@@ -463,7 +474,7 @@ __pycache__/</pre>
             <div class="file"><span class="cb"></span>app.py</div>
             <div class="file"><span class="cb"></span>requirements.txt</div>
             <div class="commit">
-              <div class="inp">챗봇 class추가</div>
+              <div class="inp">챗봇 디자인 적용</div>
               <div class="inp ph">Description</div>
               <div class="cbtn">Commit to main</div>
             </div>
@@ -472,9 +483,8 @@ __pycache__/</pre>
             <span style="color:#8B949E">app.py</span><br>
             import streamlit as st<br>
             <span class="d">- st.title("챗봇")</span>
-            <span class="a">+ class ChatBot:</span>
-            <span class="a">+     def __init__(self):</span>
-            <span class="a">+         self.history = []</span>
+            <span class="a">+ st.title("AI 챗봇")</span>
+            <span class="a">+ st.caption("무엇이든 물어보세요")</span>
           </div>
         </div>
       </div>
@@ -503,21 +513,31 @@ __pycache__/</pre>
     <div style="display:flex;flex-direction:column;gap:26px">
       <ol class="steps s2s">
         <li><span class="n">1</span><span>왼쪽 <b class="git">Changes</b> 탭</span></li>
-        <li><span class="n">2</span><span>올릴 파일만 체크<small>이 체크가 바로 <b class="yy">Stage</b>입니다</small></span></li>
-        <li><span class="n">3</span><span>Summary에 한 줄 메모<small>예) <span class="code">챗봇 class추가</span></small></span></li>
-        <li><span class="n">4</span><span><b class="git">Commit to main</b> 클릭</span></li>
+        <li><span class="n">2</span><span>올릴 파일만 체크<small>Git에서는 이 단계가 <b class="yy">Stage</b>입니다</small></span></li>
+        <li><span class="n">3</span><span>Summary에 한 줄 메모<small>예) <span class="code">챗봇 기본 소스 업로드</span></small></span></li>
+        <li><span class="n">4</span><span><b class="git">Commit 1 file to main</b> 클릭</span></li>
       </ol>
       <div class="card g" style="padding:24px 30px"><p style="font-size:25px"><b class="git">main</b>은 기본 작업 줄기 이름입니다. 지금 줄기에 스냅샷을 하나 남긴다고 보면 됩니다.</p></div>
     </div>
-    <div class="win" style="display:flex;flex-direction:column;align-self:start">
-      <div class="tabs"><span class="on">Changes 3</span><span>History</span></div>
-      <div class="file"><span class="cb"></span>app.py</div>
-      <div class="file"><span class="cb"></span>requirements.txt</div>
-      <div class="file" style="background:#2D1418"><span class="cb off"></span><span style="color:#FFA198">.env</span><span style="margin-left:auto;font-family:var(--f);font-size:17px;color:#FFA198">보이면 체크 해제!</span></div>
-      <div class="commit" style="margin-top:0;padding:20px">
-        <div class="inp" style="border-color:var(--y)">챗봇 class추가</div>
-        <div class="inp ph" style="height:80px">Description</div>
-        <div class="cbtn" style="font-size:22px;padding:14px">Commit to main</div>
+    <div class="win" style="display:flex;flex-direction:column;background:#fff;color:#24292F;border-color:#d0d7de">
+      <div class="tabs" style="border-color:#d0d7de">
+        <span class="on" style="color:#24292F;box-shadow:inset 0 -3px 0 #0969da">Changes <b style="display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:#0969da;color:#fff;font-size:14px">1</b></span>
+        <span style="color:#656d76">History</span>
+      </div>
+      <div style="margin:12px 14px;border:1px solid #d0d7de;border-radius:6px;padding:8px 12px;color:#8c959f;font-size:18px">Filter</div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:20px"><span class="cb"></span>1 changed file</div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;background:#f6f8fa;font-size:20px"><span class="cb"></span>app.py<span style="margin-left:auto;width:16px;height:16px;border-radius:3px;background:#d4a017"></span></div>
+      <div style="flex:1"></div>
+      <div style="padding:14px 16px 16px;border-top:1px solid #d0d7de;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;border:1px solid #d0d7de;border-radius:6px;padding:8px 12px;font-size:20px"><span style="width:28px;height:28px;border-radius:50%;background:#e85d4c;flex:none"></span>챗봇 기본 소스 업로드</div>
+        <div style="border:1px solid #d0d7de;border-radius:6px;padding:10px 12px;min-height:78px;color:#8c959f;font-size:18px">Description</div>
+        <div style="display:flex;align-items:center;gap:14px;color:#656d76;font-size:18px">
+          <span style="width:18px;height:18px;border-radius:50%;border:2px solid #656d76"></span>
+          <span style="width:18px;height:18px;border-radius:4px;border:2px solid #656d76"></span>
+          <span style="background:#1a7f37;color:#fff;border-radius:999px;padding:1px 8px;font-size:13px;font-weight:700">New</span>
+          <span style="width:16px;height:16px;border-radius:50%;border:2px solid #656d76"></span>
+        </div>
+        <div class="cbtn" style="background:#0969da;font-size:20px;padding:12px">Commit 1 file to main</div>
       </div>
     </div>
   </div>
@@ -563,14 +583,25 @@ __pycache__/</pre>
   <div class="fill" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;min-height:0">
     <div class="win" style="align-self:start;font-size:24px">
       <div class="tabs"><span>Changes</span><span class="on">History</span></div>
-      <div style="padding:20px 24px;background:#1F3A5F;border-bottom:1px solid #30363D">챗봇 제목 변경<div style="font-size:18px;color:#79C0FF;margin-top:4px">방금</div></div>
-      <div style="padding:20px 24px;border-bottom:1px solid #30363D">입력 검사 추가<div style="font-size:18px;color:#8B949E;margin-top:4px">어제</div></div>
-      <div style="padding:20px 24px">챗봇 class추가<div style="font-size:18px;color:#8B949E;margin-top:4px">첫 커밋 · 맨 아래</div></div>
+      <div style="background:#fff;color:#24292F">
+        <div style="padding:18px 22px;background:#d7ebff;border-bottom:1px solid #d0d7de">
+          <div style="font-weight:700">챗봇 디자인 적용</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:16px;color:#656d76;font-weight:500"><span style="width:18px;height:18px;border-radius:50%;background:#6e7781;flex:none"></span>lippana · 29 minutes ago</div>
+        </div>
+        <div style="padding:18px 22px;border-bottom:1px solid #d0d7de">
+          <div style="font-weight:700">입력검사 추가</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:16px;color:#656d76;font-weight:500"><span style="width:18px;height:18px;border-radius:50%;background:#6e7781;flex:none"></span>lippana · 29 minutes ago</div>
+        </div>
+        <div style="padding:18px 22px">
+          <div style="font-weight:700">챗봇 기본 소스 업로드</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:16px;color:#656d76;font-weight:500"><span style="width:18px;height:18px;border-radius:50%;background:#6e7781;flex:none"></span>lippana · 30 minutes ago</div>
+        </div>
+      </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:22px">
       <p style="font-size:30px;font-weight:700;line-height:1.5">최신 커밋이 맨 위에 쌓입니다.<br>메시지만 봐도 무엇을 했는지 알아야 합니다.</p>
       <div class="card" style="border-color:var(--red);background:#22151A;padding:24px 30px"><h3 class="red" style="font-size:28px">이런 메시지는 그만</h3><p><span class="code">수정</span> <span class="code">asdf</span> <span class="code">최종</span> <span class="code">진짜최종</span></p></div>
-      <div class="card" style="border-color:var(--grn);background:#12241A;padding:24px 30px"><h3 class="grn" style="font-size:28px">무엇을 했는지 한 줄로</h3><p><span class="code">챗봇 제목 변경</span> <span class="code">입력 검사 추가</span></p></div>
+      <div class="card" style="border-color:var(--grn);background:#12241A;padding:24px 30px"><h3 class="grn" style="font-size:28px">무엇을 했는지 한 줄로</h3><p><span class="code">챗봇 기본 소스 업로드</span> <span class="code">입력검사 추가</span> <span class="code">챗봇 디자인 적용</span></p></div>
     </div>
   </div>
   <div class="foot"><span>특강 · GitHub Desktop</span><span>15</span></div>
@@ -578,7 +609,7 @@ __pycache__/</pre>
 
 <!-- 16 Publish -->
 <section class="slide">
-  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 done">STEP 2 내 컴퓨터에서</span><span class="s3 on">STEP 3 GitHub로</span></div><span class="kick sub">1 / 3</span></div>
+  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 done">STEP 2 내 컴퓨터에서</span><span class="s3 on">STEP 3 GitHub로</span></div><span class="kick sub">첫 업로드</span></div>
   <h2>처음 한 번은 <span class="hub">Publish repository</span></h2>
   <div class="fill" style="display:grid;grid-template-columns:1.1fr 1fr;gap:44px;min-height:0">
     <ol class="steps s3s">
@@ -601,84 +632,39 @@ __pycache__/</pre>
   <div class="foot"><span>특강 · GitHub Desktop</span><span>16</span></div>
 </section>
 
-<!-- 17 매일 세 번 -->
+<!-- 17 내가 고친 경우 -->
 <section class="slide">
-  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 done">STEP 2 내 컴퓨터에서</span><span class="s3 on">STEP 3 GitHub로</span></div><span class="kick sub">2 / 3</span></div>
-  <h2>다음부터는 이 세 번만 반복합니다</h2>
-  <p class="lead">Publish는 처음 한 번입니다.</p>
+  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 done">STEP 2 내 컴퓨터에서</span><span class="s3 on">STEP 3 GitHub로</span></div><span class="kick git">보내기</span></div>
+  <h2>내가 고친 경우, <span class="git">보내기</span></h2>
+  <p class="lead">이 컴퓨터에서 고친 내용은 GitHub로 올립니다. Publish는 처음 한 번이고, 다음부터는 이 순서입니다.</p>
   <div class="fill" style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:22px;align-items:center">
-    <div class="card" style="text-align:center;padding:50px 20px"><div style="font-size:30px;color:var(--sub)">1</div><div style="font-size:52px;font-weight:900;margin:10px 0">저장</div><span class="code" style="font-size:28px">Ctrl + S</span></div>
+    <div class="card" style="text-align:center;padding:48px 20px"><div style="font-size:30px;color:var(--sub)">1</div><div style="font-size:48px;font-weight:900;margin:10px 0">저장</div><span class="code" style="font-size:26px">Ctrl + S</span><div style="font-size:24px;color:var(--sub);margin-top:14px">파일을 먼저 저장</div></div>
     <svg width="70" height="50" viewBox="0 0 70 50"><path d="M4 25h54M44 9l16 16-16 16" fill="none" stroke="#76849C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="card g" style="text-align:center;padding:50px 20px"><div style="font-size:30px;color:var(--sub)">2</div><div style="font-size:52px;font-weight:900;margin:10px 0" class="git">Commit</div><div style="font-size:26px;color:var(--sub)">한 줄 메모와 세이브</div></div>
+    <div class="card g" style="text-align:center;padding:48px 20px"><div style="font-size:30px;color:var(--sub)">2</div><div style="font-size:48px;font-weight:900;margin:10px 0" class="git">Commit</div><div style="font-size:24px;color:var(--sub);margin-top:14px">한 줄 메모와 세이브<br>예) 챗봇 디자인 적용</div></div>
     <svg width="70" height="50" viewBox="0 0 70 50"><path d="M4 25h54M44 9l16 16-16 16" fill="none" stroke="#76849C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="card h" style="text-align:center;padding:50px 20px;box-shadow:0 0 0 6px rgba(76,201,240,.18)"><div style="font-size:30px;color:var(--sub)">3</div><div style="font-size:52px;font-weight:900;margin:10px 0" class="hub">Push</div><div style="font-size:26px;color:var(--sub)">Push origin 클릭</div></div>
+    <div class="card h" style="text-align:center;padding:48px 20px;box-shadow:0 0 0 6px rgba(76,201,240,.18)"><div style="font-size:30px;color:var(--sub)">3</div><div style="font-size:48px;font-weight:900;margin:10px 0" class="hub">Push</div><div style="font-size:24px;color:var(--sub);margin-top:14px"><b class="hub">Push origin</b> 클릭<br>GitHub로 보내기</div></div>
   </div>
-  <div class="note">저장, 커밋, 푸시. 이 세 번이 습관이 되면 됩니다.</div>
+  <div class="note r"><span class="pill r" style="margin-right:14px;font-size:20px">고려할 점</span>다른 사람도 고칠 수 있다면, 보내기 전에 <b>가져오기를 먼저</b> 합니다. 받지 않고 Push하면 서로의 수정이 부딪칩니다.</div>
   <div class="foot"><span>특강 · GitHub Desktop</span><span>17</span></div>
 </section>
 
-<!-- 18 Fetch Pull -->
+<!-- 18 다른 곳에서 고친 경우 -->
 <section class="slide">
-  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 done">STEP 2 내 컴퓨터에서</span><span class="s3 on">STEP 3 GitHub로</span></div><span class="kick sub">3 / 3</span></div>
-  <h2>다른 곳에서 고쳤다면 <span class="hub">Fetch</span> → <span class="hub">Pull</span></h2>
-  <div class="fill" style="position:relative">
-    <svg width="1728" height="420" viewBox="0 0 1728 420" fill="none">
-      <g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="60" y="120" width="300" height="190" rx="18" fill="#131F35" stroke="#FF9F43" stroke-width="5"/>
-        <path d="M150 350h120M210 310v40" stroke="#FF9F43" stroke-width="7"/>
-        <path d="M760 250a70 70 0 0 1-8-139.5A95 95 0 0 1 940 108a64 64 0 0 1-7 142z" fill="#13223C" stroke="#4CC9F0" stroke-width="7"/>
-        <rect x="1368" y="120" width="300" height="190" rx="18" fill="#131F35" stroke="#FF9F43" stroke-width="5"/>
-        <path d="M1458 350h120M1518 310v40" stroke="#FF9F43" stroke-width="7"/>
-        <path d="M380 190H640M620 172l20 18-20 18" stroke="#FF9F43" stroke-width="8"/>
-        <path d="M1000 150H1340M1320 132l20 18-20 18" stroke="#4CC9F0" stroke-width="7" stroke-dasharray="4 18"/>
-        <path d="M1000 240H1340M1320 222l20 18-20 18" stroke="#4CC9F0" stroke-width="9"/>
-      </g>
-    </svg>
-    <div style="position:absolute;left:60px;top:160px;width:300px;text-align:center"><div style="font-size:34px;font-weight:900">학교 PC</div><div style="font-size:22px;color:var(--sub);margin-top:6px">고치고 커밋</div></div>
-    <div style="position:absolute;left:400px;top:130px;font-size:28px;font-weight:900" class="git">Push</div>
-    <div style="position:absolute;left:700px;top:150px;width:300px;text-align:center"><div style="font-size:30px;font-weight:900" class="hub">GitHub</div></div>
-    <div style="position:absolute;left:1030px;top:96px;font-size:26px;font-weight:900" class="hub">① Fetch · 새 거 있나 확인</div>
-    <div style="position:absolute;left:1030px;top:258px;font-size:26px;font-weight:900" class="hub">② Pull · 실제로 받기</div>
-    <div style="position:absolute;left:1368px;top:160px;width:300px;text-align:center"><div style="font-size:34px;font-weight:900">집 PC</div><div style="font-size:22px;color:var(--sub);margin-top:6px">이어서 작업</div></div>
+  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 done">STEP 2 내 컴퓨터에서</span><span class="s3 on">STEP 3 GitHub로</span></div><span class="kick hub">가져오기</span></div>
+  <h2>다른 곳에서 고친 경우, <span class="hub">가져오기</span></h2>
+  <p class="lead">학교 PC나 다른 컴퓨터에서 올린 내용은, 작업하기 전에 이 컴퓨터로 받아 옵니다.</p>
+  <div class="fill" style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:22px;align-items:center">
+    <div class="card h" style="text-align:center;padding:48px 20px"><div style="font-size:30px;color:var(--sub)">1</div><div style="font-size:48px;font-weight:900;margin:10px 0" class="hub">Fetch</div><div style="font-size:24px;color:var(--sub);margin-top:14px"><b class="hub">Fetch origin</b> 클릭<br>새 내용이 있는지만 확인</div></div>
+    <svg width="70" height="50" viewBox="0 0 70 50"><path d="M4 25h54M44 9l16 16-16 16" fill="none" stroke="#76849C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="card" style="text-align:center;padding:48px 20px"><div style="font-size:30px;color:var(--sub)">2</div><div style="font-size:48px;font-weight:900;margin:10px 0">버튼 변경</div><div style="font-size:24px;color:var(--sub);margin-top:14px">새 내용이 있으면<br><span class="code">Fetch origin</span> → <span class="code hub">Pull origin</span></div></div>
+    <svg width="70" height="50" viewBox="0 0 70 50"><path d="M4 25h54M44 9l16 16-16 16" fill="none" stroke="#76849C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="card h" style="text-align:center;padding:48px 20px;box-shadow:0 0 0 6px rgba(76,201,240,.18)"><div style="font-size:30px;color:var(--sub)">3</div><div style="font-size:48px;font-weight:900;margin:10px 0" class="hub">Pull</div><div style="font-size:24px;color:var(--sub);margin-top:14px"><b class="hub">Pull origin</b> 클릭<br>내 컴퓨터로 가져오기</div></div>
   </div>
-  <div class="grid2">
-    <div class="card h" style="padding:22px 30px"><p style="font-size:25px"><b class="hub">Fetch origin</b> 버튼을 누르면 새 내용을 확인하고, 있으면 버튼이 <b class="hub">Pull origin</b>으로 바뀝니다.</p></div>
-    <div class="card" style="padding:22px 30px"><p style="font-size:25px">작업 시작 전에 Pull부터. 명령어로는 <span class="code">git pull origin main</span> 과 같습니다.</p></div>
-  </div>
+  <div class="note">다른 곳에서 고친 내용은 <b>Pull origin</b>으로 가져옵니다. Fetch는 확인만 하고, 파일은 바뀌지 않습니다.</div>
   <div class="foot"><span>특강 · GitHub Desktop</span><span>18</span></div>
 </section>
 
-<!-- 19 Merge PR 용어 -->
-<section class="slide">
-  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 done">STEP 2 내 컴퓨터에서</span><span class="s3 on">STEP 3 GitHub로</span></div><span class="kick sub">미리 보기</span></div>
-  <h2><span class="yy">Merge</span>와 Pull Request, 용어만 알아 둡니다</h2>
-  <svg width="1728" height="230" viewBox="0 0 1728 230" fill="none">
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <path d="M40 170H1690" stroke="#FF9F43" stroke-width="10"/>
-      <path d="M420 170C500 170 520 60 620 60H1100C1200 60 1220 170 1300 170" stroke="#FFD166" stroke-width="10"/>
-      <circle cx="160" cy="170" r="22" fill="#0B1424" stroke="#FF9F43" stroke-width="9"/>
-      <circle cx="420" cy="170" r="22" fill="#0B1424" stroke="#FF9F43" stroke-width="9"/>
-      <circle cx="740" cy="60" r="22" fill="#0B1424" stroke="#FFD166" stroke-width="9"/>
-      <circle cx="980" cy="60" r="22" fill="#0B1424" stroke="#FFD166" stroke-width="9"/>
-      <circle cx="1300" cy="170" r="30" fill="#FFD166"/>
-      <circle cx="1560" cy="170" r="22" fill="#0B1424" stroke="#FF9F43" stroke-width="9"/>
-    </g>
-  </svg>
-  <div style="position:relative;height:0">
-    <span class="pill g" style="position:absolute;left:40px;top:-48px">main · 지금 잘 돌아가는 챗봇</span>
-    <span class="pill y" style="position:absolute;left:700px;top:-160px">브랜치 · 예) RAG 기능 개발</span>
-    <span style="position:absolute;left:1250px;top:-44px;font-size:24px;font-weight:900" class="yy">Merge</span>
-  </div>
-  <div class="fill" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;min-height:0;align-content:start">
-    <div class="card"><h3 class="git" style="font-size:30px">Branch</h3><p style="font-size:23px">main을 그대로 두고 갈라져 나온 작업 줄기. 새 기능은 여기서 시험합니다.</p></div>
-    <div class="card"><h3 class="hub" style="font-size:30px">Pull Request</h3><p style="font-size:23px">"브랜치에서 고친 내용을 main에 합쳐 주세요" 하고 GitHub에서 보내는 요청입니다.</p></div>
-    <div class="card yb"><h3 class="yy" style="font-size:30px">Merge</h3><p style="font-size:23px">확인이 끝난 브랜치를 main에 합칩니다. 합친 기록도 History에 남습니다.</p></div>
-  </div>
-  <div class="note">브랜치를 만들고 Pull Request로 Merge하는 실습은 <b>심화 과정</b>에서 RAG 기능을 붙이며 함께 합니다.</div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>19</span></div>
-</section>
-
-<!-- 20 마무리 -->
+<!-- 19 마무리 -->
 <section class="slide" style="justify-content:center;gap:34px">
   <div class="kick yy">특강 정리</div>
   <div style="font-size:92px;font-weight:900;letter-spacing:-.03em;line-height:1.15"><span class="git">Git</span>은 기록,<br><span class="hub">GitHub</span>는 함께 보는 곳</div>
@@ -696,7 +682,7 @@ __pycache__/</pre>
 <nav class="bar" aria-label="슬라이드 이동">
   <a href="index.html" aria-label="목차로">H</a>
   <button type="button" id="prev">◀ 이전</button>
-  <span class="count" id="count" aria-live="polite">1 / 20</span>
+  <span class="count" id="count" aria-live="polite">1 / 19</span>
   <button type="button" id="next">다음 ▶</button>
   <div class="dots" id="dots"></div>
   <span class="hint">← → 방향키 · F 전체화면</span>
@@ -717,7 +703,9 @@ __pycache__/</pre>
     count.textContent=(i+1)+' / '+slides.length;
     try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
   }
+  let printing=false;
   function fit(){
+    if(printing||window.matchMedia('print').matches)return;
     const W=1920,H=1080;
     if(document.fullscreenElement===frame){frame.style.width='';frame.style.height=''}
     else{
@@ -744,6 +732,8 @@ __pycache__/</pre>
     else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
     else if(e.key==='f'||e.key==='F')toggleFs();
   });
+  window.addEventListener('beforeprint',()=>{printing=true;frame.style.width='';frame.style.height='';stage.style.transform='none';stage.style.left='0';stage.style.top='0'});
+  window.addEventListener('afterprint',()=>{printing=false;fit()});
   new ResizeObserver(fit).observe(frame.parentElement);
   window.addEventListener('resize',fit);
   document.addEventListener('fullscreenchange',fit);
