@@ -83,6 +83,56 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
 .diff .d{background:#2D1418;color:#FFA198;display:block;padding:0 10px;border-radius:4px}
 .callout{position:absolute;width:52px;height:52px;border-radius:50%;background:var(--y);color:var(--y-d);font-size:28px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,209,102,.25)}
 
+/* structure map */
+.map{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.gbox,.hbox{border-radius:28px;padding:22px 32px 26px;background:#0C1526}
+.gbox{border:3px solid var(--git)}
+.hbox{border:3px solid var(--hub)}
+.flow-now{margin:8px 0 0;min-height:42px;font-size:30px;font-weight:800;color:#F7FBFF}
+.map.play{position:relative}
+.slide:has(.map.play){cursor:pointer}
+.map.play [data-v]{opacity:0;transform:scale(.88);transition:opacity .45s ease,transform .45s ease}
+.traveler{position:absolute;z-index:6;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:16px;background:#123044;border:3px solid #4CC9F0;color:#E8F7FF;font-weight:800;box-shadow:0 12px 28px rgba(0,0,0,.4);opacity:0;pointer-events:none;white-space:nowrap}
+.traveler b{font-size:26px;color:#7CDEFF}
+.traveler span{font-size:20px}
+.traveler.go{opacity:1;transition:left .8s ease,top .8s ease,opacity .2s}
+.map.play [data-v].on{opacity:1;transform:none}
+.map.play [data-act]{opacity:.32;transition:opacity .3s ease,transform .3s ease,filter .3s ease}
+.map.play [data-act].hot{opacity:1;transform:scale(1.06);filter:none}
+.map.play [data-act="commit"].hot svg{animation:flow-right .7s ease-in-out infinite}
+.map.play [data-act="push"].hot svg{animation:flow-up .7s ease-in-out infinite}
+.map.play [data-act="fetch"].hot svg,.map.play [data-act="pull"].hot svg{animation:flow-down .7s ease-in-out infinite}
+@keyframes flow-right{50%{transform:translateX(14px)}}
+@keyframes flow-up{50%{transform:translateY(-14px)}}
+@keyframes flow-down{50%{transform:translateY(14px)}}
+.map .pill{white-space:nowrap}
+.map-top{position:relative;min-height:48px;margin-bottom:18px}
+.map-top .cap{position:absolute;left:36%;right:11%;top:8px;text-align:center;font-size:24px;font-weight:700;color:#D5DEEC;white-space:nowrap}
+.map-flow{display:grid;grid-template-columns:210px 150px 1fr 200px;align-items:center;gap:8px}
+.work{width:168px;height:148px;border-radius:22px;border:3px solid var(--git);background:#1A1208;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.work b{font-size:26px}
+.work span{font-size:18px;color:var(--git-s);font-weight:700}
+.commit-lab{display:flex;align-items:center;gap:10px;font-size:32px;font-weight:900}
+.vers{display:flex;align-items:center;justify-content:center;gap:12px}
+.vcard{width:210px;border-radius:18px;padding:18px 8px 16px;text-align:center;font-weight:900}
+.vcard.g{background:var(--git);color:#2B1400}
+.vcard.h{background:#3EC6F0;color:#03283A}
+.vcard .vn{font-size:34px;display:flex;align-items:center;justify-content:center;gap:8px}
+.vcard small{display:block;font-size:20px;font-weight:800;margin-top:4px;white-space:nowrap}
+.vdash{width:16px;height:5px;border-radius:3px;background:#6A4A28;flex:none}
+.hbox .vdash{background:#1A5870}
+.undo,.share{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.undo b,.share b{font-size:28px}
+.undo span,.share span{font-size:20px;font-weight:700;color:var(--sub);line-height:1.35}
+.bridge{display:flex;justify-content:center;gap:64px;padding:2px 0}
+.bridge .act{display:flex;align-items:center;gap:14px}
+.bridge .act div{display:flex;flex-direction:column}
+.bridge b{font-size:30px;line-height:1.1}
+.bridge span{font-size:20px;font-weight:700;color:var(--sub)}
+.origin{width:168px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.origin b{font-size:26px}
+.origin span{font-size:18px;color:var(--hub-s);font-weight:700}
+
 /* screenshot slots */
 .shot{background:#fff;border-radius:16px;padding:14px 18px;border:2px solid var(--line)}
 .shot img{display:block;max-width:100%;max-height:300px;margin:auto}
@@ -90,6 +140,20 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
 .shot.miss img{display:none}
 .shot.miss{background:var(--panel);border-style:dashed;min-height:140px}
 .shot.miss figcaption{color:var(--mute)}
+.mail-step{cursor:pointer}
+.mail-step .n{transition:box-shadow .2s}
+.mail-step:hover .n,.mail-step.on .n{box-shadow:0 0 0 5px rgba(255,209,102,.45)}
+#shot1,#shot2,#shot3,#shot4{display:none}
+#shot1.on,#shot2.on,#shot3.on,#shot4.on{display:block}
+#shot3.on,#shot4.on{position:absolute;left:220px;right:220px;bottom:148px;z-index:8}
+#shot3 img,#shot4 img{max-height:460px}
+.shot-toggle{cursor:pointer}
+.shot-toggle.on{box-shadow:0 0 0 5px rgba(255,209,102,.45)}
+.click-ico{display:inline-block;width:26px;height:26px;margin-left:8px;vertical-align:-5px}
+.shot-frame{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto}
+.shot-frame img{width:auto;height:auto;max-height:280px}
+.acct-mark{position:absolute;left:11.5%;top:6.5%;width:53%;height:22%;border:4px solid #FF9F43;border-radius:10px;box-shadow:0 0 0 6px rgba(255,159,67,.4);pointer-events:none}
+.fetch-mark{position:absolute;left:36.5%;top:3%;width:32%;height:11%;border:4px solid #FF9F43;border-radius:8px;box-shadow:0 0 0 5px rgba(255,159,67,.45);pointer-events:none}
 
 /* nav */
 .bar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 18px;background:#0A101B;border-top:1px solid #1C2840;color:#9AA7BC;font-size:14px}
@@ -109,6 +173,8 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
   .viewport,.frame,.stage{display:block!important;position:static!important;width:1920px!important;height:auto!important;min-height:0!important;transform:none!important;left:auto!important;top:auto!important;overflow:visible!important;padding:0!important;margin:0!important;border-radius:0!important}
   .slide{display:flex!important;position:relative!important;width:1920px;height:1080px;inset:auto!important;overflow:hidden;break-after:page;page-break-after:always}
   .slide:last-child{break-after:auto;page-break-after:auto}
+  .map.play [data-v]{opacity:1!important;transform:none!important}
+  #shot1,#shot2{display:block!important}
 }
 </style>
 </head>
@@ -198,116 +264,97 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
   <div class="foot"><span>특강 · Git과 GitHub</span><span>02</span></div>
 </section>
 
-<!-- 3 차이 -->
-<section class="slide">
-  <div class="top"><span class="kick yy">차이</span></div>
-  <h2><span class="git">Git</span>은 도구, <span class="hub">GitHub</span>는 플랫폼</h2>
-  <div class="fill" style="display:grid;grid-template-columns:1.55fr 1fr;gap:30px;min-height:0">
-    <div style="display:flex;flex-direction:column;justify-content:center">
-      <div class="card g" style="padding:22px 28px;display:flex;align-items:center;gap:26px">
-        <svg width="92" height="80" viewBox="0 0 24 21" fill="none" stroke="#FF9F43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="1.5" width="20" height="13" rx="1.6"/><path d="M8 19.5h8M12 14.5v5"/></svg>
-        <div style="flex:1"><div style="font-size:30px;font-weight:900" class="git">내 컴퓨터 · Git</div><div style="font-size:23px;color:var(--sub);margin-top:4px">Commit으로 버전을 쌓고, 되돌립니다</div></div>
-        <div style="display:flex;gap:10px"><span class="pill g" style="font-size:26px">v1</span><span class="pill g" style="font-size:26px">v2</span><span class="pill g" style="font-size:26px">v3</span></div>
+<!-- 3 구조 -->
+<section class="slide" style="gap:18px;padding-top:52px">
+  <div>
+    <div style="font-size:24px;font-weight:700;color:var(--hub);margin-bottom:10px">AI 리빠나 Academy 특강 · GitHub Desktop</div>
+    <h2 style="font-size:50px"><span class="git">Git</span>은 내 컴퓨터에서 버전 관리, <span class="hub">GitHub</span>는 클라우드에서 관리</h2>
+    <p class="flow-now">파일을 저장해도 버전은 아직 없습니다</p>
+  </div>
+  <div class="map play">
+    <div class="traveler" aria-hidden="true"><b>← v3</b><span>다른 PC</span></div>
+    <div class="hbox">
+      <div class="map-top">
+        <span class="pill h" style="font-size:22px;justify-self:start;display:inline-flex;align-items:center;gap:8px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03283A" stroke-width="2.2"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.5 9 3.8 3.8 0 0 1 18 18z"/></svg>
+          GitHub · 클라우드에서 관리
+        </span>
+        <div class="cap">올린 버전이 그대로 보관됩니다</div>
+        <span></span>
       </div>
-      <div style="display:flex;justify-content:center;gap:110px;padding:14px 0">
-        <div style="display:flex;align-items:center;gap:14px"><svg width="44" height="96" viewBox="0 0 44 96"><path d="M22 6v78M6 66l16 20 16-20" fill="none" stroke="#FF9F43" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div style="font-size:32px;font-weight:900" class="git">Push</div><div style="font-size:21px;color:var(--sub)">올리기</div></div></div>
-        <div style="display:flex;align-items:center;gap:14px"><svg width="44" height="96" viewBox="0 0 44 96"><path d="M22 90V12M6 30l16-20 16 20" fill="none" stroke="#4CC9F0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div style="font-size:32px;font-weight:900" class="hub">Pull</div><div style="font-size:21px;color:var(--sub)">받아오기</div></div></div>
-      </div>
-      <div class="card h" style="padding:22px 28px;display:flex;align-items:center;gap:26px">
-        <svg width="92" height="80" viewBox="0 0 24 21" fill="none" stroke="#4CC9F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8a4 4 0 0 1-.5 9z"/></svg>
-        <div style="flex:1"><div style="font-size:30px;font-weight:900" class="hub">클라우드 · GitHub</div><div style="font-size:23px;color:var(--sub);margin-top:4px">같은 기록을 보관하고, 함께 봅니다</div></div>
-        <div style="display:flex;gap:10px"><span class="pill h" style="font-size:26px">v1</span><span class="pill h" style="font-size:26px">v2</span><span class="pill h" style="font-size:26px">v3</span></div>
+      <div class="map-flow">
+        <div class="origin">
+          <svg width="72" height="56" viewBox="0 0 72 56" fill="none" stroke="#4CC9F0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 40a12 12 0 0 1-1-24 16 16 0 0 1 30-2 11 11 0 0 1 1 22"/><path d="M36 46V28M28 36l8-8 8 8"/></svg>
+          <b>원격 저장소</b>
+          <span>origin · 백업</span>
+        </div>
+        <div></div>
+        <div class="vers">
+          <div class="vcard h" data-v="h1"><div class="vn"><svg width="22" height="26" viewBox="0 0 24 28" fill="none" stroke="#03283A" stroke-width="2"><path d="M6 2h8l6 6v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v6h6"/></svg>v1</div><small>최초 챗봇소스</small></div>
+          <span class="vdash" data-v="hd1"></span>
+          <div class="vcard h" data-v="h2"><div class="vn"><svg width="22" height="26" viewBox="0 0 24 28" fill="none" stroke="#03283A" stroke-width="2"><path d="M6 2h8l6 6v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v6h6"/></svg>v2</div><small>입력검사</small></div>
+          <span class="vdash" data-v="hd2"></span>
+          <div class="vcard h" data-v="h3"><div class="vn"><svg width="22" height="26" viewBox="0 0 24 28" fill="none" stroke="#03283A" stroke-width="2"><path d="M6 2h8l6 6v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v6h6"/></svg>v3</div><small>챗봇 디자인 적용</small></div>
+        </div>
+        <div class="share" data-act="share">
+          <svg width="78" height="52" viewBox="0 0 78 52" fill="none" stroke="#4CC9F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="14" r="7"/><circle cx="40" cy="14" r="7"/><path d="M6 40c1-8 6-12 12-12s11 4 12 12"/><path d="M28 40c1-8 6-12 12-12 4 0 7 1.5 9 4"/><rect x="50" y="16" width="24" height="18" rx="2"/><path d="M54 40h16"/></svg>
+          <b class="hub">공유 · 협업</b>
+          <span>팀원, 다른 PC</span>
+        </div>
       </div>
     </div>
-    <div class="card" style="padding:26px 30px;display:flex;flex-direction:column;justify-content:center">
-      <table style="width:100%;border-collapse:collapse;font-size:25px">
-        <tr><td></td><td class="git" style="font-weight:900;padding:12px 8px;font-size:28px">Git</td><td class="hub" style="font-weight:900;padding:12px 8px;font-size:28px">GitHub</td></tr>
-        <tr style="border-top:1.5px solid var(--line)"><td class="sub" style="padding:18px 8px">어디</td><td style="padding:18px 8px">내 컴퓨터</td><td style="padding:18px 8px">인터넷</td></tr>
-        <tr style="border-top:1.5px solid var(--line)"><td class="sub" style="padding:18px 8px">정체</td><td style="padding:18px 8px">프로그램</td><td style="padding:18px 8px">웹 서비스</td></tr>
-        <tr style="border-top:1.5px solid var(--line)"><td class="sub" style="padding:18px 8px">역할</td><td style="padding:18px 8px">기록 · 되돌리기</td><td style="padding:18px 8px">백업 · 공유 · 협업</td></tr>
-        <tr style="border-top:1.5px solid var(--line)"><td class="sub" style="padding:18px 8px">인터넷</td><td style="padding:18px 8px">없어도 됨</td><td style="padding:18px 8px">필요 · 계정</td></tr>
-      </table>
+    <div class="bridge">
+      <div class="act" data-act="push">
+        <div><b class="git">Push</b><span>GitHub로 올리기</span></div>
+        <svg width="36" height="64" viewBox="0 0 36 64"><path d="M18 60V14M6 28l12-16 12 16" fill="none" stroke="#FF9F43" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="act" data-act="fetch">
+        <svg width="36" height="64" viewBox="0 0 36 64"><path d="M18 4v46M6 36l12 16 12-16" fill="none" stroke="#4CC9F0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b class="hub">Fetch</b><span>있는지만 확인</span></div>
+      </div>
+      <div class="act" data-act="pull">
+        <svg width="36" height="64" viewBox="0 0 36 64"><path d="M18 4v46M6 36l12 16 12-16" fill="none" stroke="#4CC9F0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b class="hub">Pull</b><span>내 컴퓨터로 가져오기</span></div>
+      </div>
+    </div>
+    <div class="gbox">
+      <div class="map-top">
+        <span class="pill g" style="font-size:22px;justify-self:start;display:inline-flex;align-items:center;gap:8px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B1400" stroke-width="2.2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          Git · 내 컴퓨터에서 버전 관리
+        </span>
+        <div class="cap">버전 기록 (History) — 커밋마다 세이브 포인트</div>
+        <span></span>
+      </div>
+      <div class="map-flow">
+        <div class="work">
+          <svg width="42" height="48" viewBox="0 0 24 28" fill="none" stroke="#FF9F43" stroke-width="1.7"><path d="M6 2h8l6 6v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v6h6"/><path d="M8 15h8M8 19h5"/></svg>
+          <b>작업 파일</b>
+          <span>app.py · Ctrl + S</span>
+        </div>
+        <div class="commit-lab git" data-act="commit">
+          <svg width="54" height="28" viewBox="0 0 54 28"><path d="M2 14h40M32 4l12 10-12 10" fill="none" stroke="#FF9F43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Commit
+        </div>
+        <div class="vers">
+          <div class="vcard g" data-v="g1"><div class="vn"><svg width="22" height="26" viewBox="0 0 24 28" fill="none" stroke="#2B1400" stroke-width="2"><path d="M6 2h8l6 6v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v6h6"/></svg>v1</div><small>최초 챗봇소스</small></div>
+          <span class="vdash" data-v="gd1"></span>
+          <div class="vcard g" data-v="g2"><div class="vn"><svg width="22" height="26" viewBox="0 0 24 28" fill="none" stroke="#2B1400" stroke-width="2"><path d="M6 2h8l6 6v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v6h6"/></svg>v2</div><small>입력검사</small></div>
+          <span class="vdash" data-v="gd2"></span>
+          <div class="vcard g" data-v="g3"><div class="vn"><svg width="22" height="26" viewBox="0 0 24 28" fill="none" stroke="#2B1400" stroke-width="2"><path d="M6 2h8l6 6v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v6h6"/></svg>v3</div><small>챗봇 디자인 적용</small></div>
+        </div>
+        <div class="undo">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#FF9F43" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 18a18 18 0 1 1-8 30"/><path d="M22 16v14h14"/></svg>
+          <b class="git">되돌리기</b>
+          <span>원하는 버전으로</span>
+        </div>
+      </div>
     </div>
   </div>
   <div class="foot"><span>특강 · Git과 GitHub</span><span>03</span></div>
 </section>
 
-<!-- 4 비유 -->
-<section class="slide">
-  <div class="top"><span class="kick yy">한 번에 이해하기</span></div>
-  <h2>저장 · 커밋 · 푸시, 무엇이 다를까요?</h2>
-  <div class="fill" style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:20px;align-items:center">
-    <div class="card" style="text-align:center;padding:40px 26px">
-      <svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#B4C0D3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
-      <div style="font-size:24px;color:var(--sub);margin-top:16px">지금 파일에 덮어쓰기</div>
-      <div style="font-size:42px;font-weight:900;margin-top:6px">저장 <span class="code" style="font-size:26px">Ctrl + S</span></div>
-      <div style="font-size:23px;color:var(--red);margin-top:16px">이전 내용은 사라집니다</div>
-    </div>
-    <svg width="60" height="40" viewBox="0 0 60 40"><path d="M4 20h44M36 6l14 14-14 14" fill="none" stroke="#76849C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="card g" style="text-align:center;padding:40px 26px">
-      <svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#FF9F43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg>
-      <div style="font-size:24px;color:var(--sub);margin-top:16px">지금 상태를 버전으로 남기기</div>
-      <div style="font-size:42px;font-weight:900;margin-top:6px" class="git">Commit</div>
-      <div style="font-size:23px;color:var(--git-s);margin-top:16px">이전 버전도 그대로 남습니다</div>
-    </div>
-    <svg width="60" height="40" viewBox="0 0 60 40"><path d="M4 20h44M36 6l14 14-14 14" fill="none" stroke="#76849C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="card h" style="text-align:center;padding:40px 26px">
-      <svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#4CC9F0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9a4 4 0 0 1-.5 9z"/><path d="M12 15v-5M9.8 12.2 12 10l2.2 2.2"/></svg>
-      <div style="font-size:24px;color:var(--sub);margin-top:16px">남긴 버전을 GitHub에 백업</div>
-      <div style="font-size:42px;font-weight:900;margin-top:6px" class="hub">Push</div>
-      <div style="font-size:23px;color:var(--hub-s);margin-top:16px">다른 PC에서도 받을 수 있습니다</div>
-    </div>
-  </div>
-  <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6M12 16.5v.5"/></svg>Ctrl + S는 <b>파일</b>을 저장하고, Commit은 <b>버전 기록</b>을 저장합니다. 둘은 다릅니다.</div>
-  <div class="foot"><span>특강 · Git과 GitHub</span><span>04</span></div>
-</section>
-
-<!-- 5 흐름 -->
-<section class="slide">
-  <div class="top"><span class="kick yy">흐름</span></div>
-  <h2>파일은 이렇게 이동합니다</h2>
-  <div class="fill" style="position:relative">
-    <div style="position:absolute;left:0;top:10px;width:1268px;height:46px;border:3px solid var(--git);border-bottom:none;border-radius:16px 16px 0 0"></div>
-    <span class="pill g" style="position:absolute;left:24px;top:-8px;font-size:22px">내 컴퓨터 · Git</span>
-    <div style="position:absolute;left:1378px;top:10px;width:350px;height:46px;border:3px solid var(--hub);border-bottom:none;border-radius:16px 16px 0 0"></div>
-    <span class="pill h" style="position:absolute;left:1402px;top:-8px;font-size:22px">클라우드 · GitHub</span>
-
-    <div style="position:absolute;top:90px;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:110px">
-      <div class="card" style="text-align:center;padding:30px 18px">
-        <div style="font-size:23px;color:var(--sub)">①</div><div style="font-size:36px;font-weight:900;margin:6px 0 10px">작업 폴더</div>
-        <div style="font-size:23px;color:var(--sub);line-height:1.5">코드를 고치고<br>Ctrl + S</div>
-      </div>
-      <div class="card" style="text-align:center;padding:30px 18px">
-        <div style="font-size:23px;color:var(--sub)">②</div><div style="font-size:36px;font-weight:900;margin:6px 0 10px">Changes</div>
-        <div style="font-size:23px;color:var(--sub);line-height:1.5">올릴 파일 체크<br><span class="yy">= Stage</span></div>
-      </div>
-      <div class="card g" style="text-align:center;padding:30px 18px">
-        <div style="font-size:23px;color:var(--sub)">③</div><div style="font-size:36px;font-weight:900;margin:6px 0 10px" class="git">로컬 저장소</div>
-        <div style="font-size:23px;color:var(--sub);line-height:1.5">버전이 쌓이는 곳<br>History</div>
-      </div>
-      <div class="card h" style="text-align:center;padding:30px 18px">
-        <div style="font-size:23px;color:var(--sub)">④</div><div style="font-size:36px;font-weight:900;margin:6px 0 10px" class="hub">원격 저장소</div>
-        <div style="font-size:23px;color:var(--sub);line-height:1.5">github.com<br>origin</div>
-      </div>
-    </div>
-    <svg style="position:absolute;top:90px;left:0" width="1728" height="420" viewBox="0 0 1728 420" fill="none">
-      <g stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M364 105h80M430 92l14 13-14 13" stroke="#B4C0D3"/>
-        <path d="M823 105h80M889 92l14 13-14 13" stroke="#FFD166"/>
-        <path d="M1282 105h80M1348 92l14 13-14 13" stroke="#FF9F43"/>
-        <path d="M1553 228v90H1093V246M1079 262l14-16 14 16" stroke="#4CC9F0"/>
-      </g>
-    </svg>
-    <div style="position:absolute;top:150px;left:344px;width:120px;text-align:center;font-size:22px;font-weight:700;color:var(--sub)">저장</div>
-    <div style="position:absolute;top:150px;left:804px;width:120px;text-align:center;font-size:22px;font-weight:900" class="yy">Commit</div>
-    <div style="position:absolute;top:150px;left:1263px;width:120px;text-align:center;font-size:22px;font-weight:900" class="git">Push</div>
-    <div style="position:absolute;top:416px;left:1100px;font-size:26px;font-weight:900" class="hub">Pull · 다른 곳에서 바뀐 내용을 내 컴퓨터로</div>
-  </div>
-  <div class="note">Commit까지는 <b>내 컴퓨터</b>에만 있습니다. Push를 해야 비로소 <b>GitHub</b>에 올라갑니다.</div>
-  <div class="foot"><span>특강 · Git과 GitHub</span><span>05</span></div>
-</section>
-
-<!-- 6 용어 -->
+<!-- 4 용어 -->
 <section class="slide">
   <div class="top"><span class="kick yy">용어</span></div>
   <h2>꼭 알아야 할 용어 5개</h2>
@@ -332,10 +379,10 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
     <div><span class="pill y" style="margin-right:14px;font-size:20px">참고</span><b>Stage</b>는 원래 Git에 있는 단계입니다. Desktop에는 따로 없고, 파일을 선택하는 것이 Stage입니다.</div>
     <div><span class="pill y" style="margin-right:14px;font-size:20px">이후 협업</span><b>Branch</b>는 작업 줄기이고 기본 이름은 main, <b>Merge</b>는 두 갈래를 합치기, <b>Pull Request</b>는 내 변경을 합쳐 달라는 요청입니다.</div>
   </div>
-  <div class="foot"><span>특강 · Git과 GitHub</span><span>06</span></div>
+  <div class="foot"><span>특강 · Git과 GitHub</span><span>04</span></div>
 </section>
 
-<!-- 7 로드맵 -->
+<!-- 5 로드맵 -->
 <section class="slide">
   <div class="top"><span class="kick yy">실습 순서</span></div>
   <h2>세 단계로 따라 합니다</h2>
@@ -348,19 +395,19 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
     <div class="card" style="border-color:var(--git);border-top-width:12px;display:flex;flex-direction:column;gap:16px">
       <span class="pill g" style="align-self:flex-start;font-size:24px">STEP 2</span>
       <div style="font-size:46px;font-weight:900" class="git">내 컴퓨터에서</div>
-      <ol class="steps s2s" style="gap:14px"><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">1</span>프로젝트별 Repository 설정</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">2</span>.gitignore 설정</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">3</span>Desktop 화면 익히기</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">4</span>첫 커밋</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">5</span>되돌리기 · History</li></ol>
+      <ol class="steps s2s" style="gap:14px"><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">1</span>프로젝트별 Repository 설정</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">2</span>첫 커밋</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">3</span>History · 되돌리기</li></ol>
     </div>
     <div class="card" style="border-color:var(--hub);border-top-width:12px;display:flex;flex-direction:column;gap:16px">
       <span class="pill h" style="align-self:flex-start;font-size:24px">STEP 3</span>
       <div style="font-size:46px;font-weight:900" class="hub">GitHub로</div>
-      <ol class="steps s3s" style="gap:14px"><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">1</span>Publish로 첫 업로드</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">2</span>매일 저장·커밋·푸시</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">3</span>Fetch · Pull 받기</li></ol>
+      <ol class="steps s3s" style="gap:14px"><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">1</span>Publish로 첫 업로드</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">2</span>save, commit, push</li><li style="font-size:28px"><span class="n" style="width:44px;height:44px;font-size:22px">3</span>Fetch · Pull 받기</li></ol>
     </div>
   </div>
   <div class="note"><span class="pill y" style="margin-right:14px;font-size:20px">참고</span><b>Branch, Merge, Pull Request</b>는 심화 과정에서 합니다.</div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>07</span></div>
+  <div class="foot"><span>특강 · GitHub Desktop</span><span>05</span></div>
 </section>
 
-<!-- 8 계정 -->
+<!-- 6 계정 -->
 <section class="slide">
   <div class="top"><div class="rail"><span class="s1 on">STEP 1 준비</span><span class="s2">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">1 / 2</span></div>
   <h2>github.com에서 계정 만들기</h2>
@@ -369,20 +416,20 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
       <ol class="steps">
         <li><span class="n">1</span><span>오른쪽 위 <b class="yy">Sign up</b></span></li>
         <li><span class="n">2</span><span>이메일 · 비밀번호 · 사용자 이름</span></li>
-        <li><span class="n">3</span><span>메일로 온 <b class="yy">인증 코드</b> 입력</span></li>
+        <li class="mail-step" id="mailStep" role="button" tabindex="0" aria-expanded="false" aria-controls="shot1"><span class="n">3</span><span>메일로 온 <b class="yy">인증 코드</b> 입력<svg class="click-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFE8A8" d="M5 2.5l9.2 19.2 2.1-6.6 6.7-2.2z"/><circle cx="18.2" cy="6.2" r="2.1" fill="none" stroke="#FFE8A8" stroke-width="1.6"/></svg></span></li>
         <li><span class="n">4</span><span>가입한 이메일을 메모<small>Desktop 로그인 때 다시 확인합니다</small></span></li>
       </ol>
-      <figure class="shot" id="shot1"><figcaption>메일로 온 인증 코드</figcaption><img src="img/github-launch-code.png" alt="GitHub 가입 인증 코드 메일" onerror="this.parentNode.classList.add('miss')"></figure>
+      <figure class="shot" id="shot1" aria-hidden="true"><figcaption>메일로 온 인증 코드</figcaption><img src="img/github-launch-code.png" alt="GitHub 가입 인증 코드 메일" onerror="this.parentNode.classList.add('miss')"></figure>
     </div>
     <div style="display:flex;flex-direction:column;gap:24px">
       <div class="card"><h3 class="yy">무료로 충분합니다</h3><p>공개 · 비공개 저장소 모두 무료 계정으로 만들 수 있습니다.</p></div>
       <div class="card yb" style="flex:1"><h3 class="yy">이메일이 이름표입니다</h3><p>커밋할 때마다 작성자 이메일이 함께 기록됩니다.<br>이 주소가 계정 이메일과 같아야 내 커밋이 <b style="color:var(--tx)">내 계정</b>에 연결됩니다.</p></div>
     </div>
   </div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>08</span></div>
+  <div class="foot"><span>특강 · GitHub Desktop</span><span>06</span></div>
 </section>
 
-<!-- 9 설치 -->
+<!-- 7 설치 -->
 <section class="slide">
   <div class="top"><div class="rail"><span class="s1 on">STEP 1 준비</span><span class="s2">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">2 / 2</span></div>
   <h2>GitHub Desktop 설치하고 로그인</h2>
@@ -395,15 +442,16 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
     </ol>
     <div style="display:flex;flex-direction:column;gap:24px">
       <div class="card"><h3>이메일이 다르게 들어갔다면</h3><p><span class="code">File → Options → Git</span><br>에서 가입한 이메일로 바꿉니다.<br><span style="font-size:21px">맥: GitHub Desktop → Settings</span></p></div>
+      <figure class="shot" id="shot2" aria-hidden="true"><figcaption>로그인한 계정</figcaption><div class="shot-frame"><img src="img/desktop-account.png" alt="Committing as lippana, 계정 이메일 lippana@sjcu.ac.kr"><span class="acct-mark" aria-hidden="true"></span></div></figure>
     </div>
   </div>
-  <div class="note">로그인이 끝나면 화면 왼쪽 위에 내 GitHub 아이디가 보입니다.</div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>09</span></div>
+  <div class="note shot-toggle" id="loginNote" role="button" tabindex="0" aria-expanded="false" aria-controls="shot2">로그인이 끝나면 화면 왼쪽 위에 내 GitHub 아이디가 보입니다.<svg class="click-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFE8A8" d="M5 2.5l9.2 19.2 2.1-6.6 6.7-2.2z"/><circle cx="18.2" cy="6.2" r="2.1" fill="none" stroke="#FFE8A8" stroke-width="1.6"/></svg></div>
+  <div class="foot"><span>특강 · GitHub Desktop</span><span>07</span></div>
 </section>
 
-<!-- 10 Repository 설정 -->
+<!-- 8 Repository 설정 -->
 <section class="slide">
-  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 on">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">1 / 6</span></div>
+  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 on">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">1 / 4</span></div>
   <h2>프로젝트별 Repository를 설정합니다</h2>
   <p class="lead">예) <span class="code git">d:\myproject\aidev_base01</span></p>
   <div class="grid2 fill">
@@ -428,94 +476,21 @@ h2{font-size:66px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
     </div>
   </div>
   <div class="note">설정되면 왼쪽 위 <b>Current repository</b>에 프로젝트 이름이 보입니다.</div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>10</span></div>
+  <div class="foot"><span>특강 · GitHub Desktop</span><span>08</span></div>
 </section>
 
-<!-- 11 gitignore -->
+<!-- 9 첫 커밋 -->
 <section class="slide">
-  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 on">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">2 / 6</span></div>
-  <h2>커밋 전에 꼭, <span class="git">.gitignore</span></h2>
-  <p class="lead">여기 적힌 파일은 Git이 무시합니다. Changes 목록에 나타나지 않습니다.</p>
-  <div class="fill" style="display:grid;grid-template-columns:420px 1fr;gap:34px;min-height:0">
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <div class="win" style="font-size:20px">
-        <div style="padding:12px 18px;background:#1C2128;border-bottom:1px solid #3B4450;color:#8B949E">.gitignore</div>
-        <pre style="font-family:var(--m);font-size:34px;line-height:1.75;padding:20px 26px;color:#E6EDF3">.venv/
-<span style="color:#FF6B6B">.env</span>
-__pycache__/</pre>
-      </div>
-      <div class="card" style="padding:20px 24px"><p style="font-size:22px"><span class="code">Repository → Repository settings → Ignored files</span> 에 적고 Save</p></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:18px">
-      <div class="card" style="display:flex;gap:24px;align-items:center;padding:24px 30px"><span class="code" style="font-size:30px;flex:none;width:250px;text-align:center">.venv/</span><p>가상환경 폴더. 용량이 크고 <span class="code">requirements.txt</span>로 언제든 다시 만듭니다.</p></div>
-      <div class="card" style="display:flex;gap:24px;align-items:center;padding:24px 30px;border-color:var(--red);background:#22151A"><span class="code red" style="font-size:30px;flex:none;width:250px;text-align:center;border-color:var(--red)">.env</span><p><b class="red">API 키</b>가 들어 있습니다. 올라가면 키가 그대로 노출됩니다.</p></div>
-      <div class="card" style="display:flex;gap:24px;align-items:center;padding:24px 30px"><span class="code" style="font-size:30px;flex:none;width:250px;text-align:center">__pycache__/</span><p>파이썬이 실행하며 자동으로 만드는 임시 파일입니다.</p></div>
-      <figure class="shot"><figcaption>Repository settings → Ignored files</figcaption><img src="img/desktop-gitignore.png" alt="GitHub Desktop Ignored files 설정 화면" onerror="this.parentNode.classList.add('miss')"></figure>
-    </div>
-  </div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>11</span></div>
-</section>
-
-<!-- 12 Desktop 화면 지도 -->
-<section class="slide">
-  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 on">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">3 / 6</span></div>
-  <h2>GitHub Desktop, 이 다섯 곳만 보면 됩니다</h2>
-  <div class="fill" style="display:grid;grid-template-columns:1.45fr 1fr;gap:40px;min-height:0">
-    <div style="position:relative;padding:22px 0 0 22px">
-      <div class="win" style="height:640px;display:flex;flex-direction:column">
-        <div class="wbar">
-          <div><small>Current repository</small>aidev_base01</div>
-          <div><small>Current branch</small>main</div>
-          <div><small>Last fetched just now</small>Push origin ↑1</div>
-        </div>
-        <div class="wbody" style="flex:1">
-          <div class="side">
-            <div class="tabs"><span class="on">Changes 2</span><span>History</span></div>
-            <div class="file"><span class="cb"></span>app.py</div>
-            <div class="file"><span class="cb"></span>requirements.txt</div>
-            <div class="commit">
-              <div class="inp">챗봇 디자인 적용</div>
-              <div class="inp ph">Description</div>
-              <div class="cbtn">Commit to main</div>
-            </div>
-          </div>
-          <div class="diff">
-            <span style="color:#8B949E">app.py</span><br>
-            import streamlit as st<br>
-            <span class="d">- st.title("챗봇")</span>
-            <span class="a">+ st.title("AI 챗봇")</span>
-            <span class="a">+ st.caption("무엇이든 물어보세요")</span>
-          </div>
-        </div>
-      </div>
-      <div class="callout" style="left:0;top:4px">1</div>
-      <div class="callout" style="left:392px;top:4px">2</div>
-      <div class="callout" style="left:700px;top:4px">3</div>
-      <div class="callout" style="left:0;top:110px">4</div>
-      <div class="callout" style="left:0;top:500px">5</div>
-    </div>
-    <ol class="steps" style="gap:20px;justify-content:center">
-      <li><span class="n">1</span><span>Current repository<small>지금 열려 있는 프로젝트</small></span></li>
-      <li><span class="n">2</span><span>Current branch<small>지금 작업 줄기 · 기본은 main</small></span></li>
-      <li><span class="n">3</span><span>Fetch / Push origin<small>GitHub와 주고받는 버튼 · 상황에 따라 글자가 바뀜</small></span></li>
-      <li><span class="n">4</span><span>Changes · History<small>바뀐 파일 / 쌓인 기록</small></span></li>
-      <li><span class="n">5</span><span>Summary + Commit<small>한 줄 메모를 쓰고 세이브</small></span></li>
-    </ol>
-  </div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>12</span></div>
-</section>
-
-<!-- 13 첫 커밋 -->
-<section class="slide">
-  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 on">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">4 / 6</span></div>
+  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 on">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">2 / 4</span></div>
   <h2>Changes에서 첫 커밋</h2>
   <div class="fill" style="display:grid;grid-template-columns:1fr 600px;gap:44px;min-height:0">
     <div style="display:flex;flex-direction:column;gap:26px">
-      <ol class="steps s2s">
-        <li><span class="n">1</span><span>왼쪽 <b class="git">Changes</b> 탭</span></li>
-        <li><span class="n">2</span><span>올릴 파일만 체크<small>Git에서는 이 단계가 <b class="yy">Stage</b>입니다</small></span></li>
-        <li><span class="n">3</span><span>Summary에 한 줄 메모<small>예) <span class="code">챗봇 기본 소스 업로드</span></small></span></li>
-        <li><span class="n">4</span><span><b class="git">Commit 1 file to main</b> 클릭</span></li>
+      <ol class="steps s2s" style="gap:14px">
+        <li><span class="n">1</span><span>소스 수정 + 저장 <span class="code">Ctrl + S</span></span></li>
+        <li><span class="n">2</span><span>왼쪽 <b class="git">Changes</b> 탭</span></li>
+        <li><span class="n">3</span><span>올릴 파일만 체크<small>Git에서는 이 단계가 <b class="yy">Stage</b>입니다</small></span></li>
+        <li><span class="n">4</span><span>Summary에 한 줄 메모<small>예) <span class="code">챗봇 기본 소스 업로드</span></small></span></li>
+        <li><span class="n">5</span><span><b class="git">Commit 1 file to main</b> 클릭</span></li>
       </ol>
       <div class="card g" style="padding:24px 30px"><p style="font-size:25px"><b class="git">main</b>은 기본 작업 줄기 이름입니다. 지금 줄기에 스냅샷을 하나 남긴다고 보면 됩니다.</p></div>
     </div>
@@ -542,43 +517,12 @@ __pycache__/</pre>
     </div>
   </div>
   <div class="note">아직은 <b>내 컴퓨터에만</b> 저장된 상태입니다. GitHub에는 올라가지 않았습니다.</div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>13</span></div>
+  <div class="foot"><span>특강 · GitHub Desktop</span><span>09</span></div>
 </section>
 
-<!-- 14 되돌리기 -->
+<!-- 10 History -->
 <section class="slide">
-  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 on">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">5 / 6</span></div>
-  <h2>잘못 고쳤다면, 언제냐에 따라 되돌립니다</h2>
-  <div class="fill" style="display:flex;flex-direction:column;gap:22px">
-    <svg width="1728" height="70" viewBox="0 0 1728 70" fill="none">
-      <path d="M30 35H1690" stroke="#26354F" stroke-width="8" stroke-linecap="round"/>
-      <path d="M1660 18l30 17-30 17" stroke="#26354F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="288" cy="35" r="20" fill="#FFD166"/><circle cx="864" cy="35" r="20" fill="#FF9F43"/><circle cx="1440" cy="35" r="20" fill="#4CC9F0"/>
-    </svg>
-    <div class="grid3" style="flex:1">
-      <div class="card yb" style="display:flex;flex-direction:column;gap:14px">
-        <span class="pill y" style="align-self:flex-start">커밋 전</span>
-        <div style="font-size:28px;font-weight:700;line-height:1.5">Changes에서 파일 오른쪽 클릭<br><b class="yy" style="font-size:34px">Discard changes</b></div>
-        <p>마지막 커밋 상태로 돌아갑니다.<br><span class="red">고친 내용은 사라집니다.</span></p>
-      </div>
-      <div class="card g" style="display:flex;flex-direction:column;gap:14px">
-        <span class="pill g" style="align-self:flex-start">방금 한 커밋</span>
-        <div style="font-size:28px;font-weight:700;line-height:1.5">왼쪽 아래 커밋 옆<br><b class="git" style="font-size:34px">Undo</b></div>
-        <p>커밋만 취소되고, 고친 내용은 Changes에 남습니다.<br><span class="yy">Push 전일 때만 됩니다.</span></p>
-      </div>
-      <div class="card h" style="display:flex;flex-direction:column;gap:14px">
-        <span class="pill h" style="align-self:flex-start">예전 커밋</span>
-        <div style="font-size:28px;font-weight:700;line-height:1.5">History에서 오른쪽 클릭<br><b class="hub" style="font-size:34px">Revert changes in commit</b></div>
-        <p>반대로 고친 <b style="color:var(--tx)">새 커밋</b>이 생깁니다.<br>기록은 지워지지 않습니다.</p>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>14</span></div>
-</section>
-
-<!-- 15 History -->
-<section class="slide">
-  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 on">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">6 / 6</span></div>
+  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 on">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">3 / 4</span></div>
   <h2>History, 한 줄이 세이브 포인트입니다</h2>
   <div class="fill" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;min-height:0">
     <div class="win" style="align-self:start;font-size:24px">
@@ -604,10 +548,41 @@ __pycache__/</pre>
       <div class="card" style="border-color:var(--grn);background:#12241A;padding:24px 30px"><h3 class="grn" style="font-size:28px">무엇을 했는지 한 줄로</h3><p><span class="code">챗봇 기본 소스 업로드</span> <span class="code">입력검사 추가</span> <span class="code">챗봇 디자인 적용</span></p></div>
     </div>
   </div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>15</span></div>
+  <div class="foot"><span>특강 · GitHub Desktop</span><span>10</span></div>
 </section>
 
-<!-- 16 Publish -->
+<!-- 11 되돌리기 -->
+<section class="slide">
+  <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 on">STEP 2 내 컴퓨터에서</span><span class="s3">STEP 3 GitHub로</span></div><span class="kick sub">4 / 4</span></div>
+  <h2>잘못 고쳤다면, 언제냐에 따라 되돌립니다</h2>
+  <div class="fill" style="display:flex;flex-direction:column;gap:22px">
+    <svg width="1728" height="70" viewBox="0 0 1728 70" fill="none">
+      <path d="M30 35H1690" stroke="#26354F" stroke-width="8" stroke-linecap="round"/>
+      <path d="M1660 18l30 17-30 17" stroke="#26354F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="288" cy="35" r="20" fill="#FFD166"/><circle cx="864" cy="35" r="20" fill="#FF9F43"/><circle cx="1440" cy="35" r="20" fill="#4CC9F0"/>
+    </svg>
+    <div class="grid3" style="flex:1">
+      <div class="card yb" style="display:flex;flex-direction:column;gap:14px">
+        <span class="pill y" style="align-self:flex-start">커밋 전</span>
+        <div style="font-size:28px;font-weight:700;line-height:1.5">Changes에서 파일 오른쪽 클릭<br><b class="yy" style="font-size:34px">Discard changes</b></div>
+        <p>마지막 커밋 상태로 돌아갑니다.<br><span class="red">고친 내용은 사라집니다.</span></p>
+      </div>
+      <div class="card g" style="display:flex;flex-direction:column;gap:14px">
+        <span class="pill g" style="align-self:flex-start">방금 한 커밋</span>
+        <div style="font-size:28px;font-weight:700;line-height:1.5">왼쪽 아래 커밋 옆<br><b class="git" style="font-size:34px">Undo</b></div>
+        <p>커밋만 취소되고, 고친 내용은 Changes에 남습니다.<br><span class="yy">Push 전일 때만 됩니다.</span></p>
+      </div>
+      <div class="card h" style="display:flex;flex-direction:column;gap:14px">
+        <span class="pill h" style="align-self:flex-start">예전 커밋</span>
+        <div style="font-size:28px;font-weight:700;line-height:1.5">History에서 오른쪽 클릭<br><b class="hub" style="font-size:34px">Revert changes in commit</b></div>
+        <p>반대로 고친 <b style="color:var(--tx)">새 커밋</b>이 생깁니다.<br>기록은 지워지지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>특강 · GitHub Desktop</span><span>11</span></div>
+</section>
+
+<!-- 12 Publish -->
 <section class="slide">
   <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 done">STEP 2 내 컴퓨터에서</span><span class="s3 on">STEP 3 GitHub로</span></div><span class="kick sub">첫 업로드</span></div>
   <h2>처음 한 번은 <span class="hub">Publish repository</span></h2>
@@ -617,7 +592,7 @@ __pycache__/</pre>
       <li><span class="n">2</span><span>Name은 폴더 이름 그대로</span></li>
       <li><span class="n">3</span><span><b>Keep this code private</b><small>체크 = 비공개 (기본값) · 해제 = 공개<br>포트폴리오면 해제, 연습이면 그대로</small></span></li>
       <li><span class="n">4</span><span><b class="hub">Publish repository</b> 클릭</span></li>
-      <li><span class="n">5</span><span>github.com/내아이디/aidev_base01 에서 확인<small>.env가 없는지 눈으로 확인합니다</small></span></li>
+      <li><span class="n">5</span><span>github.com/내아이디/aidev_base01 에서 확인</span></li>
     </ol>
     <div style="display:flex;flex-direction:column;gap:22px;justify-content:center">
       <div class="win" style="padding:30px 34px;display:flex;flex-direction:column;gap:18px;font-size:23px">
@@ -629,10 +604,10 @@ __pycache__/</pre>
       </div>
     </div>
   </div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>16</span></div>
+  <div class="foot"><span>특강 · GitHub Desktop</span><span>12</span></div>
 </section>
 
-<!-- 17 내가 고친 경우 -->
+<!-- 13 내가 고친 경우 -->
 <section class="slide">
   <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 done">STEP 2 내 컴퓨터에서</span><span class="s3 on">STEP 3 GitHub로</span></div><span class="kick git">보내기</span></div>
   <h2>내가 고친 경우, <span class="git">보내기</span></h2>
@@ -645,33 +620,43 @@ __pycache__/</pre>
     <div class="card h" style="text-align:center;padding:48px 20px;box-shadow:0 0 0 6px rgba(76,201,240,.18)"><div style="font-size:30px;color:var(--sub)">3</div><div style="font-size:48px;font-weight:900;margin:10px 0" class="hub">Push</div><div style="font-size:24px;color:var(--sub);margin-top:14px"><b class="hub">Push origin</b> 클릭<br>GitHub로 보내기</div></div>
   </div>
   <div class="note r"><span class="pill r" style="margin-right:14px;font-size:20px">고려할 점</span>다른 사람도 고칠 수 있다면, 보내기 전에 <b>가져오기를 먼저</b> 합니다. 받지 않고 Push하면 서로의 수정이 부딪칩니다.</div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>17</span></div>
+  <div class="foot"><span>특강 · GitHub Desktop</span><span>13</span></div>
 </section>
 
-<!-- 18 다른 곳에서 고친 경우 -->
+<!-- 14 다른 곳에서 고친 경우 -->
 <section class="slide">
   <div class="top"><div class="rail"><span class="s1 done">STEP 1 준비</span><span class="s2 done">STEP 2 내 컴퓨터에서</span><span class="s3 on">STEP 3 GitHub로</span></div><span class="kick hub">가져오기</span></div>
   <h2>다른 곳에서 고친 경우, <span class="hub">가져오기</span></h2>
   <p class="lead">학교 PC나 다른 컴퓨터에서 올린 내용은, 작업하기 전에 이 컴퓨터로 받아 옵니다.</p>
   <div class="fill" style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:22px;align-items:center">
-    <div class="card h" style="text-align:center;padding:48px 20px"><div style="font-size:30px;color:var(--sub)">1</div><div style="font-size:48px;font-weight:900;margin:10px 0" class="hub">Fetch</div><div style="font-size:24px;color:var(--sub);margin-top:14px"><b class="hub">Fetch origin</b> 클릭<br>새 내용이 있는지만 확인</div></div>
+    <div class="card h shot-toggle" id="fetchStep" role="button" tabindex="0" aria-expanded="false" aria-controls="shot3" style="text-align:center;padding:48px 20px"><div style="font-size:30px;color:var(--sub)">1</div><div style="font-size:48px;font-weight:900;margin:10px 0" class="hub">Fetch<svg class="click-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFE8A8" d="M5 2.5l9.2 19.2 2.1-6.6 6.7-2.2z"/><circle cx="18.2" cy="6.2" r="2.1" fill="none" stroke="#FFE8A8" stroke-width="1.6"/></svg></div><div style="font-size:24px;color:var(--sub);margin-top:14px"><b class="hub">Fetch origin</b> 클릭<br>새 내용이 있는지만 확인</div></div>
     <svg width="70" height="50" viewBox="0 0 70 50"><path d="M4 25h54M44 9l16 16-16 16" fill="none" stroke="#76849C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="card" style="text-align:center;padding:48px 20px"><div style="font-size:30px;color:var(--sub)">2</div><div style="font-size:48px;font-weight:900;margin:10px 0">버튼 변경</div><div style="font-size:24px;color:var(--sub);margin-top:14px">새 내용이 있으면<br><span class="code">Fetch origin</span> → <span class="code hub">Pull origin</span></div></div>
+    <div class="card shot-toggle" id="pullStep" role="button" tabindex="0" aria-expanded="false" aria-controls="shot4" style="text-align:center;padding:48px 20px"><div style="font-size:30px;color:var(--sub)">2</div><div style="font-size:48px;font-weight:900;margin:10px 0">버튼 변경<svg class="click-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFE8A8" d="M5 2.5l9.2 19.2 2.1-6.6 6.7-2.2z"/><circle cx="18.2" cy="6.2" r="2.1" fill="none" stroke="#FFE8A8" stroke-width="1.6"/></svg></div><div style="font-size:24px;color:var(--sub);margin-top:14px">새 내용이 있으면<br><span class="code">Fetch origin</span> → <span class="code hub">Pull origin</span></div></div>
     <svg width="70" height="50" viewBox="0 0 70 50"><path d="M4 25h54M44 9l16 16-16 16" fill="none" stroke="#76849C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="card h" style="text-align:center;padding:48px 20px;box-shadow:0 0 0 6px rgba(76,201,240,.18)"><div style="font-size:30px;color:var(--sub)">3</div><div style="font-size:48px;font-weight:900;margin:10px 0" class="hub">Pull</div><div style="font-size:24px;color:var(--sub);margin-top:14px"><b class="hub">Pull origin</b> 클릭<br>내 컴퓨터로 가져오기</div></div>
   </div>
   <div class="note">다른 곳에서 고친 내용은 <b>Pull origin</b>으로 가져옵니다. Fetch는 확인만 하고, 파일은 바뀌지 않습니다.</div>
-  <div class="foot"><span>특강 · GitHub Desktop</span><span>18</span></div>
+  <figure class="shot" id="shot3" aria-hidden="true"><div class="shot-frame"><img src="img/desktop-no-changes.png" alt="GitHub Desktop. Fetch origin"><span class="fetch-mark" aria-hidden="true"></span></div></figure>
+  <figure class="shot" id="shot4" aria-hidden="true"><figcaption>버튼이 Pull origin으로 바뀐 화면</figcaption><img src="img/desktop-pull-origin.png" alt="GitHub Desktop. Pull origin, Pull 1 commit from the origin remote"></figure>
+  <div class="foot"><span>특강 · GitHub Desktop</span><span>14</span></div>
 </section>
 
-<!-- 19 마무리 -->
+<!-- 15 마무리 -->
 <section class="slide" style="justify-content:center;gap:34px">
   <div class="kick yy">특강 정리</div>
   <div style="font-size:92px;font-weight:900;letter-spacing:-.03em;line-height:1.15"><span class="git">Git</span>은 기록,<br><span class="hub">GitHub</span>는 함께 보는 곳</div>
-  <div style="display:flex;gap:18px;align-items:center;font-size:40px;font-weight:900">
-    <span class="card" style="padding:18px 36px">저장</span><span style="color:var(--mute)">→</span>
-    <span class="card g" style="padding:18px 36px"><span class="git">Commit</span></span><span style="color:var(--mute)">→</span>
-    <span class="card h" style="padding:18px 36px"><span class="hub">Push</span></span>
+  <div style="display:flex;gap:22px;align-items:center;font-size:40px;font-weight:900">
+    <span class="card" style="padding:18px 36px">저장</span>
+    <span style="color:var(--mute);font-size:48px">→</span>
+    <span class="card g" style="padding:18px 36px"><span class="git">Commit</span></span>
+    <svg width="120" height="150" viewBox="0 0 120 150" aria-hidden="true">
+      <path d="M8 38h78M68 20l22 18-22 18" fill="none" stroke="#FF9F43" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M112 112H34M52 94l-22 18 22 18" fill="none" stroke="#4CC9F0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <span class="card h" style="padding:18px 36px"><span class="hub">Push</span></span>
+      <span class="card h" style="padding:18px 36px"><span class="hub">Pull</span></span>
+    </div>
   </div>
   <p style="font-size:30px;color:var(--sub)">오늘 만든 저장소가 다음 배포 강의의 출발점입니다. 꼭 만들어 두세요.</p>
   <div class="foot"><span>특강 · Git과 GitHub</span><span>AI 리빠나 Academy · @lippana75</span></div>
@@ -682,7 +667,7 @@ __pycache__/</pre>
 <nav class="bar" aria-label="슬라이드 이동">
   <a href="index.html" aria-label="목차로">H</a>
   <button type="button" id="prev">◀ 이전</button>
-  <span class="count" id="count" aria-live="polite">1 / 19</span>
+  <span class="count" id="count" aria-live="polite">1 / 15</span>
   <button type="button" id="next">다음 ▶</button>
   <div class="dots" id="dots"></div>
   <span class="hint">← → 방향키 · F 전체화면</span>
@@ -702,7 +687,159 @@ __pycache__/</pre>
     [...dots.children].forEach((d,k)=>d.setAttribute('aria-current',String(k===i)));
     count.textContent=(i+1)+' / '+slides.length;
     try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+    if(slides[i].querySelector('.map.play')) startFlow(); else stopFlow();
+    closeMail();
+    closeAccount();
+    closeFetch();
+    closePull();
   }
+  const mailStep=document.getElementById('mailStep');
+  const shot1=document.getElementById('shot1');
+  function closeMail(){
+    shot1.classList.remove('on');
+    mailStep.classList.remove('on');
+    mailStep.setAttribute('aria-expanded','false');
+    shot1.setAttribute('aria-hidden','true');
+  }
+  function toggleMail(){
+    const open=!shot1.classList.contains('on');
+    shot1.classList.toggle('on',open);
+    mailStep.classList.toggle('on',open);
+    mailStep.setAttribute('aria-expanded',String(open));
+    shot1.setAttribute('aria-hidden',String(!open));
+  }
+  mailStep.addEventListener('click',toggleMail);
+  mailStep.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleMail()}});
+  shot1.addEventListener('click',closeMail);
+  const loginNote=document.getElementById('loginNote');
+  const shot2=document.getElementById('shot2');
+  function closeAccount(){
+    shot2.classList.remove('on');
+    loginNote.classList.remove('on');
+    loginNote.setAttribute('aria-expanded','false');
+    shot2.setAttribute('aria-hidden','true');
+  }
+  function toggleAccount(){
+    const open=!shot2.classList.contains('on');
+    shot2.classList.toggle('on',open);
+    loginNote.classList.toggle('on',open);
+    loginNote.setAttribute('aria-expanded',String(open));
+    shot2.setAttribute('aria-hidden',String(!open));
+  }
+  loginNote.addEventListener('click',toggleAccount);
+  loginNote.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAccount()}});
+  shot2.addEventListener('click',closeAccount);
+  const fetchStep=document.getElementById('fetchStep');
+  const shot3=document.getElementById('shot3');
+  function closeFetch(){
+    shot3.classList.remove('on');
+    fetchStep.classList.remove('on');
+    fetchStep.setAttribute('aria-expanded','false');
+    shot3.setAttribute('aria-hidden','true');
+  }
+  function toggleFetch(){
+    const open=!shot3.classList.contains('on');
+    closePull();
+    shot3.classList.toggle('on',open);
+    fetchStep.classList.toggle('on',open);
+    fetchStep.setAttribute('aria-expanded',String(open));
+    shot3.setAttribute('aria-hidden',String(!open));
+  }
+  fetchStep.addEventListener('click',toggleFetch);
+  fetchStep.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleFetch()}});
+  shot3.addEventListener('click',closeFetch);
+  const pullStep=document.getElementById('pullStep');
+  const shot4=document.getElementById('shot4');
+  function closePull(){
+    shot4.classList.remove('on');
+    pullStep.classList.remove('on');
+    pullStep.setAttribute('aria-expanded','false');
+    shot4.setAttribute('aria-hidden','true');
+  }
+  function togglePull(){
+    const open=!shot4.classList.contains('on');
+    closeFetch();
+    shot4.classList.toggle('on',open);
+    pullStep.classList.toggle('on',open);
+    pullStep.setAttribute('aria-expanded',String(open));
+    shot4.setAttribute('aria-hidden',String(!open));
+  }
+  pullStep.addEventListener('click',togglePull);
+  pullStep.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();togglePull()}});
+  shot4.addEventListener('click',closePull);
+  const flowMap=document.querySelector('.map.play');
+  const flowCap=document.querySelector('.flow-now');
+  let flowStep=0;
+  const flowScript=[
+    {on:[], hot:'', text:'파일을 저장해도 버전은 아직 없습니다'},
+    {on:[], hot:'commit', fly:['.commit-lab','g1','','v1','Commit'], text:'Commit해야 v1이 생깁니다'},
+    {on:['g1'], hot:'', text:'내 컴퓨터에 v1이 생겼습니다'},
+    {on:['g1'], hot:'push', text:'Push — GitHub로 올립니다'},
+    {on:['g1','h1'], hot:'', text:'클라우드에는 v1만 올라갑니다'},
+    {on:['g1','h1'], hot:'', text:'파일을 더 고쳐도 Commit 전에는 v2가 없습니다'},
+    {on:['g1','h1'], hot:'commit', fly:['.commit-lab','g2','gd1','v2','Commit'], text:'Commit해야 v2가 생깁니다'},
+    {on:['g1','gd1','g2','h1'], hot:'', text:'내 컴퓨터에 v2가 생겼습니다'},
+    {on:['g1','gd1','g2','h1'], hot:'push', text:'Push — v2를 올립니다'},
+    {on:['g1','gd1','g2','h1','hd1','h2'], hot:'', text:'GitHub에 v2가 생깁니다'},
+    {on:['g1','gd1','g2','h1','hd1','h2'], hot:'share', fly:['.share','h3','hd2','← v3','다른 PC'], text:'v3은 Commit이 아니라 다른 PC에서 들어옵니다'},
+    {on:['g1','gd1','g2','h1','hd1','h2','hd2','h3'], hot:'fetch', text:'Fetch — 있는지만 확인합니다. 파일은 그대로입니다'},
+    {on:['g1','gd1','g2','h1','hd1','h2','hd2','h3'], hot:'pull', fly:['[data-v="h3"]','g3','gd2','↓ v3','Pull'], text:'Pull — 내 컴퓨터로 가져옵니다'},
+    {on:['g1','gd1','g2','gd2','g3','h1','hd1','h2','hd2','h3'], hot:'', text:'Pull로 로컬에 v3이 들어옵니다'}
+  ];
+  let flyTimer=0;
+  const traveler=flowMap&&flowMap.querySelector('.traveler');
+  function hideTraveler(){ if(traveler) traveler.classList.remove('go'); }
+  function travelerPos(el, extraX){
+    const map=flowMap.getBoundingClientRect();
+    const scale=map.width/flowMap.offsetWidth||1;
+    const r=el.getBoundingClientRect();
+    const w=traveler.offsetWidth||150, h=traveler.offsetHeight||48;
+    traveler.style.left=((r.left-map.left)/scale + r.width/scale/2 - w/2 + (extraX||0))+'px';
+    traveler.style.top=((r.top-map.top)/scale + r.height/scale/2 - h/2)+'px';
+  }
+  function flyCard(fromSel, toKey, dashKey, title, label){
+    if(!traveler) return;
+    const from=flowMap.querySelector(fromSel);
+    const to=flowMap.querySelector('[data-v="'+toKey+'"]');
+    const dash=dashKey&&flowMap.querySelector('[data-v="'+dashKey+'"]');
+    if(!from||!to) return;
+    traveler.querySelector('b').textContent=title;
+    traveler.querySelector('span').textContent=label;
+    traveler.style.transition='none';
+    travelerPos(from, fromSel==='.share'?120:0);
+    traveler.classList.add('go');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      traveler.style.transition='';
+      travelerPos(to);
+    }));
+    flyTimer=setTimeout(()=>{
+      to.classList.add('on');
+      if(dash) dash.classList.add('on');
+      hideTraveler();
+    }, 820);
+  }
+  function paintFlow(step){
+    if(!flowMap) return;
+    clearTimeout(flyTimer);
+    hideTraveler();
+    const s=flowScript[step];
+    flowMap.querySelectorAll('[data-v]').forEach(el=>el.classList.toggle('on', s.on.includes(el.dataset.v)));
+    flowMap.querySelectorAll('[data-act]').forEach(el=>el.classList.toggle('hot', el.dataset.act===s.hot));
+    if(flowCap) flowCap.textContent=s.text;
+    if(s.fly) flyCard(s.fly[0], s.fly[1], s.fly[2], s.fly[3], s.fly[4]);
+  }
+  function stopFlow(){ clearTimeout(flyTimer); hideTraveler(); }
+  function startFlow(){
+    if(!flowMap) return;
+    stopFlow();
+    flowStep=0;
+    paintFlow(0);
+  }
+  function nextFlow(){
+    flowStep=(flowStep+1)%flowScript.length;
+    paintFlow(flowStep);
+  }
+  if(flowMap) flowMap.closest('.slide').addEventListener('click', nextFlow);
   let printing=false;
   function fit(){
     if(printing||window.matchMedia('print').matches)return;
