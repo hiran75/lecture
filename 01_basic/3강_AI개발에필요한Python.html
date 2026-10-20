@@ -62,26 +62,27 @@
   <div class="hd"><span class="pill">WHY</span><h2>화면 → API 호출 → 답변 출력, 설명할 수 있나요?</h2></div>
   <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:start">
     <div class="editor copy"><div class="tab"><b>py</b>lec_03.py &nbsp;<span style="color:#858585">— 오늘 읽을 기본 챗봇</span></div>
-<pre style="font-size:12px;line-height:1.4"><span class="kw">import</span> <span class="nm">os</span>                          <span class="cm"># 환경변수에서 키 문자열을 꺼낼 때 사용</span>
-<span class="kw">import</span> <span class="nm">streamlit</span> <span class="kw">as</span> <span class="nm">st</span>             <span class="cm"># 챗봇 웹 화면을 만드는 라이브러리</span>
+<pre style="font-size:12px;line-height:1.4"><span class="kw">import</span> <span class="nm">streamlit</span> <span class="kw">as</span> <span class="nm">st</span>             <span class="cm"># 챗봇 웹 화면을 만드는 라이브러리</span>
+
+<span class="kw">import</span> <span class="nm">os</span>                          <span class="cm"># 환경변수에서 키 문자열을 꺼낼 때 사용</span>
 <span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>     <span class="cm"># .env 파일을 읽어 오는 함수</span>
+
 <span class="kw">from</span> <span class="nm">openai</span> <span class="kw">import</span> <span class="fn">OpenAI</span>          <span class="cm"># API를 호출할 클라이언트</span>
 
 <span class="fn">load_dotenv</span>()                      <span class="cm"># 같은 폴더의 .env를 읽어 환경변수로 올림</span>
 <span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"OPENAI_API_KEY"</span>)  <span class="cm"># .env에 적어 둔 키를 변수로 꺼냄</span>
+
 <span class="nm">client</span> = <span class="fn">OpenAI</span>(<span class="nm">api_key</span>=<span class="nm">api_key</span>)  <span class="cm"># 그 키를 넣어 API 접속 창구를 만듦</span>
 
 <span class="cm"># 대화 목록이 없으면 빈 리스트로 시작. 새로고침 전까지 이 목록이 유지됨</span>
 <span class="kw">if</span> <span class="st">"messages"</span> <span class="kw">not in</span> <span class="nm">st</span>.<span class="nm">session_state</span>:
     <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span> = []
 
-<span class="cm"># 지금까지 쌓인 대화를 화면에 말풍선으로 다시 그림</span>
-<span class="kw">for</span> <span class="nm">msg</span> <span class="kw">in</span> <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>:
-    <span class="kw">with</span> <span class="nm">st</span>.<span class="fn">chat_message</span>(<span class="nm">msg</span>[<span class="st">"role"</span>]):  <span class="cm"># user 또는 assistant</span>
-        <span class="nm">st</span>.<span class="fn">write</span>(<span class="nm">msg</span>[<span class="st">"content"</span>])        <span class="cm"># 그 말의 내용</span>
+
 
 <span class="cm"># 화면 아래 입력창. 엔터 전이면 prompt는 비어 있음</span>
 <span class="nm">prompt</span> = <span class="nm">st</span>.<span class="fn">chat_input</span>(<span class="st">"메시지를 입력하세요"</span>)
+
 <span class="kw">if</span> <span class="nm">prompt</span>:  <span class="cm"># 사용자가 글을 보냈을 때만 아래를 실행</span>
     <span class="cm"># 1) 사용자 말을 대화 목록에 추가</span>
     <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="nm">prompt</span>})
@@ -94,16 +95,18 @@
     <span class="nm">answer</span> = <span class="nm">response</span>.<span class="nm">output_text</span>
     <span class="cm"># 4) AI 답도 목록에 저장해 다음 화면에서 다시 보이게 함</span>
     <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: <span class="nm">answer</span>})
-    <span class="cm"># 5) 방금 받은 답을 챗봇 화면에 바로 출력</span>
-    <span class="kw">with</span> <span class="nm">st</span>.<span class="fn">chat_message</span>(<span class="st">"assistant"</span>):
-        <span class="nm">st</span>.<span class="fn">write</span>(<span class="nm">answer</span>)</pre></div>
+
+        
+<span class="cm"># 지금까지 쌓인 대화를 화면에 말풍선으로 다시 그림</span>
+<span class="kw">for</span> <span class="nm">msg</span> <span class="kw">in</span> <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>:
+    <span class="kw">with</span> <span class="nm">st</span>.<span class="fn">chat_message</span>(<span class="nm">msg</span>[<span class="st">"role"</span>]):  <span class="cm"># user 또는 assistant</span>
+        <span class="nm">st</span>.<span class="fn">write</span>(<span class="nm">msg</span>[<span class="st">"content"</span>])        <span class="cm"># 그 말의 내용</span></pre></div>
     <div style="display:flex;flex-direction:column;gap:12px">
       <div class="card" style="padding:18px 22px"><b class="y" style="font-size:20px">오늘의 목표</b><p style="margin:10px 0 0;font-size:17px;line-height:1.55">챗봇 화면을 띄우고, API를 호출하고,<br>받은 답을 화면에 쓰는 문법을<br><b>전부</b> 설명할 수 있게 되기</p></div>
-      <div class="card" style="padding:18px 22px"><b class="t" style="font-size:18px">이 코드의 네 단계</b><p class="g" style="margin:10px 0 0;font-size:16px;line-height:1.7">1. 대화 목록을 화면에 출력<br>2. 입력이 있으면 API 호출<br>3. <span class="code">output_text</span>로 답 받기<br>4. <span class="code">st.write(answer)</span>로 출력</p></div>
+      <div class="card" style="padding:18px 22px"><b class="t" style="font-size:18px">이 코드의 네 단계</b><p class="g" style="margin:10px 0 0;font-size:16px;line-height:1.7">1. 입력이 있으면 목록에 담기<br>2. API 호출 · <span class="code">output_text</span>로 답 받기<br>3. AI 답을 목록에 저장<br>4. <span class="code">for</span>로 말풍선 출력</p></div>
       <div class="card" style="padding:18px 22px"><b class="t" style="font-size:18px">숨어 있는 문법</b><p class="code g" style="margin:10px 0 0;font-size:15px;line-height:1.7">import · if · for · [ ] · { }<br>함수( ) · 점(.) · 변수</p></div>
     </div>
   </div>
-  <p class="y" style="margin:0;font-size:18px;font-weight:700">.env에서 키를 꺼내 OpenAI(api_key=api_key)에 넣습니다</p>
   <div class="foot">기초 3강 · AI 개발에 필요한 Python</div>
 </section>
 
@@ -341,88 +344,67 @@ assistant >> 반가워요! 무엇을 도와드릴가요?</span></pre></div>
     <div class="card" style="padding:16px 22px;font-size:17px;line-height:1.5"><b class="y" style="font-size:20px">messages = []</b><p style="margin:8px 0 0"><span class="code">if</span> 안에서 빈 리스트를 만들면, 다시 실행될 때마다 목록이 비어 있습니다. 화면에는 방금 입력한 말만 보입니다.</p></div>
     <div class="card" style="padding:16px 22px;font-size:17px;line-height:1.5;background:var(--card-hi)"><b class="t" style="font-size:20px">st.session_state</b><p style="margin:8px 0 0">이 브라우저 탭에 붙여 둔 보관함입니다. 새로고침하기 전까지 <span class="code">messages</span>가 그대로 남아 있습니다.</p></div>
   </div>
-  <div class="editor"><div class="tab"><b>py</b>lec_03_06b.py</div>
+  <div class="editor"><div class="tab"><b>py</b>lec_03_6b.py</div>
 <pre style="font-size:15px;line-height:1.45"><span class="cm"># 이 탭에 messages가 없으면 빈 리스트로 시작. 이미 있으면 그대로 씀</span>
 <span class="kw">if</span> <span class="st">"messages"</span> <span class="kw">not in</span> <span class="nm">st</span>.<span class="nm">session_state</span>:
     <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span> = []
-
-<span class="cm"># if 밖에서 그리면, 새 입력이 없어도 이전 말이 화면에 남음</span>
-<span class="kw">for</span> <span class="nm">msg</span> <span class="kw">in</span> <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>:
-    <span class="nm">st</span>.<span class="fn">write</span>(<span class="nm">msg</span>[<span class="st">"role"</span>] + <span class="st">" >> "</span> + <span class="nm">msg</span>[<span class="st">"content"</span>])
 
 <span class="nm">prompt</span> = <span class="nm">st</span>.<span class="fn">chat_input</span>(<span class="st">"메시지를 입력하세요"</span>)
 <span class="kw">if</span> <span class="nm">prompt</span>:
     <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>(
         {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="nm">prompt</span>}
-    )</pre></div>
-  <div class="check-hot"><b>✓ 체크포인트</b>for는 if 밖에, append는 if 안에</div>
+    )
+
+<span class="cm"># append 다음에 그려야 방금 넣은 질문·답이 바로 보임</span>
+<span class="kw">for</span> <span class="nm">msg</span> <span class="kw">in</span> <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>:
+    <span class="nm">st</span>.<span class="fn">write</span>(<span class="nm">msg</span>[<span class="st">"role"</span>] + <span class="st">" >> "</span> + <span class="nm">msg</span>[<span class="st">"content"</span>])</pre></div>
+  <div class="check-hot"><b>✓ 체크포인트</b>append는 if 안에, for는 맨 아래에</div>
   <div class="foot">기초 3강 · AI 개발에 필요한 Python</div>
 </section>
 
 <!-- 12 function -->
-<section class="slide" aria-label="STEP 3 함수">
+<section class="slide" aria-label="STEP 3 함수" style="gap:16px">
   <div class="hd"><span class="pill">STEP 3</span><h2>함수 def: 자주 쓰는 코드에 이름 붙이기</h2></div>
-  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:start">
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div class="editor"><div class="tab"><b>py</b>lec_03_07.py</div>
-<pre style="font-size:12px;line-height:1.32"><span class="kw">def</span> <span class="fn">ask</span>(<span class="nm">client</span>, <span class="nm">messages</span>):
-    <span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">responses</span>.<span class="fn">create</span>(
-        <span class="nm">model</span>=<span class="st">"gpt-5.4-mini"</span>,
-        <span class="nm">input</span>=<span class="nm">messages</span>,
-    )
-    <span class="nm">msg</span> = <span class="nm">response</span>.<span class="nm">output</span>[<span class="fn">0</span>]
-    <span class="kw">return</span> {
-        <span class="st">"id"</span>: <span class="nm">msg</span>.<span class="nm">id</span>,
-        <span class="st">"type"</span>: <span class="nm">msg</span>.<span class="nm">type</span>,
-        <span class="st">"role"</span>: <span class="nm">msg</span>.<span class="nm">role</span>,
-        <span class="st">"status"</span>: <span class="nm">msg</span>.<span class="nm">status</span>,
-        <span class="st">"content"</span>: <span class="nm">msg</span>.<span class="nm">content</span>[<span class="fn">0</span>].<span class="nm">text</span>,
-    }
+  <p style="margin:0;font-size:20px;line-height:1.45">11쪽과 같은 흐름입니다. 다른 점은 AI 답을 받을 때 <b class="y">ask()</b> 함수를 호출한다는 것뿐입니다.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+    <div class="card" style="padding:14px 18px;font-size:16px;line-height:1.5"><b class="y">def 이름(재료):</b><br><span class="g">함수 만들기. 재료 = 매개변수</span></div>
+    <div class="card" style="padding:14px 18px;font-size:16px;line-height:1.5"><b class="y">return</b><br><span class="g">role, content만 담아 돌려줍니다</span></div>
+    <div class="card" style="padding:14px 18px;font-size:16px;line-height:1.5;background:var(--card-hi)"><b class="t">ask(...)</b>&nbsp; 함수 부르기<br><span class="g">11쪽에 없던 한 줄입니다</span></div>
+  </div>
+  <div class="editor"><div class="tab"><b>py</b>lec_03_7a.py</div>
+<pre style="font-size:13px;line-height:1.38"><span class="kw">import</span> <span class="nm">streamlit</span> <span class="kw">as</span> <span class="nm">st</span>
+<span class="kw">import</span> <span class="nm">os</span>
 
+<span class="kw">def</span> <span class="fn">ask</span>(<span class="nm">messages</span>):
+    <span class="nm">ai_response</span> = {
+        <span class="st">"id"</span>: <span class="st">"msg_123"</span>,
+        <span class="st">"type"</span>: <span class="st">"message"</span>,
+        <span class="st">"role"</span>: <span class="st">"assistant"</span>,
+        <span class="st">"status"</span>: <span class="st">"completed"</span>,
+        <span class="st">"content"</span>: <span class="st">"반가워요! 무엇을 도와드릴가요?"</span>
+    }
+    <span class="nm">msg</span> = {
+        <span class="st">"role"</span>: <span class="nm">ai_response</span>[<span class="st">"role"</span>],
+        <span class="st">"content"</span>: <span class="nm">ai_response</span>[<span class="st">"content"</span>],
+    }
+    <span class="kw">return</span> <span class="nm">msg</span>
+
+<span class="cm"># 이 탭에 messages가 없으면 빈 리스트로 시작. 이미 있으면 그대로 씀</span>
 <span class="kw">if</span> <span class="st">"messages"</span> <span class="kw">not in</span> <span class="nm">st</span>.<span class="nm">session_state</span>:
     <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span> = []
 
 <span class="nm">prompt</span> = <span class="nm">st</span>.<span class="fn">chat_input</span>(<span class="st">"메시지를 입력하세요"</span>)
 <span class="kw">if</span> <span class="nm">prompt</span>:
-    <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="nm">prompt</span>})
-    <span class="hl"><span class="nm">ai_response</span> = <span class="fn">ask</span>(<span class="nm">client</span>, <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>)</span>
-    <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>({
-        <span class="st">"role"</span>: <span class="nm">ai_response</span>[<span class="st">"role"</span>],
-        <span class="st">"content"</span>: <span class="nm">ai_response</span>[<span class="st">"content"</span>],
-    })
+    <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>(
+        {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="nm">prompt</span>}
+    )
+    <span class="hl"><span class="nm">ai_response</span> = <span class="fn">ask</span>(<span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>)</span>
+    <span class="hl"><span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>(<span class="nm">ai_response</span>)</span>
 
+<span class="cm"># if 밖에서 그리면, 새 입력이 없어도 이전 말이 화면에 남음</span>
 <span class="kw">for</span> <span class="nm">msg</span> <span class="kw">in</span> <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>:
-    <span class="kw">with</span> <span class="nm">st</span>.<span class="fn">chat_message</span>(<span class="nm">msg</span>[<span class="st">"role"</span>]):
-        <span class="hl"><span class="nm">st</span>.<span class="fn">write</span>(<span class="nm">msg</span>[<span class="st">"content"</span>])</span></pre></div>
-      <button type="button" class="fix-btn" id="showResp">response 값 확인</button>
-      <div id="respSample" hidden>
-        <b style="font-family:var(--f-ui)">response로 받는 값</b>
-        <pre class="code" style="margin:16px 0 0;font-size:22px;line-height:1.45;white-space:pre">{
-  "id": "resp_...",
-  "status": "completed",
-  "model": "gpt-5.4-mini",
-  "output": [
-    {
-      "id": "msg_...",
-      "type": "message",
-      "role": "assistant",
-      "status": "completed",
-      "content": [
-        {"type": "output_text", "text": "반가워요!"}
-      ]
-    }  ← output[0]
-  ]
-}</pre>
-        <p style="margin:18px 0 0;font-family:var(--f-ui);font-size:22px">msg = response.output[0] 의 id, role, text를 ai_response에 넣습니다</p>
-      </div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div class="card" style="padding:18px 22px;font-size:17px;line-height:1.6"><b class="y">def 이름(재료):</b><br><span class="g">함수 만들기. 재료 = 매개변수</span></div>
-      <div class="card" style="padding:18px 22px;font-size:17px;line-height:1.6"><b class="y">return</b><br><span class="g">output[0]의 id, role, text를<br>ai_response에 담아 돌려줍니다</span></div>
-      <div class="card" style="padding:18px 22px;font-size:17px;line-height:1.6"><b class="y">이름(값)</b>&nbsp; 함수 부르기<br><span class="g">print(), len(), st.write()도 전부 함수</span></div>
-    </div>
-  </div>
-  <p class="y" style="margin:0;font-size:20px;font-weight:700">ask가 돌려준 값에서 content만 꺼내 화면에 씁니다</p>
+    <span class="nm">st</span>.<span class="fn">write</span>(<span class="nm">msg</span>[<span class="st">"role"</span>] + <span class="st">" >> "</span> + <span class="nm">msg</span>[<span class="st">"content"</span>])</pre></div>
+  <div class="check-hot"><b>✓ 체크포인트</b>11쪽과 같고, if 안에서 <span class="code">ask()</span>만 추가로 호출하면 OK</div>
   <div class="foot">기초 3강 · AI 개발에 필요한 Python</div>
 </section>
 
@@ -431,30 +413,41 @@ assistant >> 반가워요! 무엇을 도와드릴가요?</span></pre></div>
   <div class="hd"><span class="pill">STEP 4</span><h2>클래스: 데이터와 기능을 한 덩어리로</h2></div>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:start">
     <div style="display:flex;flex-direction:column;gap:12px">
-      <div class="editor"><div class="tab"><b>py</b>lec_03_09.py</div>
-<pre style="font-size:13px;line-height:1.38"><span class="hl"><span class="kw">class</span> <span class="fn">ChatBot</span>:</span>
+      <div class="editor"><div class="tab"><b>py</b>lec_03_8a.py</div>
+<pre style="font-size:11.5px;line-height:1.28"><span class="kw">import</span> <span class="nm">streamlit</span> <span class="kw">as</span> <span class="nm">st</span>             <span class="cm"># 챗봇 웹 화면을 만드는 라이브러리</span>
+<span class="kw">import</span> <span class="nm">os</span>                          <span class="cm"># 환경변수에서 키 문자열을 꺼낼 때 사용</span>
+<span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>     <span class="cm"># .env 파일을 읽어 오는 함수</span>
+<span class="kw">from</span> <span class="nm">openai</span> <span class="kw">import</span> <span class="fn">OpenAI</span>          <span class="cm"># API를 호출할 클라이언트</span>
+<span class="fn">load_dotenv</span>()                      <span class="cm"># 같은 폴더의 .env를 읽어 환경변수로 올림</span>
+<span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"OPENAI_API_KEY"</span>)  <span class="cm"># .env에 적어 둔 키를 변수로 꺼냄</span>
+
+<span class="hl"><span class="kw">class</span> <span class="fn">ChatBot</span>:</span>
     <span class="hl"><span class="kw">def</span> <span class="fn">__init__</span>(<span class="nm">self</span>):</span>
-        <span class="hl"><span class="nm">self</span>.<span class="nm">client</span> = <span class="fn">OpenAI</span>(<span class="nm">api_key</span>=<span class="nm">api_key</span>)</span>
         <span class="kw">if</span> <span class="st">"messages"</span> <span class="kw">not in</span> <span class="nm">st</span>.<span class="nm">session_state</span>:
             <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span> = []
         <span class="hl"><span class="nm">self</span>.<span class="nm">messages</span> = <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span></span>
 
     <span class="kw">def</span> <span class="fn">ask</span>(<span class="nm">self</span>, <span class="nm">prompt</span>):
-        <span class="nm">self</span>.<span class="nm">messages</span>.<span class="fn">append</span>({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="nm">prompt</span>})
-        <span class="nm">response</span> = <span class="nm">self</span>.<span class="nm">client</span>.<span class="nm">responses</span>.<span class="fn">create</span>(
-            <span class="nm">model</span>=<span class="st">"gpt-5.4-mini"</span>,
-            <span class="nm">input</span>=<span class="nm">self</span>.<span class="nm">messages</span>,
-        )
-        <span class="nm">msg</span> = <span class="nm">response</span>.<span class="nm">output</span>[<span class="fn">0</span>]
-        <span class="nm">self</span>.<span class="nm">messages</span>.<span class="fn">append</span>({
-            <span class="st">"role"</span>: <span class="nm">msg</span>.<span class="nm">role</span>,
-            <span class="st">"content"</span>: <span class="nm">msg</span>.<span class="nm">content</span>[<span class="fn">0</span>].<span class="nm">text</span>,
-        })
+        <span class="nm">ai_response</span> = {
+            <span class="st">"id"</span>: <span class="st">"msg_123"</span>,
+            <span class="st">"type"</span>: <span class="st">"message"</span>,
+            <span class="st">"role"</span>: <span class="st">"assistant"</span>,
+            <span class="st">"status"</span>: <span class="st">"completed"</span>,
+            <span class="st">"content"</span>: <span class="st">"반가워요! 무엇을 도와드릴가요?"</span>
+        }
+        <span class="kw">return</span> {
+            <span class="st">"role"</span>: <span class="nm">ai_response</span>[<span class="st">"role"</span>],
+            <span class="st">"content"</span>: <span class="nm">ai_response</span>[<span class="st">"content"</span>],
+        }
 
     <span class="hl"><span class="kw">def</span> <span class="fn">run</span>(<span class="nm">self</span>):</span>
         <span class="nm">prompt</span> = <span class="nm">st</span>.<span class="fn">chat_input</span>(<span class="st">"메시지를 입력하세요"</span>)
         <span class="kw">if</span> <span class="nm">prompt</span>:
-            <span class="nm">self</span>.<span class="fn">ask</span>(<span class="nm">prompt</span>)
+            <span class="nm">self</span>.<span class="nm">messages</span>.<span class="fn">append</span>(
+                {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="nm">prompt</span>}
+            )
+            <span class="nm">ai_response</span> = <span class="nm">self</span>.<span class="fn">ask</span>(<span class="nm">self</span>.<span class="nm">messages</span>)
+            <span class="nm">self</span>.<span class="nm">messages</span>.<span class="fn">append</span>(<span class="nm">ai_response</span>)
         <span class="kw">for</span> <span class="nm">msg</span> <span class="kw">in</span> <span class="nm">self</span>.<span class="nm">messages</span>:
             <span class="kw">with</span> <span class="nm">st</span>.<span class="fn">chat_message</span>(<span class="nm">msg</span>[<span class="st">"role"</span>]):
                 <span class="nm">st</span>.<span class="fn">write</span>(<span class="nm">msg</span>[<span class="st">"content"</span>])
@@ -464,7 +457,7 @@ assistant >> 반가워요! 무엇을 도와드릴가요?</span></pre></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="card" style="padding:16px 22px;font-size:17px;line-height:1.6"><b class="y">class</b> = 붕어빵 틀<br><b class="y">bot</b> = 틀로 찍은 붕어빵 <span class="g">(객체)</span></div>
-      <div class="card" style="padding:16px 22px;font-size:17px;line-height:1.6"><b class="y">self</b> = "나 자신"<br><span class="g">client와 대화 목록을 이 봇이 갖고 있습니다</span></div>
+      <div class="card" style="padding:16px 22px;font-size:17px;line-height:1.6"><b class="y">self</b> = "나 자신"<br><span class="g">대화 목록을 이 봇이 갖고 있습니다</span></div>
       <div style="background:var(--warn-bg);border:2px solid var(--yel);border-radius:14px;padding:16px 22px;font-size:17px;line-height:1.6"><b class="y">run</b> 이 입력과 출력을 담당<br><span class="g" style="font-size:15px">밖에서는 <span class="code">bot = ChatBot()</span> 다음 <span class="code">bot.run()</span> 만 호출합니다</span></div>
     </div>
   </div>
@@ -476,26 +469,26 @@ assistant >> 반가워요! 무엇을 도와드릴가요?</span></pre></div>
   <div class="hd"><span class="pill">STEP 4</span><h2>모듈 import: 다른 파일의 코드 가져오기</h2></div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
     <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:8px"><b class="code y" style="font-size:16px">import streamlit as st</b><span class="g" style="font-size:15px">통째로 가져와 짧은 별명으로</span><span class="code t" style="font-size:15px">→ st.title()</span></div>
-    <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:8px"><b class="code y" style="font-size:16px">from dotenv import load_dotenv</b><span class="g" style="font-size:15px">.env의 OPENAI_API_KEY를 읽기</span><span class="code t" style="font-size:15px">→ OpenAI(api_key=api_key)</span></div>
-    <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:8px;background:var(--card-hi);box-shadow:0 0 0 3px var(--teal)"><b class="code y" style="font-size:16px">from ai import ask</b><span class="g" style="font-size:15px">같은 폴더의 ai.py에서 함수만</span><span class="code t" style="font-size:15px">→ st.write(ai_response["content"])</span></div>
+    <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:8px"><b class="code y" style="font-size:16px">from dotenv import load_dotenv</b><span class="g" style="font-size:15px">dotenv 모듈에 있는 load_dotenv 함수만</span><span class="code t" style="font-size:15px">load_dotenv()</span></div>
+    <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:8px;background:var(--card-hi);box-shadow:0 0 0 3px var(--teal)"><b class="code y" style="font-size:16px">from ai import ask</b><span class="g" style="font-size:15px">같은 폴더의 ai.py에서 ask 함수만</span><span class="code t" style="font-size:15px">ai_response = ask(client, st.session_state.messages)</span></div>
   </div>
   <div style="display:grid;grid-template-columns:.9fr auto 1.15fr;gap:14px;align-items:start">
     <div class="editor"><div class="tab"><b>py</b>ai.py &nbsp;<span style="color:#858585">— 같은 폴더</span></div>
-<pre style="font-size:12px;line-height:1.32"><span class="kw">def</span> <span class="fn">ask</span>(<span class="nm">client</span>, <span class="nm">messages</span>):
-    <span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">responses</span>.<span class="fn">create</span>(
-        <span class="nm">model</span>=<span class="st">"gpt-5.4-mini"</span>,
-        <span class="nm">input</span>=<span class="nm">messages</span>,
-    )
-    <span class="nm">msg</span> = <span class="nm">response</span>.<span class="nm">output</span>[<span class="fn">0</span>]
-    <span class="kw">return</span> {
-        <span class="st">"id"</span>: <span class="nm">msg</span>.<span class="nm">id</span>,
-        <span class="st">"type"</span>: <span class="nm">msg</span>.<span class="nm">type</span>,
-        <span class="st">"role"</span>: <span class="nm">msg</span>.<span class="nm">role</span>,
-        <span class="st">"status"</span>: <span class="nm">msg</span>.<span class="nm">status</span>,
-        <span class="st">"content"</span>: <span class="nm">msg</span>.<span class="nm">content</span>[<span class="fn">0</span>].<span class="nm">text</span>,
-    }</pre></div>
+<pre style="font-size:12px;line-height:1.32"><span class="kw">def</span> <span class="fn">ask</span>(<span class="nm">messages</span>):
+    <span class="nm">ai_response</span> = {
+        <span class="st">"id"</span>: <span class="st">"msg_123"</span>,
+        <span class="st">"type"</span>: <span class="st">"message"</span>,
+        <span class="st">"role"</span>: <span class="st">"assistant"</span>,
+        <span class="st">"status"</span>: <span class="st">"completed"</span>,
+        <span class="st">"content"</span>: <span class="st">"반가워요! 무엇을 도와드릴가요?"</span>
+    }
+    <span class="nm">msg</span> = {
+        <span class="st">"role"</span>: <span class="nm">ai_response</span>[<span class="st">"role"</span>],
+        <span class="st">"content"</span>: <span class="nm">ai_response</span>[<span class="st">"content"</span>],
+    }
+    <span class="kw">return</span> <span class="nm">msg</span></pre></div>
     <span class="arrow">›</span>
-    <div class="editor"><div class="tab"><b>py</b>lec_03_10.py &nbsp;<span style="color:#858585">— 실행 파일</span></div>
+    <div class="editor"><div class="tab"><b>py</b>lec_03_9.py &nbsp;<span style="color:#858585">— 실행 파일</span></div>
 <pre style="font-size:12px;line-height:1.32"><span class="kw">import</span> <span class="nm">streamlit</span> <span class="kw">as</span> <span class="nm">st</span>
 <span class="kw">import</span> <span class="nm">os</span>
 <span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>
@@ -513,11 +506,8 @@ assistant >> 반가워요! 무엇을 도와드릴가요?</span></pre></div>
 <span class="kw">if</span> <span class="nm">prompt</span>:
     <span class="nm">user_msg</span> = {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="nm">prompt</span>}
     <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>(<span class="nm">user_msg</span>)
-    <span class="nm">ai_response</span> = <span class="fn">ask</span>(<span class="nm">client</span>, <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>)
-    <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>({
-        <span class="st">"role"</span>: <span class="nm">ai_response</span>[<span class="st">"role"</span>],
-        <span class="st">"content"</span>: <span class="nm">ai_response</span>[<span class="st">"content"</span>],
-    })
+    <span class="nm">ai_response</span> = <span class="fn">ask</span>(<span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>)
+    <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>(<span class="nm">ai_response</span>)
 
 <span class="kw">for</span> <span class="nm">msg</span> <span class="kw">in</span> <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>:
     <span class="kw">with</span> <span class="nm">st</span>.<span class="fn">chat_message</span>(<span class="nm">msg</span>[<span class="st">"role"</span>]):
@@ -532,26 +522,27 @@ assistant >> 반가워요! 무엇을 도와드릴가요?</span></pre></div>
   <div class="hd"><span class="pill">RECAP</span><h2>전체 소스를 다시 읽기</h2></div>
   <div style="display:grid;grid-template-columns:1.7fr .7fr;gap:16px;align-items:start">
     <div class="editor copy"><div class="tab"><b>py</b>lec_03.py &nbsp;<span style="color:#858585">— 오늘 읽을 기본 챗봇</span></div>
-<pre style="font-size:11.5px;line-height:1.28"><span class="kw">import</span> <span class="nm">os</span>                          <span class="cm"># 환경변수에서 키 문자열을 꺼낼 때 사용</span>
-<span class="kw">import</span> <span class="nm">streamlit</span> <span class="kw">as</span> <span class="nm">st</span>             <span class="cm"># 챗봇 웹 화면을 만드는 라이브러리</span>
+<pre style="font-size:11.5px;line-height:1.28"><span class="kw">import</span> <span class="nm">streamlit</span> <span class="kw">as</span> <span class="nm">st</span>             <span class="cm"># 챗봇 웹 화면을 만드는 라이브러리</span>
+
+<span class="kw">import</span> <span class="nm">os</span>                          <span class="cm"># 환경변수에서 키 문자열을 꺼낼 때 사용</span>
 <span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>     <span class="cm"># .env 파일을 읽어 오는 함수</span>
+
 <span class="kw">from</span> <span class="nm">openai</span> <span class="kw">import</span> <span class="fn">OpenAI</span>          <span class="cm"># API를 호출할 클라이언트</span>
 
 <span class="fn">load_dotenv</span>()                      <span class="cm"># 같은 폴더의 .env를 읽어 환경변수로 올림</span>
 <span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"OPENAI_API_KEY"</span>)  <span class="cm"># .env에 적어 둔 키를 변수로 꺼냄</span>
+
 <span class="nm">client</span> = <span class="fn">OpenAI</span>(<span class="nm">api_key</span>=<span class="nm">api_key</span>)  <span class="cm"># 그 키를 넣어 API 접속 창구를 만듦</span>
 
 <span class="cm"># 대화 목록이 없으면 빈 리스트로 시작. 새로고침 전까지 이 목록이 유지됨</span>
 <span class="kw">if</span> <span class="st">"messages"</span> <span class="kw">not in</span> <span class="nm">st</span>.<span class="nm">session_state</span>:
     <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span> = []
 
-<span class="cm"># 지금까지 쌓인 대화를 화면에 말풍선으로 다시 그림</span>
-<span class="kw">for</span> <span class="nm">msg</span> <span class="kw">in</span> <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>:
-    <span class="kw">with</span> <span class="nm">st</span>.<span class="fn">chat_message</span>(<span class="nm">msg</span>[<span class="st">"role"</span>]):  <span class="cm"># user 또는 assistant</span>
-        <span class="nm">st</span>.<span class="fn">write</span>(<span class="nm">msg</span>[<span class="st">"content"</span>])        <span class="cm"># 그 말의 내용</span>
+
 
 <span class="cm"># 화면 아래 입력창. 엔터 전이면 prompt는 비어 있음</span>
 <span class="nm">prompt</span> = <span class="nm">st</span>.<span class="fn">chat_input</span>(<span class="st">"메시지를 입력하세요"</span>)
+
 <span class="kw">if</span> <span class="nm">prompt</span>:  <span class="cm"># 사용자가 글을 보냈을 때만 아래를 실행</span>
     <span class="cm"># 1) 사용자 말을 대화 목록에 추가</span>
     <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="nm">prompt</span>})
@@ -564,18 +555,20 @@ assistant >> 반가워요! 무엇을 도와드릴가요?</span></pre></div>
     <span class="nm">answer</span> = <span class="nm">response</span>.<span class="nm">output_text</span>
     <span class="cm"># 4) AI 답도 목록에 저장해 다음 화면에서 다시 보이게 함</span>
     <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>.<span class="fn">append</span>({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: <span class="nm">answer</span>})
-    <span class="cm"># 5) 방금 받은 답을 챗봇 화면에 바로 출력</span>
-    <span class="kw">with</span> <span class="nm">st</span>.<span class="fn">chat_message</span>(<span class="st">"assistant"</span>):
-        <span class="nm">st</span>.<span class="fn">write</span>(<span class="nm">answer</span>)</pre></div>
+
+        
+<span class="cm"># 지금까지 쌓인 대화를 화면에 말풍선으로 다시 그림</span>
+<span class="kw">for</span> <span class="nm">msg</span> <span class="kw">in</span> <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>:
+    <span class="kw">with</span> <span class="nm">st</span>.<span class="fn">chat_message</span>(<span class="nm">msg</span>[<span class="st">"role"</span>]):  <span class="cm"># user 또는 assistant</span>
+        <span class="nm">st</span>.<span class="fn">write</span>(<span class="nm">msg</span>[<span class="st">"content"</span>])        <span class="cm"># 그 말의 내용</span></pre></div>
     <div style="display:flex;flex-direction:column;gap:8px">
       <div class="card" style="padding:10px 14px;font-size:15px;line-height:1.4"><b class="y">준비</b><br><span class="g">.env의 키로 client를 만듭니다. 키는 코드에 적지 않습니다.</span></div>
       <div class="card" style="padding:10px 14px;font-size:15px;line-height:1.4"><b class="y">session_state</b><br><span class="g">없으면 빈 리스트로 시작합니다. 새로고침 전까지 이 탭의 대화가 남습니다.</span></div>
-      <div class="card" style="padding:10px 14px;font-size:15px;line-height:1.4"><b class="y">for</b><br><span class="g">입력 전에, 쌓인 대화를 말풍선으로 다시 그립니다.</span></div>
       <div class="card" style="padding:10px 14px;font-size:15px;line-height:1.4"><b class="y">if prompt</b><br><span class="g">사용자 말을 담고, 목록 전체를 API에 보냅니다. 답 문장은 output_text입니다.</span></div>
-      <div class="card" style="padding:10px 14px;font-size:15px;line-height:1.4;background:var(--card-hi)"><b class="t">저장과 출력</b><br><span class="g">답을 목록에 담은 뒤, st.write(answer)로 화면에 바로 씁니다.</span></div>
+      <div class="card" style="padding:10px 14px;font-size:15px;line-height:1.4"><b class="y">저장</b><br><span class="g">AI 답도 목록에 담아 다음 화면에서도 보이게 합니다.</span></div>
+      <div class="card" style="padding:10px 14px;font-size:15px;line-height:1.4;background:var(--card-hi)"><b class="t">for</b><br><span class="g">append 다음에, 쌓인 대화를 말풍선으로 그립니다.</span></div>
     </div>
   </div>
-  <p class="y" style="margin:0;font-size:18px;font-weight:700">.env에서 키를 꺼내 대화를 남기고, output_text를 화면에 씁니다</p>
   <div class="foot">기초 3강 · AI 개발에 필요한 Python</div>
 </section>
 
@@ -599,13 +592,6 @@ assistant >> 반가워요! 무엇을 도와드릴가요?</span></pre></div>
     <h2 style="margin:0;font-size:56px;font-weight:900;line-height:1.25">AI 코드를<br>읽을 수 있게 됐어요!</h2>
     <p class="t" style="margin:16px 0 0;font-size:20px;font-weight:700">자료형 &nbsp;<span style="color:var(--muted)">·</span>&nbsp; list·dict &nbsp;<span style="color:var(--muted)">·</span>&nbsp; if·for &nbsp;<span style="color:var(--muted)">·</span>&nbsp; 함수 &nbsp;<span style="color:var(--muted)">·</span>&nbsp; 클래스·모듈</p>
     <p style="margin:10px 0 0;font-size:18px">화면 → API 호출 → 답 출력. 모르는 문법은 <b class="y">직접 실행해서 확인</b>하기</p>
-    <p class="g" style="margin:0;font-size:18px">미션 결과를 댓글로 남겨주세요</p>
-  </div>
-  <div style="background:var(--teal);color:var(--teal-ink);border-radius:18px;width:400px;height:400px;padding:36px;display:flex;flex-direction:column;gap:10px">
-    <b style="font-size:16px;letter-spacing:.08em">NEXT</b>
-    <b style="font-size:36px">4강</b>
-    <ul style="margin:14px 0 0;padding-left:22px;font-size:19px;font-weight:700;line-height:1.6"><li>OpenAI API 키 발급하기</li><li>.env로 키 안전하게 보관하기</li><li>앵무새 봇 → 진짜 AI 챗봇</li></ul>
-    <span style="margin-top:auto;font-size:16px;color:#0B4A44">오늘 배운 문법이 바로 쓰여요</span>
   </div>
 </section>
 
@@ -699,13 +685,6 @@ assistant >> 반가워요! 무엇을 도와드릴가요?</span></pre></div>
       noteZoom.classList.add('on');
       noteZoom.setAttribute('aria-hidden','false');
     });
-  });
-  document.getElementById('showResp').addEventListener('click',e=>{
-    e.stopPropagation();
-    noteZoomBody.classList.add('is-code');
-    noteZoomBody.innerHTML=document.getElementById('respSample').innerHTML;
-    noteZoom.classList.add('on');
-    noteZoom.setAttribute('aria-hidden','false');
   });
   noteZoom.addEventListener('click',closeNote);
   document.getElementById('prev').onclick=()=>back();
