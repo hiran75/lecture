@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 서비스 개발 기초 4강 LLM 호출 · 프롬프트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="lecture.css?v=4">
+<style>
+.pt{font-size:19px;line-height:1.55;margin:0}
+.pt b{color:var(--teal-l)}
+.note{border-radius:10px;padding:12px 18px;font-size:16px;color:var(--sub)}
+.bubble{display:flex;flex-direction:column;gap:4px;border-radius:14px;padding:12px 18px;font-size:16px;line-height:1.5}
+.bubble small{font-size:12px;font-weight:700;letter-spacing:.06em}
+.note-zoom-card.is-shot{width:auto;max-width:900px;padding:32px 36px;font-size:20px;line-height:1.5}
+.note-zoom-card.is-shot b{font-size:26px}
+.note-zoom-card.is-shot img{display:block;margin-top:16px;border-radius:10px;max-width:100%}
+.sec-toggle{display:flex;align-items:center;gap:10px;width:100%;padding:14px 20px;border:1px solid var(--line);border-radius:12px;background:#16243A;color:var(--white);font:inherit;font-size:22px;font-weight:700;text-align:left;cursor:pointer}
+.sec-toggle::before{content:'▸';color:var(--teal-l);transition:transform .2s}
+.sec-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
+.sec-toggle:hover{border-color:var(--teal)}
+:root{--wood:#C08A55;--wood-d:#8B5E34;--box:#D9A65E;--box-d:#A8783A}
+.json-def{display:flex;align-items:center;gap:20px;padding:16px 24px}
+.json-def .q{width:52px;height:52px;border-radius:50%;background:var(--teal);color:var(--teal-ink);font-weight:900;font-size:28px;display:grid;place-items:center;flex:none}
+.json-def .w{font-size:22px;font-weight:700;line-height:1.4;word-break:keep-all}
+.json-def .s{font-size:16px;color:var(--sub);margin-top:4px}
+.json-langs{margin-left:auto;display:flex;gap:8px;flex:none}
+.json-chip{font-family:var(--f-code);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--sub)}
+.json-flow{display:grid;grid-template-columns:88px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);align-items:stretch;row-gap:8px}
+.json-rowlab{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;font-size:15px;font-weight:700;color:var(--gray);line-height:1.25}
+.json-rowlab b{color:var(--white);font-size:16px}
+.json-rowlab .emo{font-size:26px;line-height:1}
+.json-mv{background:var(--card);border-radius:14px;padding:12px 10px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;min-width:0}
+.json-mv svg{width:92%;height:118px}
+.json-mv .n{font-size:14px;font-weight:700;color:var(--teal-l)}
+.json-mv .tt{font-size:17px;font-weight:700;line-height:1.25;word-break:keep-all}
+.json-ar{display:grid;place-items:center;color:var(--teal);font-size:28px;font-weight:900}
+.json-api{background:var(--term);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.json-api .k{font-family:var(--f-code);font-size:18px;font-weight:700;color:var(--yel);text-align:center}
+.json-api pre{margin:0;font-family:var(--f-code);font-size:14px;line-height:1.45;color:#D4D4D4;white-space:pre-wrap;overflow-wrap:break-word}
+.json-api .cap{font-size:13.5px;color:var(--sub);text-align:center;line-height:1.35}
+.json-link{grid-column:2 / -1;display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr)}
+.json-link div{text-align:center;color:var(--muted);font-size:13px;line-height:1}
+.json-two{display:grid;grid-template-columns:1.38fr 1fr;gap:22px;align-items:stretch;min-height:0}
+.json-side{display:flex;flex-direction:column;gap:14px;min-height:0}
+.json-side>.card{flex:1}
+.json-step{display:flex;gap:14px;align-items:flex-start;padding:16px 18px}
+.json-step svg{width:56px;height:56px;flex:none}
+.json-step h4{margin:0 0 6px;font-size:20px}
+.json-step p{margin:0;font-size:16px;color:var(--sub);line-height:1.5;word-break:keep-all}
+.json-sdk{flex-direction:column}
+.json-sdk pre{margin:10px 0 0;font-family:var(--f-code);font-size:15px;background:var(--term);border-radius:8px;padding:12px 14px;line-height:1.55;color:#D4D4D4}
+.mk{background:rgba(250,204,21,.22);color:var(--yel);font-weight:700;border-radius:3px;padding:0 2px}
+.mk-t{background:rgba(94,234,212,.18);color:var(--teal-l);font-weight:700;border-radius:3px;padding:0 2px}
+</style>
+</head>
+<body>
+
+<div class="viewport">
+<div class="frame" id="frame">
+<div class="stage" id="stage">
+
+<!-- 1 cover -->
+<section class="slide cover" aria-label="표지">
+  <div style="font-size:18px;font-weight:700"><span style="color:var(--blue)">01.기초 | 4강</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--sub)">LLM 첫 호출부터 프롬프트 이해하기</span></div>
+  <div style="display:flex;justify-content:space-between;flex:1;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;gap:16px;margin-top:2px"><span class="badge" style="background:var(--yel-c);color:#111">기초 4강</span><span class="badge" style="border:2px solid var(--off);color:var(--off)">드디어 진짜 AI</span></div>
+      <div style="font-size:42px;font-weight:900;color:var(--off);margin-top:40px">LLM 첫 호출부터</div>
+      <div style="font-size:124px;font-weight:900;color:var(--yel-c);line-height:1.05;letter-spacing:-.02em">프롬프트</div>
+      <div style="font-size:42px;font-weight:900;color:var(--off)">이해하기</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:auto;font-size:16px;font-weight:700">
+        <span style="background:#232A36;border-radius:999px;padding:9px 18px">HTTP·JSON</span><span style="color:var(--blue)">›</span>
+        <span style="background:#232A36;border-radius:999px;padding:9px 18px">LLM 3사 호출</span><span style="color:var(--blue)">›</span>
+        <span style="background:var(--yel-c);color:#111;border-radius:999px;padding:9px 18px">프롬프트</span>
+      </div>
+    </div>
+    <div style="width:470px;display:flex;flex-direction:column;gap:16px;padding-top:56px">
+      <div style="background:#1B1F27;border:1px solid #3A404B;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:6px">
+        <b style="font-size:20px;color:var(--yel-c)">OpenAI · Claude · Gemini</b>
+        <span class="code" style="font-size:16px;color:#9CDCFE">client → response</span>
+        <span class="code" style="font-size:16px;color:var(--gray)">instructions · 프롬프트</span>
+      </div>
+      <div style="background:#1B1F27;border:2px solid var(--yel-c);border-radius:14px;padding:16px 22px;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:17px">
+        <b class="t">역할</b><span>여행 도우미</span>
+        <b class="t">맥락</b><span>직장인</span>
+        <b class="t">지시</b><span>일정 추천</span>
+        <b class="t">형식</b><span>장소 3곳</span>
+      </div>
+      <div class="bubble" style="background:#232A36;align-self:flex-end;max-width:380px"><small class="g">user</small>부산 1박 2일 여행 일정 추천해 줘</div>
+      <div class="bubble" style="background:var(--card-hi);border:1px solid var(--teal);max-width:440px"><small class="t">assistant</small><span><b class="y">1일차</b> 해운대 · 광안리 · 더베이101</span><span><b class="y">2일차</b> 감천문화마을 · 자갈치시장 · 국제시장</span></div>
+      <div class="code" style="margin-top:auto;background:#1B1F27;border:1px solid #3A404B;border-radius:10px;padding:16px 22px;font-size:18px;line-height:1.5;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.5)">
+        <span style="color:#8A919C">› python lec_04_1b.py</span><br><span style="color:#DCDCAA">print</span>(<span style="color:#9CDCFE">response</span>.<span style="color:#DCDCAA">output_text</span>)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 flow -->
+<section class="slide flow" aria-label="전체 흐름">
+  <div class="hd"><span class="pill">FLOW</span><h2>기초 4강 전체 흐름</h2></div>
+  <div class="flow-row-3" style="margin-top:20px">
+    <div class="card flow-step" style="padding:30px 28px;height:400px;display:flex;flex-direction:column"><b class="t" style="font-size:16px">STEP 1</b><h3 style="font-size:32px;margin:14px 0 0;line-height:1.3">API가<br>뭔데?</h3><ul class="g" style="margin:auto 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);font-size:18px;line-height:1.9"><li>은행 창구 비유</li><li>HTTP 요청·응답</li><li>AI 질문·답</li></ul></div>
+    <span class="arrow flow-arrow">›</span>
+    <div class="card flow-step" style="padding:30px 28px;height:400px;display:flex;flex-direction:column"><b class="t" style="font-size:16px">STEP 2</b><h3 style="font-size:32px;margin:14px 0 0;line-height:1.3">첫 LLM<br>API 호출</h3><ul class="g" style="margin:auto 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);font-size:18px;line-height:1.9"><li>설치·.env 준비</li><li>3사 코드 실행</li><li>한눈에 비교</li></ul></div>
+    <span class="arrow flow-arrow">›</span>
+    <div class="card flow-step" style="padding:30px 28px;height:400px;display:flex;flex-direction:column"><b class="t" style="font-size:16px">STEP 3</b><h3 style="font-size:32px;margin:14px 0 0;line-height:1.3">프롬프트<br>이해하기</h3><ul class="g" style="margin:auto 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);font-size:18px;line-height:1.9"><li>4요소 공식</li><li>1b · 2b · 3b</li><li>실전 팁 4가지</li></ul></div>
+  </div>
+  <p class="y" style="margin:0;font-size:22px;font-weight:700">오늘부터 내 코드가 진짜 AI와 대화합니다</p>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 4 bank -->
+<section class="slide" aria-label="STEP 1 API는 은행 창구">
+  <div class="hd"><span class="pill">STEP 1</span><h2>API는 은행 창구</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 90px 1fr 90px 1fr;align-items:stretch">
+    <div class="card" style="padding:26px 26px;display:flex;flex-direction:column;gap:10px"><span style="font-size:42px" aria-hidden="true">🧑‍💻</span><b style="font-size:24px">고객</b><span class="g" style="font-size:17px;line-height:1.6">출금신청서를 작성해<br>창구에 제출해요</span></div>
+    <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;font-size:15px;font-weight:700;white-space:nowrap"><span class="t">신청서 →</span><span class="y">← 돈</span></div>
+    <div class="card" style="padding:26px 26px;display:flex;flex-direction:column;gap:10px;background:var(--card-hi);outline:2px solid var(--teal)"><span style="font-size:42px" aria-hidden="true">🏦</span><b style="font-size:24px">창구 직원</b><span style="font-size:17px;line-height:1.6;font-weight:700">신청서를 확인하고<br>금액만큼 돈을 돌려줘요</span></div>
+    <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;font-size:15px;font-weight:700;white-space:nowrap"><span class="t">출금 요청 →</span><span class="y">← 현금</span></div>
+    <div class="card" style="padding:26px 26px;display:flex;flex-direction:column;gap:10px"><span style="font-size:42px" aria-hidden="true">🔒</span><b style="font-size:24px">금고</b><span class="g" style="font-size:17px">돈이 실제로 보관된 곳</span><span style="background:var(--term);border-radius:8px;padding:10px 14px;font-size:15px;line-height:1.5;color:var(--yel);margin-top:auto">고객은 들어갈 수 없어요.<br>안이 어떻게 생겼는지도 몰라요.</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:26px;align-items:start">
+    <div class="card" style="padding:22px 26px">
+      <b class="t" style="font-size:18px">출금신청서 입력</b>
+      <table class="tbl" style="margin-top:10px"><tr><th>칸</th><th>입력 예</th></tr><tr><td>계좌번호</td><td>110-234-567890</td></tr><tr><td>금액</td><td>50,000원</td></tr><tr><td>수령인</td><td>홍길동</td></tr></table>
+      <p class="g" style="margin:12px 0 0;font-size:16px">칸을 틀리면 접수 거절</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card" style="padding:18px 22px;font-size:18px"><b class="y">출금신청서</b>&nbsp; <span class="g">양식을 정확히 써야 접수됩니다</span></div>
+      <div class="card" style="padding:18px 22px;font-size:18px"><b class="y">신분증</b>&nbsp; <span class="g">본인 확인에 필요해요</span></div>
+      <div style="background:var(--red-bg);border:2px solid var(--red);border-radius:12px;padding:18px 22px;font-size:18px"><b class="r">신분증을 잃어버리면?</b>&nbsp; <span class="r">남이 내 돈을 찾아가요</span></div>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>API = 안을 몰라도 양식대로 요청하면 결과를 돌려주는 창구</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 5 bank api json -->
+<section class="slide" aria-label="STEP 1 은행 API로 온라인 출금 신청하기" style="gap:20px">
+  <div class="hd"><span class="pill">STEP 1</span><h2>은행 API로 온라인 출금 신청하기</h2></div>
+  <p class="g" style="margin:0;font-size:20px">창구에 가지 않고, <b style="color:var(--white)">앱·웹에서 출금신청서를 보내면</b> 은행 API가 처리합니다</p>
+  <div style="display:grid;grid-template-columns:1.15fr 100px 1fr;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <b class="t" style="font-size:20px">① 요청 — 온라인 출금신청서</b>
+      <div class="editor"><div class="tab"><b>http</b>POST 요청</div>
+<pre style="font-size:17px;line-height:1.6"><span class="hl"><span class="kw">POST</span></span> /api/withdraw
+<span class="cm"># 헤더: 신분증(인증키)</span>
+<span class="nm">Authorization</span>: Bearer bank-key-••••
+<span class="cm"># 바디: 신청서 입력</span>
+{ <span class="st">"account"</span>: <span class="st">"110-234-567890"</span>,
+  <span class="st">"amount"</span>: <span class="hl"><span class="fn">50000</span></span>,
+  <span class="st">"recipient"</span>: <span class="st">"홍길동"</span> }</pre></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:16px;white-space:nowrap"><span class="t">신청서 →</span><span class="y">← 명세표</span></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="background:var(--card-hi);outline:2px solid var(--teal);border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:10px">
+        <b class="y" style="font-size:20px;text-align:center">② 은행 API</b>
+        <div style="background:var(--term);border-radius:10px;padding:12px 16px;font-size:17px"><b class="t">1. 신분 인증</b> <span class="g">— 신분증(키) 확인</span></div>
+        <div style="background:var(--term);border-radius:10px;padding:12px 16px;font-size:17px"><b class="t">2. 출금 처리</b> <span class="g">— 금액만큼 출금</span></div>
+      </div>
+      <div class="t" style="text-align:center;font-size:24px;font-weight:700">↓</div>
+      <b class="t" style="font-size:20px">③ 응답 — 거래명세표</b>
+      <div class="editor"><div class="tab"><b>json</b>응답</div>
+<pre style="font-size:16px;line-height:1.6"><span class="fn">200</span> OK
+{ <span class="st">"status"</span>: <span class="st">"completed"</span>,
+  <span class="st">"paid"</span>: <span class="hl"><span class="fn">50000</span></span>,
+  <span class="st">"recipient"</span>: <span class="st">"홍길동"</span>,
+  <span class="st">"message"</span>: <span class="st">"출금이 완료되었습니다"</span> }</pre></div>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>요청 = 헤더(키) + 바디(내용) · 응답 = 상태코드 + JSON</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 6 llm json -->
+<section class="slide" aria-label="STEP 1 LLM API 호출하고 답하기" style="gap:18px">
+  <div class="hd"><span class="pill">STEP 1</span><h2>LLM API 호출하고 답하기</h2></div>
+  <p class="g" style="margin:0;font-size:20px">은행 출금신청서와 같은 구조예요. 이번엔 <b style="color:var(--white)">LLM API</b>에 질문을 보내고 답을 받습니다</p>
+  <div style="display:grid;grid-template-columns:1fr 80px 1fr;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <b class="t" style="font-size:19px">① 요청 — 질문 보내기</b>
+      <div class="editor"><div class="tab"><b>http</b>헤더</div>
+<pre style="font-size:16px"><span class="cm"># 헤더: 신분증(키)</span>
+<span class="hl"><span class="nm">Authorization</span></span>: Bearer sk-proj-••••</pre></div>
+      <div class="card zoom-card" style="padding:12px 18px;font-size:16px;line-height:1.55"><span class="code y">client = OpenAI(api_key=api_key)</span><br><span class="g">→ 키를 넘기면 라이브러리가 헤더에 자동으로 넣어요</span><span class="zoom-hint">클릭하면 크게</span></div>
+      <div class="editor"><div class="tab"><b>json</b>바디</div>
+<pre style="font-size:16px;line-height:1.55"><span class="cm"># 바디: 질문</span>
+{
+  <span class="st">"model"</span>: <span class="st">"gpt-5.4-mini"</span>,
+  <span class="st">"input"</span>: [
+    { <span class="st">"role"</span>: <span class="hl"><span class="st">"user"</span></span>,
+      <span class="st">"content"</span>: <span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span> }
+  ]
+}</pre></div>
+      <div style="font-size:16px"><b class="y">role user</b> <span class="g">질문하는 사람 · </span><b class="y">role assistant</b> <span class="g">AI의 답</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:240px;font-weight:700;font-size:16px;white-space:nowrap"><span class="t">질문 →</span><span class="y">← 답</span></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <b class="t" style="font-size:19px">② 응답 — AI가 돌려주는 값</b>
+      <div class="editor"><div class="tab"><b>json</b>응답</div>
+<pre style="font-size:16px;line-height:1.6">{
+  <span class="st">"status"</span>: <span class="st">"completed"</span>,
+  <span class="hl"><span class="st">"output"</span></span>: [
+    { <span class="st">"role"</span>: <span class="st">"assistant"</span>,
+      <span class="hl"><span class="st">"content"</span></span>: [
+        { <span class="hl"><span class="st">"text"</span></span>: <span class="st">"1일차: 해운대, 광안리 …"</span> }
+      ] }
+  ]
+}</pre></div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700"><span class="g" style="font-weight:400">답의 위치</span><span class="chip" style="background:#233650;color:var(--yel)">output</span><span class="t">›</span><span class="chip" style="background:#233650;color:var(--yel)">content</span><span class="t">›</span><span class="chip" style="background:var(--yel-c);color:#111">text</span></div>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>답은 output › content › text 안에 · 코드에서는 <span class="code">response.output_text</span>로 바로 꺼냅니다</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 6 json moving -->
+<section class="slide" aria-label="참고 JSON은 이삿짐 상자와 조립 설명서" style="gap:16px">
+  <div class="hd"><span class="pill">참고</span><h2>JSON은 <span class="y">이삿짐 상자</span>와 <span class="t">조립 설명서</span>입니다</h2></div>
+  <div class="card json-def">
+    <div class="q">?</div>
+    <div>
+      <div class="w">JSON = 프로그램끼리 데이터를 주고받으려고 정한 <span class="y">글자 형식</span></div>
+      <div class="s"><span class="g">JavaScript Object Notation</span> · 어떤 언어든 같은 모양으로 읽고 씁니다 → 거의 모든 API가 JSON을 씁니다</div>
+    </div>
+    <div class="json-langs"><span class="json-chip">Python</span><span class="json-chip">Java</span><span class="json-chip">JavaScript</span></div>
+  </div>
+  <div class="json-flow">
+    <div class="json-rowlab"><span class="emo">🚚</span><b>이삿짐</b></div>
+    <div class="json-mv">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <rect x="10" y="104" width="180" height="4" rx="2" fill="#334866"/>
+        <rect x="28" y="22" width="62" height="82" rx="4" fill="var(--wood)"/>
+        <line x1="59" y1="26" x2="59" y2="100" stroke="var(--wood-d)" stroke-width="2"/>
+        <circle cx="54" cy="62" r="2.5" fill="var(--wood-d)"/><circle cx="64" cy="62" r="2.5" fill="var(--wood-d)"/>
+        <rect x="104" y="64" width="70" height="8" rx="2" fill="var(--wood)"/>
+        <rect x="110" y="72" width="6" height="32" fill="var(--wood-d)"/><rect x="162" y="72" width="6" height="32" fill="var(--wood-d)"/>
+        <rect x="132" y="40" width="22" height="22" rx="3" fill="#5EEAD4" opacity=".85"/>
+      </svg>
+      <div><div class="n">① 이사 전 집</div><div class="tt">조립된 가구</div></div>
+    </div>
+    <div class="json-ar">›</div>
+    <div class="json-mv">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <rect x="10" y="104" width="180" height="4" rx="2" fill="#334866"/>
+        <rect x="22" y="52" width="62" height="52" rx="3" fill="var(--box)"/>
+        <rect x="22" y="52" width="62" height="10" fill="var(--box-d)"/>
+        <rect x="49" y="52" width="8" height="52" fill="#E8C487" opacity=".7"/>
+        <rect x="92" y="38" width="56" height="66" rx="3" fill="var(--box)"/>
+        <rect x="92" y="38" width="56" height="10" fill="var(--box-d)"/>
+        <rect x="116" y="38" width="8" height="66" fill="#E8C487" opacity=".7"/>
+        <g transform="rotate(8 170 70)">
+          <rect x="150" y="44" width="38" height="50" rx="3" fill="#F2F0EA"/>
+          <rect x="156" y="52" width="26" height="4" rx="2" fill="var(--blue)"/>
+          <rect x="156" y="61" width="22" height="3" rx="1.5" fill="#94A3B8"/>
+          <rect x="156" y="68" width="24" height="3" rx="1.5" fill="#94A3B8"/>
+          <rect x="156" y="75" width="18" height="3" rx="1.5" fill="#94A3B8"/>
+        </g>
+      </svg>
+      <div><div class="n">② 짐 싸기</div><div class="tt">분해 + 설명서</div></div>
+    </div>
+    <div class="json-ar">›</div>
+    <div class="json-mv">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <rect x="4" y="104" width="192" height="4" rx="2" fill="#334866"/>
+        <rect x="14" y="36" width="104" height="58" rx="5" fill="#E2E8F0"/>
+        <rect x="24" y="48" width="22" height="18" rx="2" fill="var(--box)"/>
+        <rect x="50" y="44" width="26" height="22" rx="2" fill="var(--box)"/>
+        <rect x="80" y="50" width="20" height="16" rx="2" fill="var(--box)"/>
+        <path d="M118 52 h34 l22 22 v20 h-56z" fill="var(--teal)"/>
+        <rect x="128" y="58" width="22" height="14" rx="2" fill="#0A1220"/>
+        <circle cx="44" cy="96" r="10" fill="#0A1220" stroke="#94A3B8" stroke-width="3"/>
+        <circle cx="150" cy="96" r="10" fill="#0A1220" stroke="#94A3B8" stroke-width="3"/>
+        <path d="M0 70 h8 M-2 80 h8" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div><div class="n">③ 이동</div><div class="tt">트럭으로 운반</div></div>
+    </div>
+    <div class="json-ar">›</div>
+    <div class="json-mv">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <rect x="10" y="104" width="180" height="4" rx="2" fill="#334866"/>
+        <rect x="16" y="54" width="42" height="34" rx="3" fill="#F2F0EA"/>
+        <line x1="37" y1="54" x2="37" y2="88" stroke="#94A3B8" stroke-width="1.5"/>
+        <rect x="21" y="61" width="12" height="3" rx="1.5" fill="var(--blue)"/><rect x="21" y="68" width="10" height="3" rx="1.5" fill="#94A3B8"/>
+        <rect x="41" y="61" width="12" height="3" rx="1.5" fill="var(--blue)"/><rect x="41" y="68" width="10" height="3" rx="1.5" fill="#94A3B8"/>
+        <rect x="82" y="22" width="62" height="82" rx="4" fill="var(--wood)"/>
+        <line x1="113" y1="26" x2="113" y2="100" stroke="var(--wood-d)" stroke-width="2"/>
+        <circle cx="108" cy="62" r="2.5" fill="var(--wood-d)"/><circle cx="118" cy="62" r="2.5" fill="var(--wood-d)"/>
+        <circle cx="168" cy="40" r="16" fill="var(--green)"/>
+        <path d="M160 40 l6 6 l11 -12" stroke="#05302B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><div class="n">④ 새 집</div><div class="tt">설명서로 재조립</div></div>
+    </div>
+    <div></div>
+    <div class="json-link"><div>▼</div><div></div><div>▼</div><div></div><div>▼</div><div></div><div>▼</div></div>
+    <div class="json-rowlab"><span class="emo">🔌</span><b>API</b></div>
+    <div class="json-api">
+      <span class="k">dict</span>
+<pre>req = {
+ <span class="st">"model"</span>:
+  <span class="st">"gpt-5.4-mini"</span>,
+ <span class="st">"instructions"</span>:
+  <span class="st">"여행 도우미야"</span>,
+ <span class="st">"input"</span>:
+  <span class="st">"부산 1박 2일"</span>
+}</pre>
+      <span class="cap">내 코드 안의 데이터 (dict)</span>
+    </div>
+    <div class="json-ar">›</div>
+    <div class="json-api">
+      <span class="k">json.dumps()</span>
+<pre>body = <span class="y">'{"model":
+ "gpt-5.4-mini",
+ "instructions":
+ "여행 도우미야",
+ "input":
+ "부산 1박 2일"}'</span></pre>
+      <span class="cap">↑ 길어도 타입은 <b class="y">글자(str) 하나</b></span>
+    </div>
+    <div class="json-ar">›</div>
+    <div class="json-api">
+      <span class="k">인터넷</span>
+<pre>POST /v1/responses
+<span class="g">헤더:</span> API 키
+<span class="g">본문:</span>
+<span class="y">'{"model": ... }'</span></pre>
+      <span class="cap">인터넷으로는 <b class="y">글자만</b> 오감</span>
+    </div>
+    <div class="json-ar">›</div>
+    <div class="json-api">
+      <span class="k" style="color:var(--teal-l)">json.loads()</span>
+<pre>data = json.loads(body)
+<span class="g"># data → dict</span>
+<span class="t">{'model':
+ 'gpt-5.4-mini',
+ 'instructions':
+  '여행 도우미야',
+ 'input':
+  '부산 1박 2일'}</span>
+data[<span class="st">"input"</span>]
+<span class="g">→</span> <span class="t">'부산 1박 2일'</span></pre>
+      <span class="cap">어떤 언어든 같은 설명서로 조립</span>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>보낼 때는 <span class="y">JSON</span>(글자)으로, 받아서는 <span class="t">dict</span>로 다시 조립</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 6b dumps loads -->
+<section class="slide" aria-label="참고 보낼 때는 dumps 받아서는 loads" style="gap:16px">
+  <div class="hd"><span class="pill">참고</span><h2>보낼 때는 <span class="y">dumps</span>, 받아서는 <span class="t">loads</span></h2></div>
+  <div class="json-two">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <div class="editor">
+        <div class="tab"><b>py</b>json_trip.py</div>
+<pre style="font-size:16.5px;line-height:1.5"><span class="kw">import</span> <span class="nm">json</span>
+
+<span class="cm"># ① 보낼 때 : dict → JSON 문자열 (짐 싸기)</span>
+<span class="nm">req</span> = {<span class="st">"model"</span>: <span class="st">"gpt-5.4-mini"</span>,
+       <span class="st">"input"</span>: <span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span>}
+<span class="nm">body</span> = <span class="mk">json.dumps(req, ensure_ascii=False)</span>  <span class="cm"># 한글 그대로</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="nm">body</span>))
+<span class="fn">print</span>(<span class="nm">body</span>)
+
+<span class="cm"># ② 받을 때 : JSON 문자열 → dict (다시 조립)</span>
+<span class="nm">text</span> = <span class="st">'''{"city": "부산",
+  "places": ["해운대", "광안리", "감천마을"],
+  "hotel": {"name": "바다호텔", "price": null}}'''</span>
+<span class="nm">data</span> = <span class="mk-t">json.loads(text)</span>
+<span class="fn">print</span>(<span class="nm">data</span>[<span class="st">"city"</span>], <span class="nm">data</span>[<span class="st">"places"</span>][<span class="fn">0</span>], <span class="nm">data</span>[<span class="st">"hotel"</span>][<span class="st">"name"</span>])</pre>
+      </div>
+      <div class="term" style="padding:14px 20px 16px;font-size:15.5px;line-height:1.5">
+        <div class="dots"><i style="background:#FF6B6B"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i></div>
+<pre style="white-space:pre-wrap"><span class="g">$</span> python json_trip.py
+<span class="g">&lt;class 'str'&gt;</span>
+{"model": "gpt-5.4-mini", "input": "부산 1박 2일 여행 일정 추천해 줘"}
+부산 해운대 바다호텔</pre>
+      </div>
+    </div>
+    <div class="json-side">
+      <div class="card json-step">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="10" width="20" height="26" rx="2" fill="var(--wood)"/>
+          <path d="M28 24 h8" stroke="var(--yel)" stroke-width="4" stroke-linecap="round"/><path d="M33 19 l5 5 -5 5" stroke="var(--yel)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="40" y="26" width="22" height="22" rx="2" fill="var(--box)"/><rect x="40" y="26" width="22" height="5" fill="var(--box-d)"/>
+        </svg>
+        <div><h4>① 보낼 때 — <span class="y">json.dumps</span></h4><p>dict를 <b class="y">글자(str)</b>로 바꿔야 인터넷으로 보냅니다. type을 찍어 보면 <span class="code y">str</span>로 바뀐 게 보여요.</p></div>
+      </div>
+      <div class="card json-step">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="26" width="22" height="22" rx="2" fill="var(--box)"/><rect x="4" y="26" width="22" height="5" fill="var(--box-d)"/>
+          <path d="M30 37 h8" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/><path d="M35 32 l5 5 -5 5" stroke="var(--teal)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="42" y="10" width="20" height="38" rx="2" fill="var(--wood)"/>
+        </svg>
+        <div><h4>② 받을 때 — <span class="t">json.loads</span></h4><p>글자 상태로는 키로 못 꺼냅니다. dict로 조립한 뒤 <b class="t">키·번호</b>로 꺼냅니다.</p></div>
+      </div>
+      <div class="card json-step json-sdk">
+        <h4 style="margin:0">매번 직접 써야 할까? <span class="y">아니요</span></h4>
+        <p style="margin:6px 0 0">라이브러리(이삿짐센터)가 포장과 조립을 대신 해요.</p>
+<pre><span class="cm"># dumps·전송·loads 자동</span>
+<span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">responses</span>.<span class="fn">create</span>(...)
+<span class="fn">print</span>(<span class="mk">response.output_text</span>)</pre>
+      </div>
+    </div>
+  </div>
+  <div class="check-hot" style="display:flex;align-items:center;font-size:24px;line-height:1.4;padding:16px 28px"><b style="font-size:20px">✓ 체크포인트</b><span>보낼 때는 <span class="y">JSON</span>으로, 받아서는 <span class="t">dict</span>로<br>이 흐름만 알면 API 응답을 읽을 수 있어요</span></div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 7 ready -->
+<section class="slide" aria-label="STEP 2 실습 준비">
+  <div class="hd"><span class="pill">STEP 2</span><h2>실습 준비 — 설치 &amp; .env</h2></div>
+  <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <b class="t" style="font-size:20px">① 라이브러리 설치 (.venv 켠 상태)</b>
+      <div class="term" style="padding:16px 22px;font-size:16px"><div class="dots"><i style="background:#FF6B6B"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i></div>
+<pre style="white-space:pre-wrap"><b class="y">(.venv)</b> pip install openai anthropic google-genai python-dotenv</pre></div>
+      <b class="t" style="font-size:20px;margin-top:8px">② 각 사 콘솔에서 받은 키를 .env에</b>
+      <div class="editor"><div class="tab"><b>env</b>.env &nbsp;<span style="color:#858585">— 따옴표·공백 없이</span></div>
+<pre style="font-size:17px;line-height:1.7"><span class="nm">OPENAI_API_KEY</span>=<span class="st">sk-proj-••••</span>
+<span class="nm">ANTHROPIC_API_KEY</span>=<span class="st">sk-ant-••••</span>
+<span class="nm">GEMINI_API_KEY</span>=<span class="st">AIza••••</span></pre></div>
+      <p class="g" style="margin:0;font-size:17px">쓸 회사 것만 받아도 OK · 키는 만들 때 한 번만 보여요</p>
+    </div>
+    <div style="background:var(--warn-bg);border:2px solid var(--yel);border-radius:14px;padding:28px 30px;display:flex;flex-direction:column;gap:20px">
+      <b class="y" style="font-size:24px">⚠ 키 주의, 딱 세 가지</b>
+      <p style="margin:0;font-size:20px;line-height:1.55"><b>코드에 직접 쓰지 않기</b><br><span class="g" style="font-size:17px">키는 .env에만</span></p>
+      <div class="zoom-card" data-zoom="#zGitignore" style="margin:0;font-size:20px;line-height:1.55;background:rgba(0,0,0,.22);border:1px dashed var(--yel);border-radius:10px;padding:12px 16px"><b>.gitignore에 .env 추가 👆</b><br><span class="g" style="font-size:17px">GitHub에 올라가면 바로 도용돼요</span><span class="zoom-hint">클릭 → GitHub Desktop에서 넣는 방법</span></div>
+      <p style="margin:0;font-size:20px;line-height:1.55"><b>콘솔에서 월 사용 한도 걸기</b><br><span class="g" style="font-size:17px">새어 나갔다면 즉시 키 삭제 후 재발급</span></p>
+    </div>
+  </div>
+  <div class="check-hot warn"><b>⚠ 중요사항</b>.env는 GitHub에 절대 올리지 않기 · 커밋 전에 .gitignore 확인</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+  <template id="zGitignore"><b>GitHub Desktop에서 .gitignore에 .env 넣기</b><br>Repository → Repository settings → <b class="y" style="font-size:inherit">Ignored files</b> 에 아래처럼 적고 Save<br><span class="code y">.venv/ · .env · __pycache__/</span><img src="img/desktop-gitignore.png" alt="GitHub Desktop의 Repository settings 창. Ignored files 탭에 .venv/, .env, __pycache__/를 적고 Save를 누릅니다"></template>
+</section>
+
+<!-- 8 openai -->
+<section class="slide" aria-label="STEP 2 ① OpenAI 호출하기" style="gap:20px">
+  <div class="hd"><span class="pill">STEP 2</span><h2>① OpenAI 호출하기 <span class="g code" style="font-size:20px;font-weight:400">lec_04_1.py</span></h2></div>
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start">
+    <div class="editor"><div class="tab"><b>py</b>lec_04_1.py</div>
+<pre style="font-size:18px;line-height:1.6"><span class="kw">import</span> <span class="nm">os</span>
+<span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>
+<span class="kw">from</span> <span class="nm">openai</span> <span class="kw">import</span> <span class="fn">OpenAI</span>
+
+<span class="fn">load_dotenv</span>()          <span class="cm"># .env 읽기</span>
+<span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"OPENAI_API_KEY"</span>)
+<span class="hl"><span class="nm">client</span> = <span class="fn">OpenAI</span>(<span class="nm">api_key</span>=<span class="nm">api_key</span>)</span>
+
+<span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">responses</span>.<span class="fn">create</span>(
+    <span class="nm">model</span>=<span class="st">"gpt-5.4-mini"</span>,
+    <span class="nm">input</span>=<span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span>,
+)
+<span class="fn">print</span>(<span class="nm">response</span>.<span class="hl"><span class="nm">output_text</span></span>)</pre></div>
+    <div class="card" style="padding:26px 28px;display:flex;flex-direction:column;gap:20px"><b class="y" style="font-size:23px">포인트</b><p class="pt"><b>client</b>&nbsp; 창구 찾아가기</p><p class="pt"><b>responses.create</b>&nbsp; 신청서 내기</p><p class="pt"><b>output_text</b>&nbsp; 답만 꺼내기</p></div>
+  </div>
+  <div class="term" style="font-size:17px;padding:16px 24px"><pre style="white-space:pre-wrap"><b class="y">(.venv)</b> <span class="g">&gt;</span> python lec_04_1.py
+<b class="t">1일차: 해운대 해수욕장 · 광안리 · 더베이101 / 2일차: 감천문화마을 · 자갈치시장 · 국제시장 …</b></pre></div>
+  <div class="check-hot"><b>✓ 체크포인트</b>터미널에 여행 일정이 나오면 첫 LLM 호출 성공!</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 9 claude -->
+<section class="slide" aria-label="STEP 2 ② Claude 호출하기" style="gap:20px">
+  <div class="hd"><span class="pill">STEP 2</span><h2>② Claude 호출하기 <span class="g code" style="font-size:20px;font-weight:400">lec_04_2.py</span></h2></div>
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start">
+    <div class="editor"><div class="tab"><b>py</b>lec_04_2.py</div>
+<pre style="font-size:18px;line-height:1.6"><span class="kw">import</span> <span class="nm">os</span>
+<span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>
+<span class="kw">import</span> <span class="nm">anthropic</span>
+
+<span class="fn">load_dotenv</span>()
+<span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"ANTHROPIC_API_KEY"</span>)
+<span class="nm">client</span> = <span class="nm">anthropic</span>.<span class="fn">Anthropic</span>(<span class="nm">api_key</span>=<span class="nm">api_key</span>)
+
+<span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">messages</span>.<span class="fn">create</span>(
+    <span class="nm">model</span>=<span class="st">"claude-haiku-4-5"</span>,
+    <span class="hl"><span class="nm">max_tokens</span>=<span class="fn">500</span></span>,
+    <span class="nm">messages</span>=[{<span class="st">"role"</span>: <span class="st">"user"</span>,
+               <span class="st">"content"</span>: <span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span>}],
+)
+<span class="fn">print</span>(<span class="nm">response</span>.<span class="hl"><span class="nm">content</span>[<span class="fn">0</span>].<span class="nm">text</span></span>)</pre></div>
+    <div class="card" style="padding:26px 28px;display:flex;flex-direction:column;gap:20px"><b class="y" style="font-size:23px">달라진 점</b><p class="pt"><b>max_tokens</b>&nbsp; 꼭 써야 해요<br><span class="g" style="font-size:16px">답의 최대 길이</span></p><p class="pt"><b>messages</b>&nbsp; 3강의 list + dict<br><span class="g" style="font-size:16px">role · content 그대로!</span></p><p class="pt"><b>content[0].text</b><br><span class="g" style="font-size:16px">리스트 첫 칸의 text</span></p></div>
+  </div>
+  <div class="check-hot warn"><b>⚠ 중요사항</b>Claude는 max_tokens가 없으면 에러가 납니다</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 10 gemini -->
+<section class="slide" aria-label="STEP 2 ③ Gemini 호출하기" style="gap:20px">
+  <div class="hd"><span class="pill">STEP 2</span><h2>③ Gemini 호출하기 <span class="g code" style="font-size:20px;font-weight:400">lec_04_3.py</span></h2></div>
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start">
+    <div class="editor"><div class="tab"><b>py</b>lec_04_3.py</div>
+<pre style="font-size:16px;line-height:1.6"><span class="kw">import</span> <span class="nm">os</span>
+<span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>
+<span class="kw">from</span> <span class="nm">google</span> <span class="kw">import</span> <span class="nm">genai</span>
+<span class="kw">from</span> <span class="nm">google</span>.<span class="nm">genai</span> <span class="kw">import</span> <span class="nm">types</span>
+
+<span class="fn">load_dotenv</span>()
+<span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"GEMINI_API_KEY"</span>)
+
+<span class="cm"># timeout: 30초(30000ms) 안에 응답이 없으면 에러를 냄</span>
+<span class="nm">client</span> = <span class="nm">genai</span>.<span class="fn">Client</span>(<span class="nm">api_key</span>=<span class="nm">api_key</span>,
+                      <span class="nm">http_options</span>=<span class="nm">types</span>.<span class="fn">HttpOptions</span>(<span class="nm">timeout</span>=<span class="fn">30000</span>))
+
+<span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">models</span>.<span class="fn">generate_content</span>(
+    <span class="nm">model</span>=<span class="st">"gemini-3.5-flash"</span>,
+    <span class="nm">contents</span>=<span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span>,
+)
+<span class="fn">print</span>(<span class="nm">response</span><span class="hl">.<span class="nm">text</span></span>)</pre></div>
+    <div class="card" style="padding:26px 28px;display:flex;flex-direction:column;gap:20px"><b class="y" style="font-size:23px">포인트</b><p class="pt"><b>pip 이름</b>&nbsp; google-genai<br><span class="g" style="font-size:16px">import는 from google import genai</span></p><p class="pt"><b>generate_content</b><br><span class="g" style="font-size:16px">contents= 질문 · .text로 답</span></p><p class="pt"><b>timeout</b>&nbsp; 30초<br><span class="g" style="font-size:16px">응답이 없으면 에러로 끊기</span></p></div>
+  </div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 11 compare -->
+<section class="slide" aria-label="STEP 2 3사 비교" style="gap:24px">
+  <div class="hd"><span class="pill">STEP 2</span><h2>3사 한눈에 비교</h2></div>
+  <div class="card" style="padding:14px 22px"><table class="tbl" style="font-size:18px"><tr><th></th><th>OpenAI</th><th>Claude</th><th>Gemini</th></tr><tr><td>설치</td><td>openai</td><td>anthropic</td><td>google-genai</td></tr><tr><td>키 이름</td><td>OPENAI_API_KEY</td><td>ANTHROPIC_API_KEY</td><td>GEMINI_API_KEY</td></tr><tr><td>요청 함수</td><td>responses.create</td><td>messages.create</td><td>models.generate_content</td></tr><tr><td>질문 넣기</td><td>input=</td><td>messages=[…]</td><td>contents=</td></tr><tr><td>필수 옵션</td><td>—</td><td><span class="y">max_tokens</span></td><td>—</td></tr><tr><td>답 꺼내기</td><td>.output_text</td><td>.content[0].text</td><td>.text</td></tr></table></div>
+  <div style="display:flex;align-items:center;gap:14px;font-size:20px;font-weight:700"><span class="g" style="font-size:18px">공통 3단계</span>
+    <span class="chip" style="background:var(--teal);color:var(--teal-ink);font-size:19px">클라이언트 만들기</span><span class="t">›</span>
+    <span class="chip" style="background:var(--teal);color:var(--teal-ink);font-size:19px">모델 + 질문 보내기</span><span class="t">›</span>
+    <span class="chip" style="background:var(--yel-c);color:#111;font-size:19px">답 텍스트 꺼내기</span></div>
+  <div class="check-hot warn"><b>⚠ 중요사항</b>모델 이름은 자주 바뀌어요. 쓰기 전에 각 사 공식 문서에서 최신 이름 확인</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 12a prompt why -->
+<section class="slide" aria-label="STEP 3 프롬프트를 미리 정하는 이유">
+  <div class="hd"><span class="pill">STEP 3</span><h2>개발자에게 프롬프트는 "코드"다</h2></div>
+  <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch">
+    <div class="card" style="padding:18px 26px;display:flex;flex-direction:column;gap:8px"><b class="g" style="font-size:16px">채팅창</b><b style="font-size:22px">대충 묻고, 마음에 안 들면 다시</b><span class="g" style="font-size:16px;line-height:1.55">묻는 사람 = 답을 보는 사람 → 그래도 괜찮아요</span></div>
+    <span class="t" style="font-size:40px;align-self:center">›</span>
+    <div class="card" style="padding:18px 26px;display:flex;flex-direction:column;gap:8px;background:var(--card-hi);outline:2px solid var(--teal)"><b class="t" style="font-size:16px">서비스</b><b style="font-size:22px">사용자는 <span class="y">"부산 여행."</span>만 씁니다</b><span class="g" style="font-size:16px;line-height:1.55">어떻게 답할지는 <b style="color:var(--white)">개발자</b>가 미리 정해 둡니다 = <b style="color:var(--white)">서비스의 프롬프트</b></span></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <button type="button" class="sec-toggle" aria-expanded="false">개발자 프롬프트 <span class="y">= 시스템 프롬프트</span> · 요소 <span class="t">네 가지</span></button>
+    <div class="sec-body" hidden><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+      <div class="card zoom-card" data-zoom="#zRole" style="padding:16px 20px;display:flex;flex-direction:column;gap:4px"><b class="t" style="font-size:15px">ROLE</b><b style="font-size:24px">역할</b><span class="zoom-hint" style="margin-top:4px">클릭 → 설명</span></div>
+      <div class="card zoom-card" data-zoom="#zContext" style="padding:16px 20px;display:flex;flex-direction:column;gap:4px"><b class="t" style="font-size:15px">CONTEXT</b><b style="font-size:24px">맥락</b><span class="zoom-hint" style="margin-top:4px">클릭 → 설명</span></div>
+      <div class="card zoom-card" data-zoom="#zTask" style="padding:16px 20px;display:flex;flex-direction:column;gap:4px"><b class="t" style="font-size:15px">TASK</b><b style="font-size:24px">지시</b><span class="zoom-hint" style="margin-top:4px">클릭 → 설명</span></div>
+      <div class="card zoom-card" data-zoom="#zFormat" style="padding:16px 20px;display:flex;flex-direction:column;gap:4px;background:var(--card-hi);outline:2px solid var(--teal)"><b class="y" style="font-size:15px">FORMAT · 가장 중요</b><b style="font-size:24px">형식</b><span class="zoom-hint" style="margin-top:4px">클릭 → 설명</span></div>
+    </div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <button type="button" class="sec-toggle" aria-expanded="false">왜 미리 정해야 할까? <span class="t">이유 세 가지</span></button>
+    <div class="sec-body" hidden><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+      <div class="card" style="padding:22px 26px;height:190px;display:flex;flex-direction:column;gap:10px"><b style="font-size:26px"><span class="y">①</span> 형식</b><span class="g" style="font-size:17px;line-height:1.55">답이 3줄이었다가 30줄이 되면 <b style="color:var(--white)">화면이 무너져요</b></span><span class="g" style="font-size:15px;line-height:1.5;margin-top:auto">1일차 · 2일차 카드를 만들어 둬도 답이 그 모양으로 안 오면 넣을 수 없어요</span></div>
+      <div class="card" style="padding:22px 26px;height:190px;display:flex;flex-direction:column;gap:10px"><b style="font-size:26px"><span class="y">②</span> 범위</b><span class="g" style="font-size:17px;line-height:1.55">여행 챗봇에 주식 질문이 와도 <b style="color:var(--white)">AI는 답해요</b></span><span class="g" style="font-size:15px;line-height:1.5;margin-top:auto"><span style="color:var(--white)">"너는 여행 도우미야."</span> 이 한 줄이 서비스의 범위를 정해요</span></div>
+      <div class="card" style="padding:22px 26px;height:190px;display:flex;flex-direction:column;gap:10px"><b style="font-size:26px"><span class="y">③</span> 비용</b><span class="g" style="font-size:17px;line-height:1.55">답이 길수록 <b style="color:var(--white)">돈이 더 나가요</b></span><span class="g" style="font-size:15px;line-height:1.5;margin-top:auto"><span style="color:var(--white)">"설명은 1줄로."</span> 이 한 줄이 천 명분의 비용을 줄여요</span></div>
+    </div></div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>한 번 잘 써 두면 모든 사용자에게 똑같이 적용 → 프롬프트를 코드처럼 설계</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+  <template id="zRole"><div style="font-size:26px;line-height:1.8"><b style="font-size:34px">ROLE · 역할</b><br>AI가 <b class="t" style="font-size:inherit">누구로서</b> 답할지 정합니다<br><span class="y">"너는 국내 여행 정보를 안내하는 여행 도우미야"</span><br><span class="g">→ 말투와 전문 분야가 정해지고, 여행과 상관없는 질문(주식 등)은 답하지 않게 범위를 막아 줘요</span></div></template>
+  <template id="zContext"><div style="font-size:26px;line-height:1.8"><b style="font-size:34px">CONTEXT · 맥락</b><br><b class="t" style="font-size:inherit">누가, 어떤 상황</b>에서 묻는지 배경을 알려 줍니다<br><span class="y">"사용자는 여행을 계획하는 한국인과 외국인이 모두 포함되어 있어"</span><br><span class="g">→ 대상에 맞춰 설명 수준과 표현을 조절해요 (외국인도 이해하기 쉬운 말로)</span></div></template>
+  <template id="zTask"><div style="font-size:26px;line-height:1.8"><b style="font-size:34px">TASK · 지시</b><br>AI가 <b class="t" style="font-size:inherit">실제로 할 일</b>을 정합니다<br><span class="y">"질문한 지역의 여행 일정을 추천해 줘"</span><br><span class="g">→ "알려 줘"보다 "일정을 추천해 줘"처럼 할 일을 구체적인 동사로 써요</span></div></template>
+  <template id="zFormat"><div style="font-size:26px;line-height:1.8"><b style="font-size:34px">FORMAT · 형식 <span class="y" style="font-size:inherit">(가장 중요)</span></b><br>답의 <b class="t" style="font-size:inherit">모양</b>을 정합니다<br><span class="y">"날짜별 장소 3곳, 장소마다 설명 1줄로"</span><br><span class="g">→ 답이 늘 같은 모양으로 와야 코드가 화면 카드에 넣을 수 있어요. 답이 짧아져 비용도 줄어요</span></div></template>
+</section>
+
+<!-- 13 openai prompt -->
+<section class="slide" aria-label="STEP 3 OpenAI 프롬프트 넣기" style="gap:16px">
+  <div class="hd"><span class="pill">STEP 3</span><h2>OpenAI — 이전 코드 vs 프롬프트 넣기 <span class="g code" style="font-size:20px;font-weight:400">lec_04_1b.py</span></h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:10px"><b class="r" style="font-size:17px">이전 · lec_04_1.py</b>
+      <div class="editor"><div class="tab"><b>py</b>lec_04_1.py</div>
+<pre style="font-size:13px;line-height:1.5"><span class="kw">import</span> <span class="nm">os</span>
+<span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>
+<span class="kw">from</span> <span class="nm">openai</span> <span class="kw">import</span> <span class="fn">OpenAI</span>
+
+<span class="fn">load_dotenv</span>()
+<span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"OPENAI_API_KEY"</span>)
+<span class="nm">client</span> = <span class="fn">OpenAI</span>(<span class="nm">api_key</span>=<span class="nm">api_key</span>)
+
+<span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">responses</span>.<span class="fn">create</span>(
+    <span class="nm">model</span>=<span class="st">"gpt-5.4-mini"</span>,
+    <span class="nm">input</span>=<span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span>,
+)
+<span class="fn">print</span>(<span class="nm">response</span>.<span class="nm">output_text</span>)</pre></div>
+      <div class="note" style="background:var(--red-bg)">질문만 보냄 → 답 모양이 제각각</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px"><b style="font-size:17px;color:var(--green)">✓ 프롬프트 · lec_04_1b.py</b>
+      <div class="editor"><div class="tab"><b>py</b>lec_04_1b.py</div>
+<pre style="font-size:13px;line-height:1.5"><span class="kw">import</span> <span class="nm">os</span>
+<span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>
+<span class="kw">from</span> <span class="nm">openai</span> <span class="kw">import</span> <span class="fn">OpenAI</span>
+
+<span class="fn">load_dotenv</span>()
+<span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"OPENAI_API_KEY"</span>)
+<span class="nm">client</span> = <span class="fn">OpenAI</span>(<span class="nm">api_key</span>=<span class="nm">api_key</span>)
+
+<span class="nm">question</span> = <span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span>
+
+
+<span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">responses</span>.<span class="fn">create</span>(
+    <span class="nm">model</span>=<span class="st">"gpt-5.4-mini"</span>,
+    <span class="hl"><span class="nm">instructions</span>=(</span>
+        <span class="st">"역할: 너는 국내 여행 정보를 안내하는 여행 도우미야.\n"</span>
+        <span class="st">"맥락: 사용자는 여행을 계획하는 한국인과 외국인이 모두 포함되어 있어.\n"</span>
+        <span class="st">"지시: 질문한 지역의 여행 일정을 추천해 줘.\n"</span>
+        <span class="st">"형식: 날짜별로 장소 3곳, 장소마다 설명은 1줄로 답해."</span>
+    ),
+
+    <span class="hl"><span class="nm">input</span>=<span class="nm">question</span></span>,
+)
+<span class="fn">print</span>(<span class="nm">response</span>.<span class="nm">output_text</span>)</pre></div>
+      <div class="note" style="background:var(--check-bg)">instructions는 개발자가 한 번 · question은 사용자가 매번</div>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>instructions= 에 역할 · 맥락 · 지시 · 형식</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 14 claude prompt -->
+<section class="slide" aria-label="STEP 3 Claude 프롬프트 넣기" style="gap:16px">
+  <div class="hd"><span class="pill">STEP 3</span><h2>Claude — 이전 코드 vs 프롬프트 넣기 <span class="g code" style="font-size:20px;font-weight:400">lec_04_2b.py</span></h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:10px"><b class="r" style="font-size:17px">이전 · lec_04_2.py</b>
+      <div class="editor"><div class="tab"><b>py</b>lec_04_2.py</div>
+<pre style="font-size:13px;line-height:1.5"><span class="kw">import</span> <span class="nm">os</span>
+<span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>
+<span class="kw">import</span> <span class="nm">anthropic</span>
+
+<span class="fn">load_dotenv</span>()
+<span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"ANTHROPIC_API_KEY"</span>)
+<span class="nm">client</span> = <span class="nm">anthropic</span>.<span class="fn">Anthropic</span>(<span class="nm">api_key</span>=<span class="nm">api_key</span>)
+
+<span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">messages</span>.<span class="fn">create</span>(
+    <span class="nm">model</span>=<span class="st">"claude-haiku-4-5"</span>,
+    <span class="nm">max_tokens</span>=<span class="fn">500</span>,
+    <span class="nm">messages</span>=[{<span class="st">"role"</span>: <span class="st">"user"</span>,
+               <span class="st">"content"</span>: <span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span>}],
+)
+<span class="fn">print</span>(<span class="nm">response</span>.<span class="nm">content</span>[<span class="fn">0</span>].<span class="nm">text</span>)</pre></div>
+      <div class="note" style="background:var(--red-bg)">질문만 보냄 → 답 모양이 제각각</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px"><b style="font-size:17px;color:var(--green)">✓ 프롬프트 · lec_04_2b.py</b>
+      <div class="editor"><div class="tab"><b>py</b>lec_04_2b.py</div>
+<pre style="font-size:13px;line-height:1.5"><span class="kw">import</span> <span class="nm">os</span>
+<span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>
+<span class="kw">import</span> <span class="nm">anthropic</span>
+
+<span class="fn">load_dotenv</span>()
+<span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"ANTHROPIC_API_KEY"</span>)
+<span class="nm">client</span> = <span class="nm">anthropic</span>.<span class="fn">Anthropic</span>(<span class="nm">api_key</span>=<span class="nm">api_key</span>)
+
+<span class="nm">question</span> = <span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span>
+
+<span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">messages</span>.<span class="fn">create</span>(
+    <span class="nm">model</span>=<span class="st">"claude-haiku-4-5"</span>,
+    <span class="nm">max_tokens</span>=<span class="fn">500</span>,
+    <span class="hl"><span class="nm">system</span>=</span>(
+        <span class="st">"역할: 너는 국내 여행 정보를 안내하는 여행 도우미야.\n"</span>
+        <span class="st">"맥락: 사용자는 여행을 계획하는 한국인과 외국인이 모두 포함되어 있어.\n"</span>
+        <span class="st">"지시: 질문한 지역의 여행 일정을 추천해 줘.\n"</span>
+        <span class="st">"형식: 날짜별로 장소 3곳, 장소마다 설명은 1줄로 답해."</span>
+    ),
+    <span class="nm">messages</span>=[{<span class="st">"role"</span>: <span class="st">"user"</span>,
+               <span class="hl"><span class="st">"content"</span>: <span class="nm">question</span></span>}],
+)
+<span class="fn">print</span>(<span class="nm">response</span>.<span class="nm">content</span>[<span class="fn">0</span>].<span class="nm">text</span>)</pre></div>
+      <div class="note" style="background:var(--check-bg)">system은 개발자가 한 번 · question은 사용자가 매번</div>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>system= 에 역할 · 맥락 · 지시 · 형식</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 15 gemini prompt -->
+<section class="slide" aria-label="STEP 3 Gemini 프롬프트 넣기" style="gap:16px">
+  <div class="hd"><span class="pill">STEP 3</span><h2>Gemini — 이전 코드 vs 프롬프트 넣기 <span class="g code" style="font-size:20px;font-weight:400">lec_04_3b.py</span></h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:10px"><b class="r" style="font-size:17px">이전 · lec_04_3.py</b>
+      <div class="editor"><div class="tab"><b>py</b>lec_04_3.py</div>
+<pre style="font-size:12.5px;line-height:1.5"><span class="kw">import</span> <span class="nm">os</span>
+<span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>
+<span class="kw">from</span> <span class="nm">google</span> <span class="kw">import</span> <span class="nm">genai</span>
+<span class="kw">from</span> <span class="nm">google</span>.<span class="nm">genai</span> <span class="kw">import</span> <span class="nm">types</span>
+
+<span class="fn">load_dotenv</span>()
+<span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"GEMINI_API_KEY"</span>)
+<span class="nm">client</span> = <span class="nm">genai</span>.<span class="fn">Client</span>(
+    <span class="nm">api_key</span>=<span class="nm">api_key</span>,
+    <span class="nm">http_options</span>=<span class="nm">types</span>.<span class="fn">HttpOptions</span>(<span class="nm">timeout</span>=<span class="fn">30000</span>))
+
+<span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">models</span>.<span class="fn">generate_content</span>(
+    <span class="nm">model</span>=<span class="st">"gemini-3.5-flash"</span>,
+    <span class="nm">contents</span>=<span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span>,
+)
+<span class="fn">print</span>(<span class="nm">response</span>.<span class="nm">text</span>)</pre></div>
+      <div class="note" style="background:var(--red-bg)">질문만 보냄 → 답 모양이 제각각</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px"><b style="font-size:17px;color:var(--green)">✓ 프롬프트 · lec_04_3b.py</b>
+      <div class="editor"><div class="tab"><b>py</b>lec_04_3b.py</div>
+<pre style="font-size:12.5px;line-height:1.5"><span class="kw">import</span> <span class="nm">os</span>
+<span class="kw">from</span> <span class="nm">dotenv</span> <span class="kw">import</span> <span class="fn">load_dotenv</span>
+<span class="kw">from</span> <span class="nm">google</span> <span class="kw">import</span> <span class="nm">genai</span>
+<span class="kw">from</span> <span class="nm">google</span>.<span class="nm">genai</span> <span class="kw">import</span> <span class="nm">types</span>
+
+<span class="fn">load_dotenv</span>()
+<span class="nm">api_key</span> = <span class="nm">os</span>.<span class="fn">getenv</span>(<span class="st">"GEMINI_API_KEY"</span>)
+<span class="nm">client</span> = <span class="nm">genai</span>.<span class="fn">Client</span>(
+    <span class="nm">api_key</span>=<span class="nm">api_key</span>,
+    <span class="nm">http_options</span>=<span class="nm">types</span>.<span class="fn">HttpOptions</span>(<span class="nm">timeout</span>=<span class="fn">30000</span>))
+
+<span class="nm">question</span> = <span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span>
+
+<span class="nm">response</span> = <span class="nm">client</span>.<span class="nm">models</span>.<span class="fn">generate_content</span>(
+    <span class="nm">model</span>=<span class="st">"gemini-3.5-flash"</span>,
+    <span class="hl"><span class="nm">contents</span>=<span class="nm">question</span></span>,
+    <span class="hl"><span class="nm">config</span>=</span><span class="nm">types</span>.<span class="fn">GenerateContentConfig</span>(
+        <span class="nm">system_instruction</span>=(
+            <span class="st">"역할: 너는 국내 여행 정보를 안내하는 여행 도우미야.\n"</span>
+            <span class="st">"맥락: 사용자는 여행을 계획하는 한국인과 외국인이 모두 포함되어 있어.\n"</span>
+            <span class="st">"지시: 질문한 지역의 여행 일정을 추천해 줘.\n"</span>
+            <span class="st">"형식: 날짜별로 장소 3곳, 장소마다 설명은 1줄로 답해."</span>
+        ),
+    ),
+)
+<span class="fn">print</span>(<span class="nm">response</span>.<span class="nm">text</span>)</pre></div>
+      <div class="note" style="background:var(--check-bg)">system_instruction은 개발자가 한 번 · question은 사용자가 매번</div>
+    </div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>config= 안의 system_instruction 에 역할 · 맥락 · 지시 · 형식</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 16 tips -->
+<section class="slide" aria-label="STEP 3 실전 팁">
+  <div class="hd"><span class="pill">STEP 3</span><h2>개발자 프롬프트 실전 팁 4가지</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px">
+    <div class="card" style="padding:30px 28px;display:flex;gap:20px;align-items:flex-start;min-height:180px"><span class="num" style="width:48px;height:48px;font-size:20px">1</span><div><b style="font-size:23px">숫자로 구체적으로</b><p class="g" style="margin:10px 0 0;font-size:18px;line-height:1.6">"짧게" ✕ → <span style="color:var(--white)">"3문장 이내" ✓</span></p></div></div>
+    <div class="card" style="padding:30px 28px;display:flex;gap:20px;align-items:flex-start;min-height:180px"><span class="num" style="width:48px;height:48px;font-size:20px">2</span><div><b style="font-size:23px">예시를 보여 주기</b><p class="g" style="margin:10px 0 0;font-size:18px;line-height:1.6">원하는 답 모양 1~2개를 같이 주면<br>설명보다 정확해요 (few-shot)</p></div></div>
+    <div class="card" style="padding:30px 28px;display:flex;gap:20px;align-items:flex-start;min-height:180px"><span class="num" style="width:48px;height:48px;font-size:20px">3</span><div><b style="font-size:23px">출력 형식 고정하기</b><p class="g" style="margin:10px 0 0;font-size:18px;line-height:1.6">"JSON으로만 답해" → <span class="code" style="color:var(--white)">json.loads()</span><br>로 바로 꺼내 쓸 수 있어요</p></div></div>
+    <div class="card" style="padding:30px 28px;display:flex;gap:20px;align-items:flex-start;min-height:180px;background:var(--card-hi);outline:2px solid var(--teal)"><span class="num" style="width:48px;height:48px;font-size:20px;background:var(--yel);color:#3D2F00">4</span><div><b style="font-size:23px">프롬프트도 파일로 관리</b><p class="g" style="margin:10px 0 0;font-size:18px;line-height:1.6"><span class="code" style="color:var(--white)">prompts.py</span>에 모아 두고<br>바꿀 때마다 Git으로 기록</p></div></div>
+  </div>
+  <div class="check-hot"><b>✓ 체크포인트</b>같은 질문을 3번 보내 보세요. 답 모양이 같으면 좋은 프롬프트!</div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 17 intern -->
+<section class="slide" aria-label="AI는 똑똑한 인턴" style="flex-direction:row;align-items:center;gap:56px;padding:60px 64px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:22px">
+    <span class="pill" style="align-self:flex-start">REMEMBER</span>
+    <h2 style="margin:0;font-size:56px;font-weight:900;line-height:1.25">AI는<br><span class="y">똑똑한 인턴</span>입니다</h2>
+    <p class="g" style="margin:0;font-size:22px;line-height:1.6">일은 빠르고 잘하지만,<br>최종 확인은 언제나 <b style="color:var(--white)">개발자인 내 몫</b></p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:18px;width:540px">
+    <div class="card" style="padding:24px 28px;font-size:20px;line-height:1.6"><b class="t">답을 검증하기</b><br><span class="g" style="font-size:17px">그럴듯한 틀린 답도 자신 있게 말해요</span></div>
+    <div class="card" style="padding:24px 28px;font-size:20px;line-height:1.6"><b class="t">형식 깨짐에 대비하기</b><br><span class="g" style="font-size:17px">개발자 프롬프트를 잘 써야 해요</span></div>
+    <div class="card" style="padding:24px 28px;font-size:20px;line-height:1.6"><b class="t">민감 정보는 보내지 않기</b><br><span class="g" style="font-size:17px">개인정보·비밀번호·키는 프롬프트에 넣지 않기</span></div>
+  </div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 18 errors -->
+<section class="slide" aria-label="TIP 자주 나는 에러" style="gap:20px">
+  <div class="hd"><span class="pill">TIP</span><h2>자주 나는 에러 5가지</h2></div>
+  <div style="display:flex;flex-direction:column;gap:14px;font-size:17px">
+    <div class="card" style="padding:16px 24px;line-height:1.75;background:var(--card-hi)"><b class="r">증상</b>&nbsp; <span class="code" style="font-size:16px">401 Unauthorized / api_key must be set</span><br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">.env 위치(프로젝트 폴더)·키 이름 오타 확인, load_dotenv()를 client보다 먼저</span></div>
+    <div class="card" style="padding:16px 24px;line-height:1.75"><b class="r">증상</b>&nbsp; <span class="code" style="font-size:16px">429 Too Many Requests / insufficient_quota</span><br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">잠시 후 재시도, 크레딧·결제 등록 여부와 한도 확인</span></div>
+    <div class="card" style="padding:16px 24px;line-height:1.75"><b class="r">증상</b>&nbsp; <span class="code" style="font-size:16px">ModuleNotFoundError: No module named 'openai'</span><br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">(.venv)가 켜져 있는지 확인 후 pip install 다시</span></div>
+    <div class="card" style="padding:16px 24px;line-height:1.75"><b class="r">증상</b>&nbsp; <span class="code" style="font-size:16px">model not found / 404</span><br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">모델 이름 오타 또는 종료된 모델 → 공식 문서에서 최신 이름 확인</span></div>
+    <div class="card" style="padding:16px 24px;line-height:1.75"><b class="r">증상</b>&nbsp; Claude 호출만 실패: <span class="code" style="font-size:16px">max_tokens</span> 관련 에러<br><b style="color:var(--green)">해결</b>&nbsp; <span class="g">messages.create에 max_tokens=500 같은 값 넣기</span></div>
+  </div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- 19 ending -->
+<section class="slide" aria-label="마무리" style="flex-direction:row;align-items:center;gap:60px;padding:60px 64px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:22px">
+    <span style="font-size:60px;line-height:1" aria-hidden="true">🎉</span>
+    <h2 style="margin:0;font-size:60px;font-weight:900;line-height:1.25">내 코드가<br>AI와 대화했다!</h2>
+    <p class="t" style="margin:16px 0 0;font-size:22px;font-weight:700">HTTP·JSON &nbsp;<span style="color:var(--muted)">·</span>&nbsp; 3사 호출 &nbsp;<span style="color:var(--muted)">·</span>&nbsp; 프롬프트</p>
+    <p style="margin:10px 0 0;font-size:20px">모르는 부분은 <b class="y">직접 실행해서 확인</b>하기</p>
+  </div>
+</section>
+
+<div class="note-zoom" id="noteZoom" aria-hidden="true">
+  <div class="note-zoom-card" id="noteZoomBody"></div>
+</div>
+
+</div>
+</div>
+</div>
+
+<nav class="bar" aria-label="슬라이드 이동">
+  <a href="index.html" id="home" aria-label="목차로">H</a>
+  <button type="button" id="prev" aria-label="이전 슬라이드">◀ 이전</button>
+  <span class="count" id="count" aria-live="polite">1 / 20</span>
+  <button type="button" id="next" aria-label="다음 슬라이드">다음 ▶</button>
+  <div class="dotsnav" id="dots"></div>
+  <span class="hint">← → 방향키 · H 목차 · F 전체화면</span>
+  <button type="button" id="fs">전체화면</button>
+</nav>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage'), frame=document.getElementById('frame');
+  const count=document.getElementById('count'), dots=document.getElementById('dots');
+  const flowSlide=document.querySelector('.flow');
+  const flowSteps=[...flowSlide.querySelectorAll('.flow-step')];
+  const flowArrows=[...flowSlide.querySelectorAll('.flow-arrow')];
+  let i=0, flowIdx=0;
+  function paintFlow(){
+    flowSteps.forEach((el,k)=>el.classList.toggle('is-on',k===flowIdx));
+    flowArrows.forEach((el,k)=>el.classList.toggle('is-on',k===flowIdx-1));
+  }
+  slides.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+'번 슬라이드');b.onclick=()=>go(k);dots.appendChild(b)});
+  function go(n,flowAt){
+    const next=Math.max(0,Math.min(slides.length-1,n));
+    if(slides[next]===flowSlide){
+      flowIdx=flowAt!=null?flowAt:(next>i?0:flowSteps.length-1);
+      if(next===i) flowIdx=0;
+      paintFlow();
+    }
+    i=next;
+    closeNote();
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    [...dots.children].forEach((d,k)=>d.setAttribute('aria-current',String(k===i)));
+    count.textContent=(i+1)+' / '+slides.length;
+    try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+  }
+  function forward(){
+    if(slides[i]===flowSlide && flowIdx<flowSteps.length-1){flowIdx++;paintFlow();return}
+    go(i+1);
+  }
+  function back(){
+    if(slides[i]===flowSlide && flowIdx>0){flowIdx--;paintFlow();return}
+    go(i-1);
+  }
+  function fit(){
+    const fs=document.fullscreenElement===frame;
+    if(fs){frame.style.width='';frame.style.height=''}
+    else{
+      const vp=frame.parentElement.getBoundingClientRect();
+      const W=stage.offsetWidth, H=stage.offsetHeight;
+      const box=Math.min(vp.width/W,vp.height/H);
+      frame.style.width=(W*box)+'px';
+      frame.style.height=(H*box)+'px';
+    }
+    const r=frame.getBoundingClientRect();
+    const W=stage.offsetWidth, H=stage.offsetHeight;
+    const sc=Math.min(r.width/W,r.height/H);
+    stage.style.transform='scale('+sc+')';
+    stage.style.left=((r.width-W*sc)/2)+'px';
+    stage.style.top=((r.height-H*sc)/2)+'px';
+  }
+  function toggleFs(){
+    if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen().catch(()=>{})}
+    else if(frame.requestFullscreen){frame.requestFullscreen().catch(()=>{})}
+  }
+  const noteZoom=document.getElementById('noteZoom');
+  const noteZoomBody=document.getElementById('noteZoomBody');
+  function closeNote(){
+    noteZoom.classList.remove('on');
+    noteZoom.setAttribute('aria-hidden','true');
+    noteZoomBody.classList.remove('is-code','is-shot');
+  }
+  document.querySelectorAll('.sec-toggle').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const body=btn.nextElementSibling;
+      const open=btn.getAttribute('aria-expanded')!=='true';
+      btn.setAttribute('aria-expanded',String(open));
+      body.hidden=!open;
+    });
+  });
+  document.querySelectorAll('.zoom-card').forEach(card=>{
+    card.addEventListener('click',e=>{
+      e.stopPropagation();
+      const src=card.dataset.zoom?document.querySelector(card.dataset.zoom):null;
+      noteZoomBody.classList.remove('is-code','is-shot');
+      if(src){noteZoomBody.classList.add('is-shot');noteZoomBody.innerHTML=src.innerHTML}
+      else noteZoomBody.innerHTML=card.innerHTML;
+      noteZoom.classList.add('on');
+      noteZoom.setAttribute('aria-hidden','false');
+    });
+  });
+  noteZoom.addEventListener('click',closeNote);
+  document.getElementById('prev').onclick=()=>back();
+  document.getElementById('next').onclick=()=>forward();
+  document.getElementById('fs').onclick=toggleFs;
+  document.addEventListener('keydown',e=>{
+    if(noteZoom.classList.contains('on')&&(e.key==='Escape'||e.key===' ')){e.preventDefault();closeNote();return}
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();forward()}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();back()}
+    else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='h'||e.key==='H'){e.preventDefault();location.href='index.html'}
+    else if(e.key==='f'||e.key==='F')toggleFs();
+  });
+  new ResizeObserver(fit).observe(frame.parentElement);
+  window.addEventListener('resize',fit);
+  document.addEventListener('fullscreenchange',fit);
+  const m=/^#s(\d+)$/.exec(location.hash||'');
+  go(m?parseInt(m[1],10)-1:0); fit();
+})();
+</script>
+</body>
+</html>

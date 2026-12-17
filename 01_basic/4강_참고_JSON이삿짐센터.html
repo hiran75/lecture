@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON 이삿짐센터</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F1B2D; --card:#1E2E47; --card-hi:#1F4A55; --term:#0A1220;
+  --teal:#14B8A6; --teal-l:#5EEAD4; --teal-ink:#05302B; --yel:#FACC15; --blue:#4DA3FF;
+  --white:#FFFFFF; --gray:#94A3B8; --muted:#64748B; --sub:#C9CDD4; --line:#334866;
+  --green:#4ADE80; --check-bg:#0F3D3A; --chrome:#070C15; --wood:#C08A55; --wood-d:#8B5E34; --box:#D9A65E; --box-d:#A8783A;
+  --f-ui:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --f-code:"JetBrains Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--chrome);color:var(--white);font-family:var(--f-ui);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+.frame{position:relative;width:min(100%, calc((100vh - 90px) * 16 / 9));aspect-ratio:16/9;overflow:hidden;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.slide{position:absolute;inset:0;background:var(--bg);padding:34px 54px 30px;display:none;flex-direction:column;gap:18px}
+.slide.on{display:flex}
+.hd{display:flex;align-items:center;gap:18px}
+.pill{background:var(--teal);color:var(--teal-ink);font-weight:700;font-size:15px;border-radius:999px;padding:7px 20px;letter-spacing:.06em}
+h2{margin:0;font-size:32px;font-weight:900;letter-spacing:-.01em}
+.card{background:var(--card);border-radius:14px}
+.y{color:var(--yel)} .t{color:var(--teal-l)} .g{color:var(--gray)}
+.def{display:flex;align-items:center;gap:22px;padding:14px 24px}
+.def .q{width:44px;height:44px;border-radius:50%;background:var(--teal);color:var(--teal-ink);font-weight:900;font-size:24px;display:grid;place-items:center;flex:none}
+.def .w{font-size:21px;font-weight:700}
+.def .s{font-size:15px;color:var(--sub);margin-top:3px}
+.langs{margin-left:auto;display:flex;gap:8px}
+.chip{font-family:var(--f-code);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--sub)}
+
+/* flow */
+.flow{display:grid;grid-template-columns:78px 1fr 28px 1fr 28px 1fr 28px 1fr;align-items:stretch;column-gap:0;row-gap:10px}
+.rowlab{align-items:center;text-align:center;font-size:14px;font-weight:700;color:var(--gray);display:flex;flex-direction:column;justify-content:center;gap:4px;padding-right:10px}
+.rowlab b{font-size:16px;color:var(--white)}
+.mv{background:var(--card);border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:96px 1fr;align-items:center;column-gap:8px;text-align:left}
+.mv .tx{display:flex;flex-direction:column;gap:2px}
+.mv svg{width:96px;height:60px}
+.mv .n{font-size:13px;font-weight:700;color:var(--teal-l)}
+.mv .tt{font-size:15px;font-weight:700;line-height:1.3}
+.mv.hi{background:var(--card-hi);outline:2px solid var(--teal)}
+.ar{display:grid;place-items:center;color:var(--teal);font-size:28px;font-weight:900}
+.api{background:var(--term);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;justify-content:flex-start}
+.api .k{font-family:var(--f-code);font-size:19px;font-weight:700;color:var(--yel)}
+.api .d{font-size:15px;color:var(--sub);line-height:1.45}
+.api .dc{margin:0;text-align:left;font-family:var(--f-code);font-size:13.5px;line-height:1.45;color:#D4D4D4;white-space:pre-wrap;overflow-wrap:anywhere}
+.st{color:#CE9178}
+.api .js1{white-space:pre-wrap;overflow-wrap:anywhere}
+.api .m{font-family:var(--f-code);font-size:12.5px;color:var(--blue)}
+.link{grid-column:2 / -1;display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr}
+.link div{text-align:center;color:var(--muted);font-size:13px;line-height:1}
+.check{background:var(--check-bg);border:2px solid var(--green);border-radius:12px;padding:13px 26px;font-size:20px;font-weight:700;margin-top:auto;display:flex;align-items:center;gap:16px}
+.check .ck{color:var(--green);font-size:17px}
+.foot{position:absolute;right:20px;bottom:8px;font-size:11px;color:var(--muted)}
+
+/* slide 2 */
+.two{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;flex:1;min-height:0}
+.ed{background:#1E1E1E;border:1px solid #3A404B;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ed .fn{font-family:var(--f-code);font-size:13px;color:var(--sub);padding:7px 16px;border-bottom:1px solid #3A404B;display:flex;gap:10px;align-items:center}
+.ed .fn i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ed pre{margin:0;padding:10px 18px;font-family:var(--f-code);font-size:14.5px;white-space:pre;color:#D4D4D4;line-height:1.45}
+.k2{color:#569CD6}.st{color:#CE9178}
+.api .js1{white-space:pre-wrap;overflow-wrap:anywhere}.cm{color:#6A9955}.fn2{color:#DCDCAA}.nm{color:#B5CEA8}.js{color:#9CDCFE}
+.hl{background:rgba(250,204,21,.2);color:var(--yel);font-weight:700;border-radius:3px;padding:0 2px}
+.term{background:var(--term);border-radius:10px;padding:8px 18px;font-family:var(--f-code);font-size:14.5px;line-height:1.5}
+.side{display:flex;flex-direction:column;gap:14px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:12px 16px}
+.step .ic{width:52px;flex:none}
+.step h4{margin:0 0 4px;font-size:18px}
+.step p{margin:0;font-size:14.5px;color:var(--sub);line-height:1.5}
+.sdk pre{margin:8px 0 0;font-family:var(--f-code);font-size:13.5px;background:var(--term);border-radius:8px;padding:9px 12px;white-space:pre;line-height:1.55;color:#D4D4D4}
+
+.bar{display:flex;gap:10px;align-items:center;color:#CBD5E1;font-size:13px}
+.bar button{font:inherit;background:#162238;color:#CBD5E1;border:1px solid #24324b;border-radius:8px;padding:7px 14px;cursor:pointer}
+.bar button:hover{background:#1f2f4b}
+@media (max-width:600px){body{padding:16px 16px}}
+</style>
+</head>
+<body>
+<div class="frame" id="frame"><div class="stage" id="stage">
+
+<!-- ========== SLIDE 1 : 이삿짐센터 ========== -->
+<section class="slide on" id="s1">
+  <div class="hd"><span class="pill">참고</span><h2>JSON은 <span class="y">이삿짐 상자</span>와 <span class="t">조립 설명서</span>입니다</h2></div>
+
+  <div class="card def">
+    <div class="q">?</div>
+    <div>
+      <div class="w">JSON = 프로그램끼리 데이터를 주고받으려고 정한 <span class="y">글자 형식</span></div>
+      <div class="s"><span class="g">JavaScript Object Notation</span> · 어떤 언어든 같은 모양으로 읽고 씁니다 → 거의 모든 API가 JSON을 씁니다</div>
+    </div>
+    <div class="langs"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">JavaScript</span></div>
+  </div>
+
+  <div class="flow">
+    <!-- row 1 : moving -->
+    <div class="rowlab"><b>🚚</b><b>이삿짐</b></div>
+
+    <div class="mv">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <rect x="10" y="104" width="180" height="4" rx="2" fill="#334866"/>
+        <!-- wardrobe -->
+        <rect x="28" y="22" width="62" height="82" rx="4" fill="var(--wood)"/>
+        <line x1="59" y1="26" x2="59" y2="100" stroke="var(--wood-d)" stroke-width="2"/>
+        <circle cx="54" cy="62" r="2.5" fill="var(--wood-d)"/><circle cx="64" cy="62" r="2.5" fill="var(--wood-d)"/>
+        <!-- table + chair -->
+        <rect x="104" y="64" width="70" height="8" rx="2" fill="var(--wood)"/>
+        <rect x="110" y="72" width="6" height="32" fill="var(--wood-d)"/><rect x="162" y="72" width="6" height="32" fill="var(--wood-d)"/>
+        <rect x="132" y="40" width="22" height="22" rx="3" fill="#5EEAD4" opacity=".85"/>
+      </svg>
+      <div class="tx"><span class="n">① 이사 전 집</span><span class="tt">조립된 가구</span></div>
+    </div>
+    <div class="ar">›</div>
+
+    <div class="mv">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <rect x="10" y="104" width="180" height="4" rx="2" fill="#334866"/>
+        <!-- boxes -->
+        <rect x="22" y="52" width="62" height="52" rx="3" fill="var(--box)"/>
+        <rect x="22" y="52" width="62" height="10" fill="var(--box-d)"/>
+        <rect x="49" y="52" width="8" height="52" fill="#E8C487" opacity=".7"/>
+        <rect x="92" y="38" width="56" height="66" rx="3" fill="var(--box)"/>
+        <rect x="92" y="38" width="56" height="10" fill="var(--box-d)"/>
+        <rect x="116" y="38" width="8" height="66" fill="#E8C487" opacity=".7"/>
+        <!-- manual -->
+        <g transform="rotate(8 170 70)">
+          <rect x="150" y="44" width="38" height="50" rx="3" fill="#F2F0EA"/>
+          <rect x="156" y="52" width="26" height="4" rx="2" fill="var(--blue)"/>
+          <rect x="156" y="61" width="22" height="3" rx="1.5" fill="#94A3B8"/>
+          <rect x="156" y="68" width="24" height="3" rx="1.5" fill="#94A3B8"/>
+          <rect x="156" y="75" width="18" height="3" rx="1.5" fill="#94A3B8"/>
+        </g>
+      </svg>
+      <div class="tx"><span class="n">② 짐 싸기</span><span class="tt">분해 + 설명서</span></div>
+    </div>
+    <div class="ar">›</div>
+
+    <div class="mv">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <rect x="4" y="104" width="192" height="4" rx="2" fill="#334866"/>
+        <rect x="14" y="36" width="104" height="58" rx="5" fill="#E2E8F0"/>
+        <rect x="24" y="48" width="22" height="18" rx="2" fill="var(--box)"/>
+        <rect x="50" y="44" width="26" height="22" rx="2" fill="var(--box)"/>
+        <rect x="80" y="50" width="20" height="16" rx="2" fill="var(--box)"/>
+        <path d="M118 52 h34 l22 22 v20 h-56z" fill="var(--teal)"/>
+        <rect x="128" y="58" width="22" height="14" rx="2" fill="#0A1220"/>
+        <circle cx="44" cy="96" r="10" fill="#0A1220" stroke="#94A3B8" stroke-width="3"/>
+        <circle cx="150" cy="96" r="10" fill="#0A1220" stroke="#94A3B8" stroke-width="3"/>
+        <path d="M0 70 h8 M-2 80 h8" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="tx"><span class="n">③ 이동</span><span class="tt">트럭으로 운반</span></div>
+    </div>
+    <div class="ar">›</div>
+
+    <div class="mv">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <rect x="10" y="104" width="180" height="4" rx="2" fill="#334866"/>
+        <!-- manual open -->
+        <rect x="16" y="54" width="42" height="34" rx="3" fill="#F2F0EA"/>
+        <line x1="37" y1="54" x2="37" y2="88" stroke="#94A3B8" stroke-width="1.5"/>
+        <rect x="21" y="61" width="12" height="3" rx="1.5" fill="var(--blue)"/><rect x="21" y="68" width="10" height="3" rx="1.5" fill="#94A3B8"/>
+        <rect x="41" y="61" width="12" height="3" rx="1.5" fill="var(--blue)"/><rect x="41" y="68" width="10" height="3" rx="1.5" fill="#94A3B8"/>
+        <!-- assembled wardrobe -->
+        <rect x="82" y="22" width="62" height="82" rx="4" fill="var(--wood)"/>
+        <line x1="113" y1="26" x2="113" y2="100" stroke="var(--wood-d)" stroke-width="2"/>
+        <circle cx="108" cy="62" r="2.5" fill="var(--wood-d)"/><circle cx="118" cy="62" r="2.5" fill="var(--wood-d)"/>
+        <!-- check -->
+        <circle cx="168" cy="40" r="16" fill="var(--green)"/>
+        <path d="M160 40 l6 6 l11 -12" stroke="#05302B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="tx"><span class="n">④ 새 집</span><span class="tt">설명서로 재조립</span></div>
+    </div>
+
+    <!-- link row -->
+    <div></div>
+    <div class="link"><div>▼</div><div></div><div>▼</div><div></div><div>▼</div><div></div><div>▼</div></div>
+
+    <!-- row 2 : API -->
+    <div class="rowlab"><b>🔌</b><b>API</b></div>
+
+    <div class="api">
+      <span class="k">dict</span>
+<pre class="dc">req = {
+ <span class="st">"model"</span>: <span class="st">"gpt-5.4-mini"</span>,
+ <span class="st">"instructions"</span>:
+    <span class="st">"여행 도우미야"</span>,
+ <span class="st">"input"</span>:
+    <span class="st">"부산 1박 2일 일정"</span>
+}</pre>
+      <span class="m" style="font-family:var(--f-ui);color:var(--sub);font-size:13px">내 코드 안의 데이터 (dict)</span>
+    </div>
+    <div class="ar">›</div>
+    <div class="api">
+      <span class="k">json.dumps()</span>
+<pre class="dc js1">body = <span class="y">'{"model": "gpt-5.4-mini", "instructions": "여행 도우미야", "input": "부산 1박 2일 일정"}'</span></pre>
+      <span class="m" style="font-family:var(--f-ui);color:var(--sub);font-size:12.5px">↑ 통째로 <b class="y">글자 한 줄</b> (str)</span>
+    </div>
+    <div class="ar">›</div>
+    <div class="api">
+      <span class="k">인터넷</span>
+<pre class="dc">POST /v1/responses
+<span class="g">헤더:</span> API 키
+<span class="g">본문:</span>
+<span class="y">'{"model": ... }'</span></pre>
+      <span class="d" style="font-size:13.5px">인터넷으로는 <b class="y">글자만</b> 오감</span>
+    </div>
+    <div class="ar">›</div>
+    <div class="api">
+      <span class="k" style="color:var(--teal-l)">json.loads()</span>
+<pre class="dc">data = json.loads(body)
+<span class="g"># data → dict</span>
+<span class="t">{'model': 'gpt-5.4-mini',
+ 'instructions':
+    '여행 도우미야',
+ 'input':
+    '부산 1박 2일 일정'}</span>
+data[<span class="st">"input"</span>]
+<span class="g">→</span> <span class="t">'부산 1박 2일 일정'</span></pre>
+      <span class="d" style="font-size:13px">어떤 언어든 같은 설명서로 조립</span>
+    </div>
+  </div>
+
+  <div class="check"><span class="ck">✓ 체크포인트</span><span>보낼 때는 <span class="y">JSON</span>(글자)으로, 받아서는 <span class="t">dict</span>로 다시 조립</span></div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+<!-- ========== SLIDE 2 : 보낼 때 dumps, 받을 때 loads ========== -->
+<section class="slide" id="s2">
+  <div class="hd"><span class="pill">참고</span><h2>보낼 때는 <span class="y">dumps</span>, 받아서는 <span class="t">loads</span></h2></div>
+
+  <div class="two">
+    <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div class="ed">
+        <div class="fn"><i style="background:#F87171"></i><i style="background:#FACC15"></i><i style="background:#4ADE80"></i>json_trip.py</div>
+<pre><span class="k2">import</span> json
+
+<span class="cm"># ① 보낼 때 : dict → JSON 문자열 (짐 싸기)</span>
+req = {<span class="st">"model"</span>: <span class="st">"gpt-5.4-mini"</span>,
+       <span class="st">"input"</span>: <span class="st">"부산 1박 2일 여행 일정 추천해 줘"</span>}
+body = <span class="hl">json.dumps(req, ensure_ascii=False)</span>  <span class="cm"># 한글 그대로</span>
+<span class="fn2">print</span>(<span class="fn2">type</span>(body))
+<span class="fn2">print</span>(body)
+
+<span class="cm"># ② 받을 때 : JSON 문자열 → dict (다시 조립)</span>
+text = <span class="st">'''{"city": "부산",
+  "places": ["해운대", "광안리", "감천마을"],
+  "hotel": {"name": "바다호텔", "price": null}}'''</span>
+data = <span class="hl" style="background:rgba(94,234,212,.18);color:var(--teal-l)">json.loads(text)</span>
+<span class="fn2">print</span>(data[<span class="st">"city"</span>], data[<span class="st">"places"</span>][<span class="nm">0</span>], data[<span class="st">"hotel"</span>][<span class="st">"name"</span>])</pre>
+      </div>
+      <div class="term"><span class="g">$</span> python json_trip.py<br><span class="g">&lt;class 'str'&gt;</span><br>{"model": "gpt-5.4-mini", "input": "부산 1박 2일 여행 일정 추천해 줘"}<br>부산 해운대 바다호텔</div>
+    </div>
+
+    <div class="side">
+      <div class="card step">
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="10" width="20" height="26" rx="2" fill="var(--wood)"/>
+          <path d="M28 24 h8" stroke="var(--yel)" stroke-width="4" stroke-linecap="round"/><path d="M33 19 l5 5 -5 5" stroke="var(--yel)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="40" y="26" width="22" height="22" rx="2" fill="var(--box)"/><rect x="40" y="26" width="22" height="5" fill="var(--box-d)"/>
+        </svg>
+        <div><h4>① 보낼 때 — <span class="y">json.dumps</span></h4><p>dict를 <b class="y">글자(str)</b>로 바꿔야 인터넷으로 보냅니다.<br>type을 찍어 보면 <code style="font-family:var(--f-code);color:var(--yel)">str</code>로 바뀐 게 보여요.</p></div>
+      </div>
+
+      <div class="card step">
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="26" width="22" height="22" rx="2" fill="var(--box)"/><rect x="4" y="26" width="22" height="5" fill="var(--box-d)"/>
+          <path d="M30 37 h8" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/><path d="M35 32 l5 5 -5 5" stroke="var(--teal)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="42" y="10" width="20" height="38" rx="2" fill="var(--wood)"/>
+        </svg>
+        <div><h4>② 받을 때 — <span class="t">json.loads</span></h4><p>글자 상태로는 키로 못 꺼냅니다.<br>dict로 조립한 뒤 <b class="t">키·번호</b>로 꺼냅니다.</p></div>
+      </div>
+
+      <div class="card step sdk" style="flex-direction:column;gap:0">
+        <h4 style="margin:0">매번 직접 써야 할까? <span class="y">아니요</span></h4>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--sub);line-height:1.5">라이브러리(이삿짐센터)가 포장과 조립을 대신 해요.</p>
+<pre><span class="cm"># dumps·전송·loads 자동</span>
+response = client.responses.<span class="fn2">create</span>(...)
+<span class="fn2">print</span>(<span class="hl">response.output_text</span>)</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="check"><span class="ck">✓ 체크포인트</span><span>보낼 때는 <span class="y">JSON</span>으로, 받아서는 <span class="t">dict</span>로 → 이 흐름만 알면 API 응답을 읽을 수 있어요</span></div>
+  <div class="foot">기초 4강 · LLM 첫 호출부터 프롬프트 이해하기</div>
+</section>
+
+</div></div>
+
+<div class="bar">
+  <button id="prev" aria-label="이전 슬라이드">‹ 이전</button>
+  <span id="pg">1 / 2</span>
+  <button id="next" aria-label="다음 슬라이드">다음 ›</button>
+  <button id="fs">전체화면</button>
+</div>
+
+<script>
+const stage=document.getElementById('stage'),frame=document.getElementById('frame');
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function fit(){const r=frame.getBoundingClientRect();const s=Math.min(r.width/1280,r.height/720);stage.style.transform=`translate(${(r.width-1280*s)/2}px,${(r.height-720*s)/2}px) scale(${s})`}
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));document.getElementById('pg').textContent=`${i+1} / ${slides.length}`;try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():frame.requestFullscreen&&frame.requestFullscreen()};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}});
+addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);
+const h=parseInt((location.hash||'').replace('#s',''));go(h?h-1:0);fit();
+</script>
+</body>
+</html>

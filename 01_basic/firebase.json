@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "XX강*",
+      "notice.html",
+      "공지_*.html",
+      "1강_select_interpreter.png"
+    ]
+  }
+}
