@@ -15,7 +15,8 @@ header h1{margin:.3em 0 .2em;font-size:2.4em;line-height:1.2}
 header .tag{color:var(--peach);font-size:1.15em;opacity:1}
 main{max-width:1400px;margin:0 auto;padding:4vh 6vw 6vh}
 .list{display:grid;gap:1em}
-a.wk{display:flex;align-items:center;gap:1.4em;background:#fff;border:1px solid #D1D5DB;border-left:.4em solid var(--acc);border-radius:6px;padding:1.1em 1.5em;color:inherit;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s}
+.wk.off{opacity:.6;box-shadow:none;border-left-color:#9CA3AF}.wk.off .go{color:var(--mut);font-weight:500}
+.wk{display:flex;align-items:center;gap:1.4em;background:#fff;border:1px solid #D1D5DB;border-left:.4em solid var(--acc);border-radius:6px;padding:1.1em 1.5em;color:inherit;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s}
 a.wk:hover,a.wk:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.1);outline:none}
 a.wk:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .no{flex:0 0 auto;text-align:center;background:var(--dark);color:#fff;border-radius:4px;padding:.4em .8em;font-weight:800;min-width:4.6em}
@@ -35,10 +36,10 @@ footer{text-align:center;color:var(--mut);font-size:.85em;padding-bottom:4vh}
 <main>
 <div class="list">
 <a class="wk" href="01_lecture.html"><div class="no"><small>WEEK</small>1주차</div><div class="tx"><b>AI 에이전트 이해하기</b><span>개념 · 사례 · 간단 예시</span></div><span class="go">강의 보기 ▶</span></a>
-<a class="wk" href="02_lecture.html"><div class="no"><small>WEEK</small>2주차</div><div class="tx"><b>메일 업무 자동화</b><span>이메일 분류, 스팸 정리, 주요 이메일 재확인, 일일·주별 현황조사 메일 발송</span></div><span class="go">강의 보기 ▶</span></a>
-<a class="wk" href="03_lecture.html"><div class="no"><small>WEEK</small>3주차</div><div class="tx"><b>부서 업무 에이전트</b><span>Helpdesk 답변, 사이버보안 진단의 날 보고 정리, 휴가신청서 확인 및 일정 등록</span></div><span class="go">강의 보기 ▶</span></a>
-<a class="wk" href="04_lecture.html"><div class="no"><small>WEEK</small>4주차</div><div class="tx"><b>스킬과 워크플로 자동화</b><span>자료 취합 → 보고서 초안</span></div><span class="go">강의 보기 ▶</span></a>
-<a class="wk" href="05_lecture.html"><div class="no"><small>WEEK</small>5주차</div><div class="tx"><b>멀티에이전트 팀</b><span>수집 · 분석 · 작성 · 검토</span></div><span class="go">강의 보기 ▶</span></a>
+<div class="wk off"><div class="no"><small>WEEK</small>2주차</div><div class="tx"><b>메일 업무 자동화</b><span>이메일 분류, 스팸 정리, 주요 이메일 재확인, 일일·주별 현황조사 메일 발송</span></div><span class="go">준비 중</span></div>
+<div class="wk off"><div class="no"><small>WEEK</small>3주차</div><div class="tx"><b>부서 업무 에이전트</b><span>Helpdesk 답변, 사이버보안 진단의 날 보고 정리, 휴가신청서 확인 및 일정 등록</span></div><span class="go">준비 중</span></div>
+<div class="wk off"><div class="no"><small>WEEK</small>4주차</div><div class="tx"><b>스킬과 워크플로 자동화</b><span>스킬을 활용해 자료 취합 → PPT·한글·워드 보고서 작성</span></div><span class="go">준비 중</span></div>
+<div class="wk off"><div class="no"><small>WEEK</small>5주차</div><div class="tx"><b>멀티에이전트 팀</b><span>자료수집(구글·기사·네이버) + 분석(기존 보고서·시스템) + 작성(워드·한글·PPT·PDF) + 검토</span></div><span class="go">준비 중</span></div>
 </div>
 </main>
 <footer>강의 화면에서 H 키를 누르면 첫 장으로, ← → 키로 장을 넘깁니다.</footer>

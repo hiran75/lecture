@@ -21,7 +21,8 @@ a.main{display:block;background:var(--c);color:#fff;text-decoration:none;font-we
 a.main:hover{filter:brightness(1.1)}
 ul{list-style:none;margin:0;padding:0}
 li a{display:flex;gap:.8em;align-items:baseline;padding:.55em .3em;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-li:last-child a{border:0}
+li span.off{display:flex;gap:.8em;align-items:baseline;padding:.55em .3em;border-bottom:1px solid var(--line);color:var(--mut)}
+li:last-child a,li:last-child span.off{border:0}
 li a:hover{background:var(--gray)}
 li a:focus-visible,a.main:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 li b{flex:0 0 4.2em;color:var(--c)}
@@ -53,10 +54,10 @@ li b{flex:0 0 4.2em;color:var(--c)}
 <a class="main" href="02_aiAgent_use/index.html">과정 목록 열기 ▶</a>
 <ul>
 <li><a href="02_aiAgent_use/01_lecture.html"><b>1주차</b>AI 에이전트 이해하기</a></li>
-<li><a href="02_aiAgent_use/02_lecture.html"><b>2주차</b>메일 업무 자동화</a></li>
-<li><a href="02_aiAgent_use/03_lecture.html"><b>3주차</b>부서 업무 에이전트</a></li>
-<li><a href="02_aiAgent_use/04_lecture.html"><b>4주차</b>스킬과 워크플로 자동화</a></li>
-<li><a href="02_aiAgent_use/05_lecture.html"><b>5주차</b>멀티에이전트 팀</a></li>
+<li><span class="off"><b>2주차</b>메일 업무 자동화</span></li>
+<li><span class="off"><b>3주차</b>부서 업무 에이전트</span></li>
+<li><span class="off"><b>4주차</b>스킬과 워크플로 자동화</span></li>
+<li><span class="off"><b>5주차</b>멀티에이전트 팀</span></li>
 </ul>
 </section>
 </main>
