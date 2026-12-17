@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강의 목록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1F2933;--mut:#6B7280;--dark:#1F2933;--acc:#0F766E;--dev:#1D4ED8;--line:#E5E7EB;--gray:#F3F4F6;--peach:#9ED9D3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--gray);color:var(--ink);font:clamp(15px,1.3vw,20px)/1.5 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+header{background:var(--dark);color:#fff;padding:6vh 6vw 5vh;border-bottom:.4em solid var(--acc)}
+header p{margin:0;opacity:.75}
+header h1{margin:.3em 0 0;font-size:2.4em;line-height:1.2}
+main{max-width:1400px;margin:0 auto;padding:4vh 6vw 6vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(22em,1fr));gap:2em;align-items:start}
+section{background:#fff;border:1px solid #D1D5DB;border-top:.4em solid var(--c);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.05);padding:1.4em 1.6em}
+.dev{--c:var(--dev)}.agent{--c:var(--acc)}
+section h2{margin:0;font-size:1.5em}
+section>p{margin:.2em 0 1em;color:var(--mut)}
+a.main{display:block;background:var(--c);color:#fff;text-decoration:none;font-weight:700;border-radius:4px;padding:.7em 1em;margin-bottom:1em}
+a.main:hover{filter:brightness(1.1)}
+ul{list-style:none;margin:0;padding:0}
+li a{display:flex;gap:.8em;align-items:baseline;padding:.55em .3em;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+li:last-child a{border:0}
+li a:hover{background:var(--gray)}
+li a:focus-visible,a.main:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+li b{flex:0 0 4.2em;color:var(--c)}
+</style>
+</head>
+<body>
+<header>
+<p>세종사이버대학교 정보지원팀</p>
+<h1>강의 목록</h1>
+</header>
+<main>
+<section class="dev">
+<h2>AI 개발과정</h2>
+<p>AI 서비스 개발 기초</p>
+<a class="main" href="01_basic/index.html">과정 목록 열기 ▶</a>
+<ul>
+<li><a href="01_basic/1강_개발환경구축_4단계.html"><b>1강</b>개발환경 구축 4단계</a></li>
+<li><a href="01_basic/2강_라이브러리설치_첫웹화면.html"><b>2강</b>라이브러리 설치와 첫 웹 화면</a></li>
+<li><a href="01_basic/3강_AI개발에필요한Python.html"><b>3강</b>AI 개발에 필요한 Python</a></li>
+<li><a href="01_basic/4강_LLM첫호출부터프롬프트이해하기_최종.html"><b>4강</b>LLM 첫 호출부터 프롬프트 이해하기</a></li>
+<li><a href="01_basic/5강_내첫AI챗봇만들기.html"><b>5강</b>내 첫 AI 챗봇 만들기</a></li>
+<li><a href="01_basic/별도_Git_GitHub_처음쓰는법.html"><b>별도</b>Git·GitHub 처음 쓰는 법</a></li>
+<li><a href="01_basic/특강_GitHub_Desktop_1013.html"><b>특강</b>GitHub Desktop</a></li>
+</ul>
+</section>
+<section class="agent">
+<h2>AI Agent 교육</h2>
+<p>교직원을 위한 AI 에이전트 실무 과정</p>
+<a class="main" href="02_aiAgent_use/index.html">과정 목록 열기 ▶</a>
+<ul>
+<li><a href="02_aiAgent_use/01_lecture.html"><b>1주차</b>AI 에이전트 이해하기</a></li>
+<li><a href="02_aiAgent_use/02_lecture.html"><b>2주차</b>메일 업무 자동화</a></li>
+<li><a href="02_aiAgent_use/03_lecture.html"><b>3주차</b>부서 업무 에이전트</a></li>
+<li><a href="02_aiAgent_use/04_lecture.html"><b>4주차</b>스킬과 워크플로 자동화</a></li>
+<li><a href="02_aiAgent_use/05_lecture.html"><b>5주차</b>멀티에이전트 팀</a></li>
+</ul>
+</section>
+</main>
+</body>
+</html>
