@@ -25,6 +25,10 @@ a.wk:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tx span{color:var(--mut)}
 .dur{display:inline-block;vertical-align:middle;font-style:normal;font-size:.65em;font-weight:700;color:var(--acc);background:var(--accl);border:1px solid var(--acc);border-radius:999px;padding:.05em .7em;margin-left:.4em}
 .go{margin-left:auto;color:var(--acc);font-weight:700;white-space:nowrap}
+.gos{margin-left:auto;display:flex;flex-direction:column;gap:.4em}
+.go.btn{margin:0;text-decoration:none;text-align:center;border:2px solid var(--acc);border-radius:6px;padding:.3em 1em;transition:background .15s,color .15s}
+.go.btn:hover,.go.btn:focus-visible{background:var(--acc);color:#fff;outline:none}
+.go.btn.sub{border-style:dashed;font-weight:600}
 footer{text-align:center;padding:0 6vw 5vh}
 .tip{display:inline-block;line-height:1.9;background:#FFF8DB;border:2px solid #F2C94C;border-radius:8px;padding:.8em 1.6em;font-size:1.1em;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .tip b{background:var(--dark);color:#fff;font-size:.8em;padding:.2em .7em;border-radius:3px;margin-right:.5em}
@@ -40,7 +44,7 @@ kbd{display:inline-block;min-width:1.9em;text-align:center;font-family:inherit;f
 </header>
 <main>
 <div class="list">
-<a class="wk" href="01_lecture.html"><div class="no"><small>WEEK</small>1주차</div><div class="tx"><b>AI 에이전트 이해하기 <i class="dur">12.21</i><i class="dur">30분</i></b><span>개념 · 사례 · 간단 예시</span></div><span class="go">강의 보기 ▶</span></a>
+<div class="wk on"><div class="no"><small>WEEK</small>1주차</div><div class="tx"><b>AI 에이전트 이해하기 <i class="dur">12.21</i><i class="dur">30분</i></b><span>개념 · 사례 · 간단 예시</span></div><div class="gos"><a class="go btn" href="01_lecture.html">강의 보기 ▶</a><a class="go btn sub" href="https://drive.google.com/drive/folders/13HpRQj0bwPVXIPcLNy9vGtme36fTIfK0" target="_blank" rel="noopener">강의 자료 ▶</a></div></div>
 <div class="wk off"><div class="no"><small>WEEK</small>2주차</div><div class="tx"><b>메일 업무 자동화 <i class="dur">12.28</i></b><span>이메일 분류, 스팸 정리, 주요 이메일 재확인, 일일·주별 현황조사 메일 발송</span></div><span class="go">준비 중</span></div>
 <div class="wk off"><div class="no"><small>WEEK</small>3주차</div><div class="tx"><b>부서 업무 에이전트 <i class="dur">1.11</i></b><span>Helpdesk 답변, 사이버보안 진단의 날 보고 정리, 휴가신청서 확인 및 일정 등록</span></div><span class="go">준비 중</span></div>
 <div class="wk off"><div class="no"><small>WEEK</small>4주차</div><div class="tx"><b>스킬과 워크플로 자동화 <i class="dur">1.28</i></b><span>스킬을 활용해 자료 취합 → PPT·한글·워드 보고서 작성</span></div><span class="go">준비 중</span></div>
