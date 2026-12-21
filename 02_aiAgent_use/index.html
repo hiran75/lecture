@@ -19,13 +19,14 @@ a{color:inherit}
 .nav{display:flex;gap:.4em;flex-wrap:wrap}
 .nav a{text-decoration:none;font-weight:700;font-size:.92em;padding:.4em .85em;border-radius:999px;color:#D1D5DB}
 .nav a:hover,.nav a:focus-visible,.nav a.on{background:rgba(15,118,110,.28);color:var(--peach);outline:none}
-.hero{background:var(--navy);color:#fff;padding:7vh 0 6.5vh;border-top:.28em solid var(--acc)}
+.hero{background:var(--navy);color:#fff;padding:4.2vh 0 6.5vh;border-top:.28em solid var(--acc)}
 .hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:2.2em}
 .hero-copy{flex:1;min-width:0}
 .hero .kicker{margin:0 0 .7em;opacity:.82;font-weight:600}
-.hero h1{margin:0;font-size:clamp(1.9em,4vw,3em);line-height:1.22;letter-spacing:-.02em}
+.hero h1{margin:0;font-size:clamp(1.9em,4vw,3em);line-height:1.22;letter-spacing:-.02em;white-space:nowrap}
+.hero h1 .hl{color:var(--peach);font-weight:800}
 .hero .tag{margin:.7em 0 0;color:var(--peach);font-size:1.2em;font-weight:700}
-.hero .lead{margin:1.1em 0 0;max-width:52em;opacity:.92}
+.hero .lead{margin:1.1em 0 0;max-width:52em;opacity:.92;visibility:hidden}
 .hero .meta{margin:1.3em 0 0;opacity:.78}
 .cta{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.6em}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.55em 1.2em;border-radius:8px;text-decoration:none;font-weight:800}
@@ -71,6 +72,7 @@ footer{padding:0 0 5vh;color:var(--mut);text-align:center}
 .gos,.go{margin-left:0;width:100%}
 .top-in{align-items:flex-start;flex-direction:column;padding-top:.8em;padding-bottom:.8em}
 .hero .wrap{flex-direction:column;align-items:flex-start}
+.hero h1{white-space:normal}
 }
 </style>
 </head>
@@ -88,11 +90,11 @@ footer{padding:0 0 5vh;color:var(--mut);text-align:center}
 <header class="hero">
 <div class="wrap">
 <div class="hero-copy">
-<p class="kicker">AI Agent 교육 · 교직원 AI에이전트 활용</p>
-<h1>교직원을 위한<br>AI에이전트 활용</h1>
+<p class="kicker">AI Agent 교육 · 교직원 실무 과정</p>
+<h1>교직원을 위한 <span class="hl">AI에이전트 활용</span></h1>
 <p class="tag">“일을 하는 사람”에서 “일을 시키는 사람”으로</p>
-<p class="lead">메일, 자료 취합, 보고, 안내문처럼 매주 반복되는 일을 에이전트에게 맡기고, 담당자는 목표 설정과 확인에 집중하는 5주 과정입니다.</p>
-<p class="meta">세종사이버대학교 박희순 · 2026.12.21 시작</p>
+<p class="lead" aria-hidden="true">메일, 자료 취합, 보고, 안내문처럼 매주 반복되는 일을 에이전트에게 맡기고, 담당자는 목표 설정과 확인에 집중하는 5주 과정입니다.</p>
+<p class="meta">세종사이버대학교 박희순</p>
 <div class="cta">
 <a class="btn pri" href="#weeks">주차별 강의 보기 ▶</a>
 <a class="btn sec" href="01_lecture.html">1주차 바로 시작</a>
