@@ -66,6 +66,11 @@ main{padding:4.5vh 0 6vh}
 .go.btn{margin:0;text-decoration:none;text-align:center;border:2px solid var(--acc);border-radius:6px;padding:.3em 1em;transition:background .15s,color .15s}
 .go.btn:hover,.go.btn:focus-visible{background:var(--acc);color:#fff;outline:none}
 .go.btn.sub{border-style:dashed;font-weight:600}
+.attend{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:.2em;text-decoration:none;color:var(--acc);font-weight:800;font-size:.78em;line-height:1.2}
+.attend img{width:8.2em;height:8.2em;background:#fff;border:1px solid #B7D8D4;border-radius:6px;padding:.22em}
+.attend:hover,.attend:focus-visible{outline:none}
+.attend:focus-visible img{outline:3px solid var(--acc);outline-offset:2px}
+.wk.on .gos{margin-left:1em}
 .tip-wrap{margin-top:2.2em;text-align:center}
 .tip{display:inline-block;line-height:1.9;background:#FFF8DB;border:2px solid #F2C94C;border-radius:8px;padding:.8em 1.6em;font-size:1.05em;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .tip b{background:var(--dark);color:#fff;font-size:.8em;padding:.2em .7em;border-radius:3px;margin-right:.5em}
@@ -75,7 +80,9 @@ footer{padding:0 0 5vh;color:var(--mut);text-align:center}
 @media (max-width:800px){
 .cards{grid-template-columns:1fr}
 .wk{flex-wrap:wrap}
-.gos,.go{margin-left:0;width:100%}
+.gos,.go,.attend{margin-left:0}
+.gos,.go{width:100%}
+.attend{align-self:center}
 .top-in{align-items:flex-start;flex-direction:column;padding-top:.8em;padding-bottom:.8em}
 .hero .wrap{flex-direction:column;align-items:flex-start}
 .hero h1{white-space:normal}
@@ -122,7 +129,7 @@ footer{padding:0 0 5vh;color:var(--mut);text-align:center}
 <section class="sec" id="weeks">
 <h2>주차별 강의 목록</h2>
 <div class="list">
-<div class="wk on"><div class="no"><small>WEEK</small>1주차</div><div class="tx"><b>AI 에이전트 이해하기 <i class="dur">12.21</i><i class="dur">30분</i></b><span>개념 · 사례 · 간단 예시</span></div><div class="gos"><a class="go btn" href="01_lecture.html">강의 보기 ▶</a><a class="go btn sub" href="https://drive.google.com/drive/folders/13HpRQj0bwPVXIPcLNy9vGtme36fTIfK0" target="_blank" rel="noopener">강의 자료 ▶</a></div></div>
+<div class="wk on"><div class="no"><small>WEEK</small>1주차</div><div class="tx"><b>AI 에이전트 이해하기 <i class="dur">12.21</i><i class="dur">30분</i></b><span>개념 · 사례 · 간단 예시</span></div><a class="attend" href="https://docs.google.com/spreadsheets/d/1jckny2krplRWFemdns7lKJZXWoCTv4KA_-v7BSIhlI4/edit?gid=490601597#gid=490601597" target="_blank" rel="noopener"><img src="./img/qr_attend.png" alt="1주차 참석 체크 QR 코드"><span>참석 체크</span></a><div class="gos"><a class="go btn" href="01_lecture.html">강의 보기 ▶</a><a class="go btn sub" href="https://drive.google.com/drive/folders/13HpRQj0bwPVXIPcLNy9vGtme36fTIfK0" target="_blank" rel="noopener">강의 자료 ▶</a></div></div>
 <div class="wk off"><div class="no"><small>WEEK</small>2주차</div><div class="tx"><b>메일 업무 자동화 <i class="dur">12.28</i></b><span>이메일 분류, 스팸 정리, 주요 이메일 재확인, 일일·주별 현황조사 메일 발송</span></div><span class="go">준비 중</span></div>
 <div class="wk off"><div class="no"><small>WEEK</small>3주차</div><div class="tx"><b>부서 업무 에이전트 <i class="dur">1.11</i></b><span>온라인상담 자동 답변, 휴가신청 처리 자동화, 타대학 현황조사 등</span></div><span class="go">준비 중</span></div>
 <div class="wk off"><div class="no"><small>WEEK</small>4주차</div><div class="tx"><b>스킬과 워크플로 자동화 <i class="dur">1.28</i></b><span>스킬과 지식을 학습시켜 각각의 업무에 특화된 에이전트의 워크플로로 자동화 하기</span></div><span class="go">준비 중</span></div>
