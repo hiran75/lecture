@@ -42,9 +42,15 @@ main{padding:4.5vh 0 6vh}
 .sec:first-child{margin-top:0}
 .sec h2{margin:0 0 .8em;font-size:1.35em}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em}
-.card{background:#fff;border:1px solid var(--line);border-top:.35em solid var(--acc);border-radius:10px;padding:1.3em 1.4em;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.card b{display:block;margin-bottom:.35em;font-size:1.05em}
-.card p{margin:0;color:#4B5563}
+.card{background:#fff;border:1px solid #B7D8D4;border-top:.5em solid var(--acc);border-radius:12px;padding:1.45em 1.5em 1.55em;box-shadow:0 10px 24px rgba(15,118,110,.14);opacity:0;transform:translateY(22px);animation:cardIn .55s ease forwards}
+.card:nth-child(1){animation-delay:.12s}
+.card:nth-child(2){animation-delay:.42s}
+.card:nth-child(3){animation-delay:.72s}
+.card i{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;margin-bottom:.55em;border-radius:999px;background:var(--acc);color:#fff;font-style:normal;font-weight:800;font-size:.92em}
+.card b{display:block;margin-bottom:.4em;font-size:1.22em;color:var(--dark)}
+.card p{margin:0;color:#374151;font-size:1.02em;line-height:1.6}
+@keyframes cardIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card{opacity:1;transform:none;animation:none}}
 #weeks{scroll-margin-top:1.2em}
 .list{display:grid;gap:1em}
 .wk.off{opacity:.6;box-shadow:none;border-left-color:#9CA3AF}.wk.off .go{color:var(--mut);font-weight:500}
@@ -108,9 +114,9 @@ footer{padding:0 0 5vh;color:var(--mut);text-align:center}
 <section class="sec">
 <h2>이 과정에서 하는 일</h2>
 <div class="cards">
-<div class="card"><b>개념부터 잡기</b><p>챗봇과 에이전트의 차이, 에이전트가 할 수 있는 일과 사람이 남겨 둘 일을 구분합니다.</p></div>
-<div class="card"><b>실제 업무에 연결</b><p>메일 정리, Helpdesk 답변, 자료 취합, 보고서 작성처럼 부서에서 반복되는 일을 다룹니다.</p></div>
-<div class="card"><b>확인하고 맡기기</b><p>초안은 에이전트가 만들고, 발송·제출처럼 되돌리기 어려운 일은 사람이 최종 확인합니다.</p></div>
+<div class="card"><i>1</i><b>AI에이전트 이해하기</b><p>AI에이전트가 무엇이고, 챗봇과 어떻게 다른지부터 이해합니다.</p></div>
+<div class="card"><i>2</i><b>실제 업무에 적용하기</b><p>메일, 자료 취합, 보고처럼 부서에서 반복되는 일에 AI에이전트를 적용합니다.</p></div>
+<div class="card"><i>3</i><b>팀으로 꾸려 자동으로 일하기</b><p>여러 에이전트를 팀으로 꾸려, 일을 나눠 자동으로 처리하는 방법을 다룹니다.</p></div>
 </div>
 </section>
 <section class="sec" id="weeks">
