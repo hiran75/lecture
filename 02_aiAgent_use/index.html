@@ -3,23 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>교직원을 위한 AI 에이전트 실무 과정</title>
+<title>교직원을 위한 AI에이전트 활용</title>
+<meta name="description" content="세종사이버대학교 교직원을 위한 AI에이전트 활용 안내. 과정 소개와 주차별 강의로 이동한다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--ink:#1F2933;--mut:#6B7280;--dark:#1F2933;--acc:#0F766E;--accl:#EEF7F6;--line:#E5E7EB;--gray:#F3F4F6;--peach:#9ED9D3}
+:root{--ink:#1F2933;--mut:#6B7280;--dark:#1F2933;--navy:#1F2933;--navy2:#1F2933;--acc:#0F766E;--accl:#EEF7F6;--accb:#9FCFCA;--line:#E5E7EB;--gray:#F3F4F6;--peach:#9ED9D3}
 *{box-sizing:border-box}
-body{margin:0;background:var(--gray);color:var(--ink);font:clamp(15px,1.3vw,20px)/1.5 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
-header{background:var(--dark);color:#fff;padding:6vh 6vw 5vh;border-bottom:.4em solid var(--acc)}
-header p{margin:0;opacity:.75}
-header h1{margin:.3em 0 .2em;font-size:2.4em;line-height:1.2}
-header .tag{color:var(--peach);font-size:1.15em;opacity:1}
-main{max-width:1400px;margin:0 auto;padding:4vh 6vw 6vh}
+body{margin:0;background:var(--gray);color:var(--ink);font:clamp(15px,1.25vw,19px)/1.55 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:inherit}
+.top{background:var(--dark);border-bottom:.28em solid var(--acc)}
+.top-in,.wrap{max-width:min(1680px,94vw);margin:0 auto;padding:0 3.2vw}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:1em;min-height:64px}
+.brand{display:flex;align-items:center;gap:.7em;text-decoration:none;font-weight:800}
+.brand img{height:2em;width:auto}
+.nav{display:flex;gap:.4em;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:700;font-size:.92em;padding:.4em .85em;border-radius:999px;color:#D1D5DB}
+.nav a:hover,.nav a:focus-visible,.nav a.on{background:rgba(15,118,110,.28);color:var(--peach);outline:none}
+.hero{background:var(--navy);color:#fff;padding:7vh 0 6.5vh;border-top:.28em solid var(--acc)}
+.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:2.2em}
+.hero-copy{flex:1;min-width:0}
+.hero .kicker{margin:0 0 .7em;opacity:.82;font-weight:600}
+.hero h1{margin:0;font-size:clamp(1.9em,4vw,3em);line-height:1.22;letter-spacing:-.02em}
+.hero .tag{margin:.7em 0 0;color:var(--peach);font-size:1.2em;font-weight:700}
+.hero .lead{margin:1.1em 0 0;max-width:52em;opacity:.92}
+.hero .meta{margin:1.3em 0 0;opacity:.78}
+.cta{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.6em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.55em 1.2em;border-radius:8px;text-decoration:none;font-weight:800}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sec{border:2px solid var(--peach);color:var(--peach)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-qr{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:.55em;text-decoration:none;color:var(--peach);font-weight:700;font-size:.92em}
+.hero-qr img{width:min(34vh,280px);height:auto;background:#fff;border-radius:14px;padding:.6em;box-shadow:0 0 0 3px var(--acc),0 10px 28px rgba(0,0,0,.35)}
+.hero-qr:hover,.hero-qr:focus-visible{outline:none}
+.hero-qr:focus-visible img{outline:3px solid #fff;outline-offset:4px}
+main{padding:4.5vh 0 6vh}
+.sec{margin-top:2.4em}
+.sec:first-child{margin-top:0}
+.sec h2{margin:0 0 .8em;font-size:1.35em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em}
+.card{background:#fff;border:1px solid var(--line);border-top:.35em solid var(--acc);border-radius:10px;padding:1.3em 1.4em;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card b{display:block;margin-bottom:.35em;font-size:1.05em}
+.card p{margin:0;color:#4B5563}
+#weeks{scroll-margin-top:1.2em}
 .list{display:grid;gap:1em}
 .wk.off{opacity:.6;box-shadow:none;border-left-color:#9CA3AF}.wk.off .go{color:var(--mut);font-weight:500}
-.wk{display:flex;align-items:center;gap:1.4em;background:#fff;border:1px solid #D1D5DB;border-left:.4em solid var(--acc);border-radius:6px;padding:1.1em 1.5em;color:inherit;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s}
-a.wk:hover,a.wk:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.1);outline:none}
-a.wk:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.no{flex:0 0 auto;text-align:center;background:var(--dark);color:#fff;border-radius:4px;padding:.4em .8em;font-weight:800;min-width:4.6em}
+.wk{display:flex;align-items:center;gap:1.4em;background:#fff;border:1px solid #D1D5DB;border-left:.4em solid var(--acc);border-radius:6px;padding:1.1em 1.5em;color:inherit;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.wk.on{border-left-color:var(--acc)}
+.no{flex:0 0 auto;text-align:center;background:var(--navy);color:#fff;border-radius:4px;padding:.4em .8em;font-weight:800;min-width:4.6em}
 .no small{display:block;font-weight:500;font-size:.7em;opacity:.75}
 .tx b{display:block;font-size:1.2em}
 .tx span{color:var(--mut)}
@@ -29,20 +59,60 @@ a.wk:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .go.btn{margin:0;text-decoration:none;text-align:center;border:2px solid var(--acc);border-radius:6px;padding:.3em 1em;transition:background .15s,color .15s}
 .go.btn:hover,.go.btn:focus-visible{background:var(--acc);color:#fff;outline:none}
 .go.btn.sub{border-style:dashed;font-weight:600}
-footer{text-align:center;padding:0 6vw 5vh}
-.tip{display:inline-block;line-height:1.9;background:#FFF8DB;border:2px solid #F2C94C;border-radius:8px;padding:.8em 1.6em;font-size:1.1em;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tip-wrap{margin-top:2.2em;text-align:center}
+.tip{display:inline-block;line-height:1.9;background:#FFF8DB;border:2px solid #F2C94C;border-radius:8px;padding:.8em 1.6em;font-size:1.05em;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .tip b{background:var(--dark);color:#fff;font-size:.8em;padding:.2em .7em;border-radius:3px;margin-right:.5em}
 .tip em{font-style:normal;font-weight:800;color:var(--acc)}
 kbd{display:inline-block;min-width:1.9em;text-align:center;font-family:inherit;font-weight:800;line-height:1.2;background:#fff;color:var(--ink);border:1px solid #9CA3AF;border-bottom-width:3px;border-radius:5px;padding:.15em .45em}
+footer{padding:0 0 5vh;color:var(--mut);text-align:center}
+@media (max-width:800px){
+.cards{grid-template-columns:1fr}
+.wk{flex-wrap:wrap}
+.gos,.go{margin-left:0;width:100%}
+.top-in{align-items:flex-start;flex-direction:column;padding-top:.8em;padding-bottom:.8em}
+.hero .wrap{flex-direction:column;align-items:flex-start}
+}
 </style>
 </head>
 <body>
-<header>
-<p>세종사이버대학교 박희순 · 2026.12.21</p>
-<h1>교직원을 위한 AI 에이전트 실무 과정</h1>
+<div class="top">
+<div class="top-in">
+<a class="brand" href="../index.html"><img src="./img/logo/sjcu_footer-logo.png" alt="세종사이버대학교"></a>
+<nav class="nav" aria-label="과정 메뉴">
+<a class="on" href="index.html">과정 홈</a>
+<a href="#weeks">주차별 목록</a>
+<a href="01_lecture.html">1주차 강의</a>
+</nav>
+</div>
+</div>
+<header class="hero">
+<div class="wrap">
+<div class="hero-copy">
+<p class="kicker">AI Agent 교육 · 교직원 AI에이전트 활용</p>
+<h1>교직원을 위한<br>AI에이전트 활용</h1>
 <p class="tag">“일을 하는 사람”에서 “일을 시키는 사람”으로</p>
+<p class="lead">메일, 자료 취합, 보고, 안내문처럼 매주 반복되는 일을 에이전트에게 맡기고, 담당자는 목표 설정과 확인에 집중하는 5주 과정입니다.</p>
+<p class="meta">세종사이버대학교 박희순 · 2026.12.21 시작</p>
+<div class="cta">
+<a class="btn pri" href="#weeks">주차별 강의 보기 ▶</a>
+<a class="btn sec" href="01_lecture.html">1주차 바로 시작</a>
+</div>
+</div>
+<a class="hero-qr" href="file:///D:/PythonProject/AIDEV_2025/LECTURE/02_aiAgent_use/index.html"><img src="./img/qr_home.png" alt="과정 홈 QR 코드"><span>QR로 과정 홈 보기</span></a>
+</div>
 </header>
 <main>
+<div class="wrap">
+<section class="sec">
+<h2>이 과정에서 하는 일</h2>
+<div class="cards">
+<div class="card"><b>개념부터 잡기</b><p>챗봇과 에이전트의 차이, 에이전트가 할 수 있는 일과 사람이 남겨 둘 일을 구분합니다.</p></div>
+<div class="card"><b>실제 업무에 연결</b><p>메일 정리, Helpdesk 답변, 자료 취합, 보고서 작성처럼 부서에서 반복되는 일을 다룹니다.</p></div>
+<div class="card"><b>확인하고 맡기기</b><p>초안은 에이전트가 만들고, 발송·제출처럼 되돌리기 어려운 일은 사람이 최종 확인합니다.</p></div>
+</div>
+</section>
+<section class="sec" id="weeks">
+<h2>주차별 강의 목록</h2>
 <div class="list">
 <div class="wk on"><div class="no"><small>WEEK</small>1주차</div><div class="tx"><b>AI 에이전트 이해하기 <i class="dur">12.21</i><i class="dur">30분</i></b><span>개념 · 사례 · 간단 예시</span></div><div class="gos"><a class="go btn" href="01_lecture.html">강의 보기 ▶</a><a class="go btn sub" href="https://drive.google.com/drive/folders/13HpRQj0bwPVXIPcLNy9vGtme36fTIfK0" target="_blank" rel="noopener">강의 자료 ▶</a></div></div>
 <div class="wk off"><div class="no"><small>WEEK</small>2주차</div><div class="tx"><b>메일 업무 자동화 <i class="dur">12.28</i></b><span>이메일 분류, 스팸 정리, 주요 이메일 재확인, 일일·주별 현황조사 메일 발송</span></div><span class="go">준비 중</span></div>
@@ -50,7 +120,10 @@ kbd{display:inline-block;min-width:1.9em;text-align:center;font-family:inherit;f
 <div class="wk off"><div class="no"><small>WEEK</small>4주차</div><div class="tx"><b>스킬과 워크플로 자동화 <i class="dur">1.28</i></b><span>스킬을 활용해 자료 취합 → PPT·한글·워드 보고서 작성</span></div><span class="go">준비 중</span></div>
 <div class="wk off"><div class="no"><small>WEEK</small>5주차</div><div class="tx"><b>멀티에이전트 팀 <i class="dur">2.1(예정)</i></b><span>자료수집(구글·기사·네이버) + 분석(기존 보고서·시스템) + 작성(워드·한글·PPT·PDF) + 검토</span></div><span class="go">준비 중</span></div>
 </div>
+<div class="tip-wrap"><div class="tip"><b>키보드 사용법</b>강의 화면에서 <kbd>H</kbd> 키를 누르면 <em>과정 홈으로</em>, <kbd>Home</kbd> 키는 <em>첫 장으로</em>, <kbd>←</kbd> <kbd>→</kbd> 키로 <em>장을 넘깁니다</em>.</div></div>
+</section>
+</div>
 </main>
-<footer><div class="tip"><b>키보드 사용법</b>강의 화면에서 <kbd>H</kbd> 키를 누르면 <em>이 목록으로</em>, <kbd>Home</kbd> 키는 <em>첫 장으로</em>, <kbd>←</kbd> <kbd>→</kbd> 키로 <em>장을 넘깁니다</em>.</div></footer>
+<footer>세종사이버대학교 박희순 · 교직원을 위한 AI에이전트 활용</footer>
 </body>
 </html>
