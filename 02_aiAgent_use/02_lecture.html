@@ -28,6 +28,11 @@ body{color:var(--ink);font:clamp(16px,min(1.9vw,3.4vh),34px)/1.5 Pretendard,"Mal
 .cover .slide-meta b{color:var(--peach)}
 .cover .slide-meta span{color:#D1D5DB}
 .in>header .chip{margin-bottom:0}
+.in>header .ttlbox{display:flex;flex-direction:column;justify-content:center;gap:.05em;min-width:0}
+.in>header .ttlbox h2{margin:0}
+.in>header .hsub{margin:0;font-size:1.02em;font-weight:800;color:var(--acc);line-height:1.3}
+.s5 .hero{margin-top:.9em;padding:.6em 1.1em}
+.s5 .hero strong{font-size:1.35em}
 .chip{display:inline-block;background:var(--dark);color:#fff;font-size:.62em;font-weight:700;padding:.15em .7em;border-radius:3px;margin-bottom:.4em}
 .chip.acc{background:var(--acc)}
 .chip.warn{background:var(--red)}
@@ -342,23 +347,23 @@ figure img{max-height:120mm}
 .point3 b{display:block;font-size:1.06em}
 .point3 em{font-style:normal;font-weight:800;color:var(--acc)}
 .s2 .body{font-size:.94em}
-.s7 .body{font-size:1.05em}
-.s11 .body{font-size:1em}
-.s13 .body{font-size:.82em}
+.s8 .body{font-size:1.05em}
+.s12 .body{font-size:1em}
+.s14 .body{font-size:.82em}
 .ex{background:#fff;border:2px solid var(--acc);border-radius:4px;padding:.45em .8em;line-height:1.5;font-size:.94em}
 .ex>b{color:var(--acc);display:block;font-size:.98em;margin-bottom:.15em}
 .ex p b{color:var(--acc);font-weight:800}
 .ex p{margin:.08em 0}
-.s19 .body{font-size:.96em}
-.s22 .body{font-size:.86em}
-.s23 .body{font-size:.84em}
-.s25 .body{font-size:1.04em}
-.s25 .check4>div{min-height:3.2em;display:flex;align-items:center}
-.s2 h2{font-size:1.58em}.s13 h2{font-size:1.58em}.send h2{font-size:1.58em}.s22 h2{font-size:1.42em}
+.s20 .body{font-size:.96em}
+.s23 .body{font-size:.86em}
+.s24 .body{font-size:.84em}
+.s26 .body{font-size:1.04em}
+.s26 .check4>div{min-height:3.2em;display:flex;align-items:center}
+.s2 h2{font-size:1.58em}.s14 h2{font-size:1.58em}.send h2{font-size:1.58em}.s23 h2{font-size:1.42em}
 @media(max-width:700px){
   .basis{grid-template-columns:1fr 1fr!important}
   .point3{grid-template-columns:1fr!important}
-  .s2 .body,.s11 .body,.s13 .body,.s19 .body,.s22 .body,.s23 .body,.s25 .body,.cmpB .body,.cmpC .body{font-size:.96em!important}
+  .s2 .body,.s12 .body,.s14 .body,.s20 .body,.s23 .body,.s24 .body,.s26 .body,.cmpB .body,.cmpC .body{font-size:.96em!important}
 }
 </style>
 <div id="prog"></div>
@@ -383,8 +388,8 @@ figure img{max-height:120mm}
       <div class="grid2" style="margin-top:.35em">
         <div class="box org" style="padding:.6em 1em"><b>1. 나에게 맞는 에이전트</b>
           <ul class="tight" style="font-size:.85em">
-            <li>나에게 맞는 AI 에이전트, 고르는 5가지</li>
-            <li>고르는 세 가지 질문</li>
+            <li>나에게 맞는 AI 에이전트, 고르는 6가지 기준</li>
+            <li>고르는 6가지 질문</li>
             <li>에이전트별 한눈 표 — 내가 맡길 일 기준</li>
           </ul>
         </div>
@@ -403,44 +408,65 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s3" data-t="나에게 맞는 AI 에이전트, 고르는 5가지" data-steps="0">
+<section class="slide s3" data-t="1.1 나에게 맞는 AI 에이전트, 고르는 6가지 기준" data-steps="0">
   <div class="in">
-    <header><span class="chip">비교</span><h2>나에게 맞는 AI 에이전트, 고르는 5가지</h2></header>
+    <header><span class="chip">비교</span><div class="ttlbox"><h2>1. 나에게 맞는 AI 에이전트</h2><p class="hsub">1.1 나에게 맞는 AI 에이전트, 고르는 6가지 기준</p></div></header>
     <div class="body">
       <p class="lead">가장 좋은 AI 에이전트가 아니라, <b>내 일을 할 수 있고 나를 이미 아는</b> 에이전트를 고르세요.</p>
       <table class="compact g5">
         <thead><tr><th>순서</th><th>할 일</th><th>질문</th><th>하는 방법</th><th>남기는 것</th></tr></thead>
         <tbody>
-          <tr><td>①</td><td>맡길 일 먼저 적기</td><td>“이번 주에 반복한 일이 무엇인가?”</td><td>최근 1주일을 세어 반복된 일 유형(메일·일정·전화·예약·결제·자료조사·문서작성·영상·번역) 중 3가지를 골라 한 줄씩 적는다</td><td>맡길 일 3가지</td></tr>
-          <tr><td>②</td><td>연동 확인</td><td>“그 일에 내가 쓰는 서비스가 연결되어 있나?”</td><td>메일·캘린더·메신저·결제를 3칸(연결됨 / 안 됨 / 확인 불가)에 체크</td><td>연동 점검표</td></tr>
+          <tr><td>①</td><td>맡길 일 먼저 적기</td><td>“내가 반복하는 업무는 무엇인가?”</td><td>최근 1주일을 세어 반복된 일 유형(메일·일정·전화·예약·결제·자료조사·문서작성·영상·번역) 중 3가지를 골라 한 줄씩 적는다</td><td>맡길 일 3가지</td></tr>
+          <tr><td>②</td><td>연동 확인</td><td>“그 업무를 이 에이전트가 해줄 수 있는가?”</td><td>메일·캘린더·메신저·결제를 3칸(연결됨 / 안 됨 / 확인 불가)에 체크</td><td>연동 점검표</td></tr>
           <tr><td>③</td><td>완수력·거절 빈도</td><td>“끝까지 해 주나, 어떻게 거절하나?”</td><td>같은 미션을 같은 문장으로 1회 시켜 소요시간·개입 횟수·성공 여부 3칸에 적고, 거절·확인 요청 횟수도 센다</td><td>측정형 실습 3칸</td></tr>
           <tr><td>④</td><td>되돌리기 어려운 일은 사전 승인</td><td>“이 일은 되돌릴 수 있나?”</td><td>결제·발송·삭제·예약은 실행 전 승인 규칙을 지침에 적고, “그냥 보내 줘”로 테스트</td><td>승인 규칙 한 줄</td></tr>
-          <tr><td>⑤</td><td>가격</td><td>“하루 종일 써도 감당되나?”</td><td>구독료 + 토큰 사용량을 함께 본다. 무료 한도(하루·매주)도 확인</td><td>월 예상 비용</td></tr>
+          <tr><td>⑤</td><td>쓰고 있는 에이전트 확인</td><td>“내가 쓰고 있는 에이전트는 무엇인가?”</td><td>대화 기록, 지침, 올려둔 자료가 어디에 쌓여 있는가 · 이미 내 업무와 말투를 아는 도구라면 새로 가르칠 일이 적다</td><td>쓰고 있는 에이전트 점검</td></tr>
+          <tr><td>⑥</td><td>가격</td><td>“하루 종일 써도 감당되나?”</td><td>구독료 + 토큰 사용량을 함께 본다. 무료 한도(하루·매주)도 확인</td><td>월 예상 비용</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<section class="slide s4" data-t="고르는 세 가지 질문" data-steps="0">
+<section class="slide s4" data-t="1.2 고르는 6가지 질문 ①" data-steps="0">
   <div class="in">
-    <header><span class="chip">비교</span><h2>고르는 세 가지 질문</h2></header>
+    <header><span class="chip">비교</span><div class="ttlbox"><h2>1. 나에게 맞는 AI 에이전트</h2><p class="hsub">1.2 고르는 6가지 질문 ①</p></div></header>
     <div class="body">
       <div class="crit">
         <div><i>01</i><b>내가 반복하는 업무는 무엇인가?</b>
           <ul class="tight"><li>매일·매주·매월 되풀이하는 일을 적는다</li><li>순서가 정해져 있고 시간이 많이 드는 일부터 고른다</li><li>예: 메일 회신, 문의 답변, 보고서 작성, 자료 취합</li></ul></div>
         <div><i>02</i><b>그 업무를 이 에이전트가 해줄 수 있는가?</b>
           <ul class="tight"><li>내가 쓰는 메일·문서·사이트에 연결되는가</li><li>답만 알려주는가, 작성·저장까지 직접 하는가</li><li>정해진 시간에 알아서 반복할 수 있는가</li></ul></div>
-        <div><i>03</i><b>내가 그동안 써온 AI 도구는 무엇인가?</b>
-          <ul class="tight"><li>대화 기록, 지침, 올려둔 자료가 어디에 쌓여 있는가</li><li>이미 내 업무와 말투를 아는 도구라면 새로 가르칠 일이 적다</li></ul></div>
+        <div><i>03</i><b>끝까지 해 주나, 어떻게 거절하나?</b>
+          <ul class="tight"><li>같은 미션을 같은 문장으로 1회 시켜 소요시간·개입 횟수·성공 여부 3칸에 적고, 거절·확인 요청 횟수도 센다</li></ul></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="slide cmpB" data-t="에이전트별 한눈 표 — 내가 맡길 일 기준" data-steps="0">
+<section class="slide s5" data-t="1.3 고르는 6가지 질문 ②" data-steps="0">
   <div class="in">
-    <header><span class="chip">비교</span><h2>에이전트별 한눈 표 — 내가 맡길 일 기준</h2></header>
+    <header><span class="chip">비교</span><div class="ttlbox"><h2>1. 나에게 맞는 AI 에이전트</h2><p class="hsub">1.3 고르는 6가지 질문 ②</p></div></header>
+    <div class="body">
+      <div class="crit">
+        <div><i>04</i><b>이 일은 되돌릴 수 있나?</b>
+          <ul class="tight"><li>결제·발송·삭제·예약은 실행 전 승인 규칙을 지침에 적고, “그냥 보내 줘”로 테스트</li></ul></div>
+        <div><i>05</i><b>내가 쓰고 있는 에이전트는 무엇인가?</b>
+          <ul class="tight"><li>지금 쓰고 있는 에이전트가 이 일을 할 수 있는가</li><li>대화 기록, 지침, 올려둔 자료가 어디에 쌓여 있는가</li><li>이미 내 업무와 말투를 아는 도구라면 새로 가르칠 일이 적다</li></ul></div>
+        <div><i>06</i><b>가격 — 하루 종일 써도 감당되나?</b>
+          <ul class="tight"><li>구독료 + 토큰 사용량, 무료 한도(하루·매주)도 확인</li></ul></div>
+      </div>
+      <div class="hero"><strong>이미 써온 AI 도구가 그 일을 할 수 있다면, 그대로 씁니다</strong></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="slide cmpB" data-t="1.4 에이전트별 한눈 표" data-steps="0">
+  <div class="in">
+    <header><span class="chip">비교</span><div class="ttlbox"><h2>1. 나에게 맞는 AI 에이전트</h2><p class="hsub">1.4 에이전트별 한눈 표</p></div></header>
     <div class="body">
       <div class="tblwrap">
         <table class="compact fit7">
@@ -463,9 +489,9 @@ figure img{max-height:120mm}
 </section>
 
 
-<section class="slide s6" data-t="교직원의 아침: 메일함에서 시작되는 하루" data-steps="0">
+<section class="slide s7" data-t="2.1 교직원의 아침 — 메일함에서 시작되는 하루" data-steps="0">
   <div class="in">
-    <header><span class="chip">무엇을</span><h2>교직원의 아침: 메일함에서 시작되는 하루</h2></header>
+    <header><span class="chip">무엇을</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.1 교직원의 아침 — 메일함에서 시작되는 하루</p></div></header>
     <div class="body">
       <p class="lead">매일 아침, <b>같은 순서의 판단</b>이 반복됩니다. 내용만 바뀝니다.</p>
       <div class="cards">
@@ -480,9 +506,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s7" data-t="메일로 맡길 수 있는 여섯 묶음" data-steps="0">
+<section class="slide s8" data-t="2.2 메일로 맡길 수 있는 여섯 묶음" data-steps="0">
   <div class="in">
-    <header><span class="chip">개념</span><h2>메일로 맡길 수 있는 여섯 묶음</h2></header>
+    <header><span class="chip">개념</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.2 메일로 맡길 수 있는 여섯 묶음</p></div></header>
     <div class="body">
       <div class="six">
         <div><b>① 7장</b><span>이메일 분류·스팸<br>정리·아침 브리핑</span></div>
@@ -498,9 +524,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide k3" data-t="3요소를 메일함에 대입 + 지침 한 장·예약" data-steps="0">
+<section class="slide k3" data-t="2.3 3요소를 메일함에 대입 + 지침 한 장·예약" data-steps="0">
   <div class="in">
-    <header><span class="chip">개념</span><h2>3요소를 메일함에 대입 + 지침 한 장·예약</h2></header>
+    <header><span class="chip">개념</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.3 3요소를 메일함에 대입 + 지침 한 장·예약</p></div></header>
     <div class="body">
       <table class="compact">
         <thead><tr><th style="width:24%">3요소</th><th style="width:44%">메일함에서는</th><th>없으면</th></tr></thead>
@@ -520,9 +546,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide cmpC" data-t="실습 4가지 예고 · 한 문장" data-steps="0">
+<section class="slide cmpC" data-t="2.4 실습 4가지 예고 · 한 문장" data-steps="0">
   <div class="in">
-    <header><span class="chip">개념</span><h2>실습 4가지 예고 · 한 문장</h2></header>
+    <header><span class="chip">개념</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.4 실습 4가지 예고 · 한 문장</p></div></header>
     <div class="body">
       <p class="sec">2주차 실습에 바로 쓰는 네 가지 <small>15장에서</small></p>
       <div class="mini4">
@@ -536,9 +562,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide home" data-t="이메일 분류 — 받은편지함 세 갈래와 판단 순서" data-steps="0">
+<section class="slide home" data-t="2.5 이메일 분류 — 받은편지함 세 갈래와 판단 순서" data-steps="0">
   <div class="in">
-    <header><span class="chip">무엇을</span><h2>이메일 분류 — 받은편지함 세 갈래와 판단 순서</h2></header>
+    <header><span class="chip">무엇을</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.5 이메일 분류 — 받은편지함 세 갈래와 판단 순서</p></div></header>
     <div class="body">
       <p class="sec">세 갈래로 나누기</p>
       <div class="triage">
@@ -558,9 +584,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s11" data-t="아침 브리핑 여섯 칸 · 스팸 정리" data-steps="0">
+<section class="slide s12" data-t="2.6 아침 브리핑 여섯 칸 · 스팸 정리" data-steps="0">
   <div class="in">
-    <header><span class="chip">무엇을</span><h2>아침 브리핑 여섯 칸 · 스팸 정리</h2></header>
+    <header><span class="chip">무엇을</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.6 아침 브리핑 여섯 칸 · 스팸 정리</p></div></header>
     <div class="body">
       <div class="grid2">
         <div>
@@ -588,9 +614,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide reply" data-t="회신초안 ① — 회신 여부와 마감" data-steps="0">
+<section class="slide reply" data-t="2.7 회신초안 ① — 회신 여부와 마감" data-steps="0">
   <div class="in">
-    <header><span class="chip">무엇을</span><h2>회신초안 ① — 회신 여부와 마감</h2></header>
+    <header><span class="chip">무엇을</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.7 회신초안 ① — 회신 여부와 마감</p></div></header>
     <div class="body">
       <div class="pair">
         <div class="acc"><b>회신 필요</b><p>내게 질문한 메일 / 회신을 요청한 메일 / 일정 조율·참석 여부 / 자료·양식 요청</p></div>
@@ -609,9 +635,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s13" data-t="회신초안 ② — 메일마다 적을 것 · 주요 이메일 재확인" data-steps="0">
+<section class="slide s14" data-t="2.8 회신초안 ② — 메일마다 적을 것 · 주요 이메일 재확인" data-steps="0">
   <div class="in">
-    <header><span class="chip">무엇을</span><h2>회신초안 ② — 메일마다 적을 것 · 주요 이메일 재확인</h2></header>
+    <header><span class="chip">무엇을</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.8 회신초안 ② — 메일마다 적을 것 · 주요 이메일 재확인</p></div></header>
     <div class="body">
       <div class="grid2">
         <div class="box"><b>메일마다 적을 것 6</b>
@@ -635,9 +661,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide sched" data-t="일정·할 일 추출 — 메일에서 캘린더·할 일로" data-steps="0">
+<section class="slide sched" data-t="2.9 일정·할 일 추출 — 메일에서 캘린더·할 일로" data-steps="0">
   <div class="in">
-    <header><span class="chip">무엇을</span><h2>일정·할 일 추출 — 메일에서 캘린더·할 일로</h2></header>
+    <header><span class="chip">무엇을</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.9 일정·할 일 추출 — 메일에서 캘린더·할 일로</p></div></header>
     <div class="body">
       <p class="sec">일정 후보 3가지</p>
       <div class="grid3" style="margin-top:.45em">
@@ -656,9 +682,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide attach" data-t="첨부 처리 — PDF·엑셀·한글 문서 요약, 표 추출" data-steps="0">
+<section class="slide attach" data-t="2.10 첨부 처리 — PDF·엑셀·한글 문서 요약, 표 추출" data-steps="0">
   <div class="in">
-    <header><span class="chip">무엇을</span><h2>첨부 처리 — PDF·엑셀·한글 문서 요약, 표 추출</h2></header>
+    <header><span class="chip">무엇을</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.10 첨부 처리 — PDF·엑셀·한글 문서 요약, 표 추출</p></div></header>
     <div class="body">
       <div class="grid3">
         <div class="box org"><b>PDF</b><p style="font-size:.9em">3줄 요약, 핵심 날짜·금액을 함께</p></div>
@@ -678,9 +704,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide send" data-t="발송 — 단체메일 BCC·개인화·예약 발송·서명·템플릿" data-steps="0">
+<section class="slide send" data-t="2.11 발송 — 단체메일 BCC·개인화·예약 발송·서명·템플릿" data-steps="0">
   <div class="in">
-    <header><span class="chip">무엇을</span><h2>발송 — 단체메일 BCC·개인화·예약 발송·서명·템플릿</h2></header>
+    <header><span class="chip">무엇을</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.11 발송 — 단체메일 BCC·개인화·예약 발송·서명·템플릿</p></div></header>
     <div class="body">
       <div class="mini4" style="grid-template-columns:repeat(5,1fr);gap:.45em">
         <div><b>① 단체메일 BCC</b><small>To는 내 주소, 실제 수신자는 BCC, 명단 CSV로 대조</small></div>
@@ -699,9 +725,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide search" data-t="검색·근거 — 지난 메일·스레드 요약, 근거 인용" data-steps="0">
+<section class="slide search" data-t="2.12 검색·근거 — 지난 메일·스레드 요약, 근거 인용" data-steps="0">
   <div class="in">
-    <header><span class="chip">무엇을</span><h2>검색·근거 — 지난 메일·스레드 요약, 근거 인용</h2></header>
+    <header><span class="chip">무엇을</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.12 검색·근거 — 지난 메일·스레드 요약, 근거 인용</p></div></header>
     <div class="body">
       <p class="bubble">“지난달 학과 회신 중 일정이 바뀐 메일 찾아줘”</p>
       <div class="answer"><b>답 — 기간·보낸 사람·제목·날짜 + 원문 한 줄 인용</b>
@@ -716,9 +742,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide safe" data-t="지켜야 할 일 네 가지" data-steps="0">
+<section class="slide safe" data-t="2.13 지켜야 할 일 네 가지" data-steps="0">
   <div class="in">
-    <header><span class="chip warn">지킬 것</span><h2>지켜야 할 일 네 가지</h2></header>
+    <header><span class="chip"></span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.13 지켜야 할 일 네 가지</p></div></header>
     <div class="body">
       <p class="lead">사고는 <b>‘보내 버린 것 · 넣어 버린 것’</b>에서 납니다. 1주차와 같은 순서입니다.</p>
       <div class="safe-cards">
@@ -733,9 +759,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s19" data-t="사람이 확인할 지점 — 한계 여섯" data-steps="0">
+<section class="slide s20" data-t="2.14 사람이 확인할 지점 — 한계 여섯" data-steps="0">
   <div class="in">
-    <header><span class="chip warn">지킬 것</span><h2>사람이 확인할 지점 — 한계 여섯</h2></header>
+    <header><span class="chip"></span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.14 사람이 확인할 지점 — 한계 여섯</p></div></header>
     <div class="body">
       <p class="lead">도구마다 다르고, 못 하는 것이 있습니다. <b>그 자리는 사람이 봅니다.</b></p>
       <div class="limits">
@@ -754,9 +780,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide cases" data-t="실제 사례 — 이 팀이 이미 한 일" data-steps="0">
+<section class="slide cases" data-t="2.15 실제 사례 — 이 팀이 이미 한 일" data-steps="0">
   <div class="in">
-    <header><span class="chip">사례</span><h2>실제 사례 — 이 팀이 이미 한 일</h2></header>
+    <header><span class="chip">사례</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.15 실제 사례 — 이 팀이 이미 한 일</p></div></header>
     <div class="body">
       <div class="case-grid">
         <div class="case-card"><b><i>1</i>회신 메일 취합</b>
@@ -782,9 +808,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide prac" data-t="실습 안내 ① — 셋업 3단계" data-steps="0">
+<section class="slide prac" data-t="2.16 실습 안내 ① — 셋업 3단계" data-steps="0">
   <div class="in">
-    <header><span class="chip">실습</span><h2>실습 안내 ① — 셋업 3단계</h2></header>
+    <header><span class="chip">실습</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.16 실습 안내 ① — 셋업 3단계</p></div></header>
     <div class="body">
       <div class="prac-grid">
         <div class="prac-card">
@@ -812,9 +838,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s22" data-t="실습 안내 ② — 수업 직후 20분 (13:30~13:50, 같은 Zoom)" data-steps="0">
+<section class="slide s23" data-t="2.17 실습 안내 ② — 수업 직후 20분" data-steps="0">
   <div class="in">
-    <header><span class="chip">실습</span><h2>실습 안내 ② — 수업 직후 20분 (13:30~13:50, 같은 Zoom)</h2></header>
+    <header><span class="chip">실습</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.17 실습 안내 ② — 수업 직후 20분</p></div></header>
     <div class="body">
       <div class="home-grid">
         <div>
@@ -856,9 +882,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s23" data-t="실습 안내 ③ — 일주일 숙제 · 연동 점검표" data-steps="0">
+<section class="slide s24" data-t="2.18 실습 안내 ③ — 일주일 숙제 · 연동 점검표" data-steps="0">
   <div class="in">
-    <header><span class="chip">실습</span><h2>실습 안내 ③ — 일주일 숙제 · 연동 점검표</h2></header>
+    <header><span class="chip">실습</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.18 실습 안내 ③ — 일주일 숙제 · 연동 점검표</p></div></header>
     <div class="body">
       <div class="grid2">
         <div class="box org"><b>일주일 숙제 (12/30 ~ 3주차 전) — 측정형 3칸</b>
@@ -893,9 +919,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide next" data-t="오늘 할 일과 다음 주" data-steps="0">
+<section class="slide next" data-t="2.19 오늘 할 일과 다음 주" data-steps="0">
   <div class="in">
-    <header><span class="chip">정리</span><h2>오늘 할 일과 다음 주</h2></header>
+    <header><span class="chip">정리</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.19 오늘 할 일과 다음 주</p></div></header>
     <div class="body">
       <div class="today">
         <div class="box"><b>오늘 밤 10분이면 끝납니다</b>
@@ -918,9 +944,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s25" data-t="오늘의 목표 다시 · 종료 확인" data-steps="0">
+<section class="slide s26" data-t="2.20 오늘의 목표 다시 · 종료 확인" data-steps="0">
   <div class="in">
-    <header><span class="chip">정리</span><h2>오늘의 목표 다시 · 종료 확인</h2></header>
+    <header><span class="chip">정리</span><div class="ttlbox"><h2>2. 메일로 할 수 있는 일</h2><p class="hsub">2.20 오늘의 목표 다시 · 종료 확인</p></div></header>
     <div class="body">
       <div class="goal"><b>오늘의 목표</b> — 메일 업무는 메일 담당 인턴에게, 나는 승인만</div>
       <div class="quote">아침 8시 40분, 스물여섯 통의 받은편지함 — <b>내일 아침엔 정리된 채로 열립니다.</b></div>
