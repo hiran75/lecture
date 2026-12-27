@@ -144,6 +144,9 @@ ol.tight{margin:0;padding-left:1.3em}ol.tight li+li{margin-top:.22em}
 .auto-c>b{font-size:1.05em}
 .auto-c p{margin:0;font-size:.9em;line-height:1.45}
 .auto-c.agt p{color:#E5E7EB}
+.auto-c.fit{background:var(--accl);border:2px solid var(--accb)}
+.auto-c.fit>b{color:var(--acc)}
+.auto-c.fit ul{margin-top:.4em;font-size:.95em}
 .six{display:grid;grid-template-columns:repeat(6,1fr);gap:.45em}
 .six>div{background:var(--zb);border:1px solid var(--line);border-top:.3em solid var(--acc);border-radius:4px;padding:.4em .45em;text-align:center;font-size:.8em;line-height:1.35}
 .six b{display:block;color:var(--acc);font-size:.82em}
@@ -315,7 +318,7 @@ figure img{max-height:120mm}
 .point3>div{background:var(--zb);border:1px solid var(--line);border-left:.3em solid var(--acc);border-radius:4px;padding:.45em .8em;line-height:1.4}
 .point3 b{display:block;font-size:1.06em}
 .point3 em{font-style:normal;font-weight:800;color:var(--acc)}
-.s2 .body{font-size:.94em}
+.s2 .body{font-size:.9em}
 .s5 .body{font-size:1.05em}
 .s11 .body{font-size:1em}
 .s13 .body{font-size:.82em}
@@ -353,16 +356,16 @@ figure img{max-height:120mm}
     <div class="body">
       <p class="lead">나에게 맞는 <b>AI 에이전트</b>를 먼저 고르고, <b>메일로 할 수 있는 일을 하나씩 실습으로</b> 해봅니다.</p>
       <div class="grid2" style="margin-top:.35em">
-        <div class="box org" style="padding:.6em 1em"><b>1 나에게 맞는 에이전트</b><p class="note" style="margin:0 0 .2em">내가 맡길 일로 고르기 · 3~6장</p>
+        <div class="box org" style="padding:.6em 1em"><b>1 나에게 맞는 에이전트</b><p class="note" style="margin:0 0 .2em">내가 맡길 일로 고르기 · 4~6장</p>
           <ul class="tight" style="font-size:.85em">
-            <li>교직원의 아침 — 반복되는 판단 (3장)</li>
-            <li>챗봇과 에이전트 — 메일에서 다르게 벌어집니다 (4장)</li>
-            <li>에이전트별 비교 — 모델·성능·연결·가격 (5장)</li>
-            <li>3요소와 지침 한 장 (6장)</li>
+            <li>나에게 맞는 AI 에이전트란? (4장)</li>
+            <li>에이전트별 비교 — 메일·일정에서 뭘 해 주나 (5장)</li>
+            <li>3요소를 메일함에 대입 + 지침 한 장 (6장)</li>
           </ul>
         </div>
-        <div class="box" style="padding:.6em 1em"><b>2 메일로 할 수 있는 일</b><p class="note" style="margin:0 0 .2em">하나씩 실습 · 7~12장</p>
+        <div class="box" style="padding:.6em 1em"><b>2 메일로 할 수 있는 일</b><p class="note" style="margin:0 0 .2em">하나씩 실습 · 3장 · 7~12장</p>
           <ul class="tight" style="font-size:.85em">
+            <li>교직원의 아침 — 메일함에서 시작되는 하루 (3장)</li>
             <li>이메일 분류·스팸 정리·아침 브리핑 (7장)</li>
             <li>회신초안 (8장)</li>
             <li>일정·할 일 추출 (9장) · 첨부 처리 (10장) · 발송 (11장) · 검색·근거 (12장)</li>
@@ -393,19 +396,18 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s4" data-t="메일 업무 자동화란 — 메일로 할 수 있는 최대한 ①" data-steps="0">
+<section class="slide s4" data-t="나에게 맞는 AI 에이전트란?" data-steps="0">
   <div class="in">
-    <header><span class="chip">개념</span><h2>메일 업무 자동화란 — 메일로 할 수 있는 최대한 ①</h2></header>
+    <header><span class="chip">개념</span><h2>나에게 맞는 AI 에이전트란?</h2></header>
     <div class="body">
-      <p class="lead">1주차에 본 챗봇과 에이전트의 차이는 <b>메일에서 더 크게 벌어집니다.</b></p>
+      <p class="lead">AI 에이전트는 내 메일함에 연결되어, <b>지침대로</b> 읽고 나눠 보고하고 초안까지 만드는 ‘일하는 비서’입니다.</p>
       <div class="auto-row">
-        <div class="auto-c bot"><b>챗봇 — 메일을 복사해 붙여넣는다</b>
-          <div class="say">“이 메일 세 줄로 요약해 줘”</div>
-          <ul><li>요약은 되지만 메일함은 못 본다</li><li>내가 찾아서 옮겨 적는다</li><li>매일 같은 일을 내가 반복한다</li></ul>
-        </div>
         <div class="auto-c agt"><b>AI 에이전트 — 메일함에 연결해 직접 읽는다</b>
           <div class="say">“지침대로 받은편지함을 정리해 보고해 줘”</div>
           <ul><li>분류·요약·보고·초안까지 만든다</li><li>아침마다 같은 기준으로 나눈다</li><li>나는 <b>기준과 승인</b>을 맡는다</li></ul>
+        </div>
+        <div class="auto-c fit"><b>나에게 맞는가 — 세 가지로 봅니다</b>
+          <ul><li><b>맡길 일</b> — 매일 반복되는 판단이 있는가</li><li><b>붙는 곳</b> — 내가 쓰는 메일·캘린더에 연결되는가</li><li><b>승인</b> — 보내기 전에 내가 확인하는가</li></ul>
         </div>
       </div>
       <div class="hero acc"><strong>사람은 기준과 승인, 에이전트는 읽고 나눠 보고한다</strong></div>
