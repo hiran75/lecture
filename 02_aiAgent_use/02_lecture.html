@@ -19,15 +19,20 @@ body{color:var(--ink);font:clamp(16px,min(1.9vw,3.4vh),34px)/1.5 Pretendard,"Mal
 #deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 #deck::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;display:flex;align-items:flex-start;padding:2vh 2vw calc(56px + 1.5vh);background:var(--gray)}
-.in{width:100%;max-width:1800px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;padding:3vh 3vw;background:#fff;border:1px solid #D1D5DB;border-top:.4em solid var(--acc);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.in>header{display:flex;align-items:center;flex-wrap:wrap;gap:.6em;padding-bottom:.5em;border-bottom:2px solid var(--line);margin-bottom:.8em}
+.in{position:relative;width:100%;max-width:1800px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;padding:3vh 3vw;background:#fff;border:1px solid #D1D5DB;border-top:.4em solid var(--acc);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.slide-meta{position:absolute;top:1.5vh;right:3vw;z-index:2;text-align:right;line-height:1.35;pointer-events:none}
+.slide-meta b{display:block;color:var(--acc);font-size:.62em;font-weight:800}
+.slide-meta span{display:block;color:var(--mut);font-size:.58em;font-weight:700}
+.in>header{padding-right:min(13em,24%);display:flex;align-items:center;flex-wrap:wrap;gap:.6em;padding-bottom:.5em;border-bottom:2px solid var(--line);margin-bottom:.8em}
+.cover .slide-meta{top:3.2vh}
+.cover .slide-meta b{color:var(--peach)}
+.cover .slide-meta span{color:#D1D5DB}
 .in>header .chip{margin-bottom:0}
 .chip{display:inline-block;background:var(--dark);color:#fff;font-size:.62em;font-weight:700;padding:.15em .7em;border-radius:3px;margin-bottom:.4em}
 .chip.acc{background:var(--acc)}
 .chip.warn{background:var(--red)}
 h2{margin:0;font-size:1.75em;line-height:1.25;color:var(--ink)}
 h2 .warn{color:var(--red)}
-.body{flex:1;display:flex;flex-direction:column;justify-content:center}
 .body>*+*{margin-top:.9em}
 .body p{margin:0}
 .body>*+p{margin-top:.9em}
@@ -37,10 +42,12 @@ h2 .warn{color:var(--red)}
 .cover{background:#111827;color:#fff}
 .cover .in{justify-content:center;background:var(--dark);border-color:#4B5563;border-top-color:var(--acc)}
 .cover .kick{opacity:.75;margin:0}
-.cover h1{font-size:3em;line-height:1.15;margin:.35em 0 .45em}
-.cover .tag{font-size:1.3em;color:var(--peach);margin:0 0 1.5em}
+.cover h1{font-size:2.7em;line-height:1.2;margin:.4em 0 .6em}
+.cover .tag{font-size:1.3em;color:var(--peach);margin:0 0 2.2em}
 .cover .cv-quote{font-size:1.05em;opacity:.92;border-left:.25em solid var(--acc);padding-left:.8em;margin:0 0 2em}
 .cover .org{margin:0;padding-top:1em;border-top:1px solid #4B5563;opacity:.8}
+.cover .in{position:relative}
+.cover .cv-logo{position:absolute;top:3.5vh;left:3vw;height:2.4em;width:auto;max-width:none!important;opacity:.95}
 table{width:100%;border-collapse:collapse;font-size:.85em}
 th{background:var(--dark);color:#fff;text-align:left;padding:.55em .8em}
 td{padding:.55em .8em;border:1px solid var(--line);vertical-align:middle}
@@ -263,10 +270,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ov .g button{text-align:left;min-height:44px}.ov small{color:var(--mut);margin-right:.5em}
 .ov .x{position:fixed;top:1em;right:1.5em}
 @media(max-width:700px){
-  .body{justify-content:flex-start}
-  .slide{padding:1vh 2vw calc(56px + 1vh)}
-  .in{padding:2vh 4vw}
   h2{font-size:1.35em}
+  .in>header{padding-right:0;padding-top:2.4em}
+  .slide-meta{top:1.1vh;right:4vw}
   .mailauto .body,.k3 .body,.home .body,.reply .body,.sched .body,.attach .body,.send .body,.search .body,.safe .body,.cases .body,.prac .body,.next .body,.refs .body,.cmp1 .body,.cmp2 .body{font-size:.96em!important}
   .tblwrap{overflow-x:auto}
   .cmp1 table,.cmpB table,.refs table{min-width:700px}
@@ -275,7 +281,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   #bar{font-size:12px;gap:.25em;padding:.35em .45em}
   #bar button{padding:.3em .45em;min-height:34px}
   #cnt{min-width:3.2em}
-  .cover h1{font-size:2em}.cover .tag{font-size:1.05em}
+  .cover h1{font-size:2em}
   .pair,.grid2,.grid3,.auto-row,.cmp-grid,.cmp-bottom,.home-grid,.safe-grid,.case-grid,.prac-grid,.today,.prac-foot,.check4,.triage,.brief,.due,.mini4,.six,.safe-cards,.stages,.cards{grid-template-columns:1fr!important}
   .flow>div::after,.stages>div::after{display:none}
   .stages{gap:.6em}
@@ -331,6 +337,7 @@ figure img{max-height:120mm}
 .s23 .body{font-size:.84em}
 .s25 .body{font-size:1.04em}
 .s25 .check4>div{min-height:3.2em;display:flex;align-items:center}
+.s2 h2{font-size:1.58em}.s13 h2{font-size:1.58em}.send h2{font-size:1.58em}.s22 h2{font-size:1.42em}
 @media(max-width:700px){
   .basis{grid-template-columns:1fr 1fr!important}
   .point3{grid-template-columns:1fr!important}
@@ -342,6 +349,7 @@ figure img{max-height:120mm}
 
 <section class="slide cover" data-t="표지 — 나에게 맞는 에이전트, 메일 업무 자동화">
   <div class="in">
+    <img class="cv-logo" src="./img/logo/sjcu_footer-logo.png" alt="세종사이버대학교">
     <p class="kick">교직원을 위한 AI 에이전트 실무 과정 · 2주차</p>
     <h1>나에게 맞는 에이전트, 메일 업무 자동화</h1>
     <p class="tag">메일로 할 수 있는 최대한 — 여섯 가지 일을 맡기고, 승인은 내가</p>
@@ -373,24 +381,6 @@ figure img{max-height:120mm}
         </div>
       </div>
       <div class="hero" style="margin-top:.35em"><strong>메일 업무는 메일 담당 인턴에게, 나는 승인만</strong></div>
-      <p class="note" style="margin-top:.35em">진행 확인은 채팅에 1.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide s3" data-t="교직원의 아침: 메일함에서 시작되는 하루" data-steps="0">
-  <div class="in">
-    <header><span class="chip">도입</span><h2>교직원의 아침: 메일함에서 시작되는 하루</h2></header>
-    <div class="body">
-      <p class="lead">매일 아침, <b>같은 순서의 판단</b>이 반복됩니다. 내용만 바뀝니다.</p>
-      <div class="cards">
-        <div><i>01</i><b>받은편지함</b><p>답할 것·확인할 것·참고를 가려내기</p></div>
-        <div><i>02</i><b>스팸함</b><p>잘못 걸린 정상 메일 찾아내기</p></div>
-        <div><i>03</i><b>일정·마감</b><p>메일에만 적힌 약속과 기한</p></div>
-        <div><i>04</i><b>첨부</b><p>열어서 수치·일정 확인하기</p></div>
-      </div>
-      <div class="hero"><strong>매일 30분, 한 주 2시간 30분 <span style="display:inline;font-size:.8em">(가정값)</span></strong></div>
-      <div class="act"><span class="tag">활동 15초</span><p>채팅에 <b>1</b> — 지난주에 이 중 <b>하나라도</b> 해 봤다면</p></div>
     </div>
   </div>
 </section>
@@ -506,6 +496,23 @@ figure img{max-height:120mm}
       </div>
       <div class="prompt"><span>예약 문장 — 이 한 줄로 시작</span><p><code>매일 오전 8시(Asia/Seoul)에 위 지침대로 내 받은편지함을 정리해 보고해 줘.</code></p></div>
       <p class="note">1주차에 배운 그 연결을, 오늘은 <b>‘손’</b>이라고 부릅니다 — 지난주에 연결해 둔 Gmail·캘린더가 그 손입니다. · 도구별 지침 칸 이름 [강의 직전 확인] — ChatGPT 맞춤 설정 · Gemini Gem 지침 · Claude 프로젝트 지침 · Copilot 에이전트 지침 · 피클 대화창.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide s3" data-t="교직원의 아침: 메일함에서 시작되는 하루" data-steps="0">
+  <div class="in">
+    <header><span class="chip">도입</span><h2>교직원의 아침: 메일함에서 시작되는 하루</h2></header>
+    <div class="body">
+      <p class="lead">매일 아침, <b>같은 순서의 판단</b>이 반복됩니다. 내용만 바뀝니다.</p>
+      <div class="cards">
+        <div><i>01</i><b>받은편지함</b><p>답할 것·확인할 것·참고를 가려내기</p></div>
+        <div><i>02</i><b>스팸함</b><p>잘못 걸린 정상 메일 찾아내기</p></div>
+        <div><i>03</i><b>일정·마감</b><p>메일에만 적힌 약속과 기한</p></div>
+        <div><i>04</i><b>첨부</b><p>열어서 수치·일정 확인하기</p></div>
+      </div>
+      <div class="hero"><strong>매일 30분, 한 주 2시간 30분 <span style="display:inline;font-size:.8em">(가정값)</span></strong></div>
+      <div class="act"><span class="tag">활동 15초</span><p>채팅에 <b>1</b> — 지난주에 이 중 <b>하나라도</b> 해 봤다면</p></div>
     </div>
   </div>
 </section>
@@ -928,12 +935,14 @@ figure img{max-height:120mm}
     </div>
   </div>
 </section>
+
 </main>
 <nav id="bar"><button id="hm" aria-label="목록으로" title="강의 목록으로 (H)">H</button><button id="fst" aria-label="처음으로" title="첫 장으로 (Home)">처음</button><button id="pv" aria-label="이전">◀ 이전</button><span id="cnt"></span><button id="nx" aria-label="다음">다음 ▶</button><span class="sp" id="ttl"></span><button id="ovb">전체 목록</button><button id="fs">전체화면</button></nav>
 <div class="ov" id="ov"><button class="x" id="ovx">닫기 ✕</button><h3>전체 목록</h3><div class="g" id="ovl"></div></div>
 <script>
 {
 const deck=document.getElementById('deck'),sl=[...deck.children],N=sl.length;
+sl.forEach(s=>{const box=s.querySelector('.in');if(!box||box.querySelector('.slide-meta'))return;const meta=document.createElement('div');meta.className='slide-meta';meta.innerHTML='<b>교직원을 위한 AI에이전트 활용</b><span>2주차 · 나에게 맞는 에이전트, 메일 업무 자동화</span>';box.prepend(meta)});
 const cnt=document.getElementById('cnt'),ttl=document.getElementById('ttl'),prog=document.getElementById('prog');
 let cur=0;const stepOf=new Map();
 const setStep=(s,k)=>{stepOf.set(s,k);s.querySelectorAll('[data-step]').forEach(el=>el.classList.toggle('pending',+el.dataset.step>k))};
