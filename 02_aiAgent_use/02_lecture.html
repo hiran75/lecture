@@ -266,16 +266,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ov.on{display:block}.ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(16em,1fr));gap:.5em;margin-top:1em}
 .ov .g button{text-align:left;min-height:44px}.ov small{color:var(--mut);margin-right:.5em}
 .ov .x{position:fixed;top:1em;right:1.5em}
+.s3 .body{font-size:.86em}
+.s3 table.g5 td:first-child,.s3 table.g5 th:first-child{text-align:center;white-space:nowrap;width:4%}
+.s3 table.g5 th:nth-child(2),.s3 table.g5 td:nth-child(2){width:13%}
+.s3 table.g5 th:nth-child(3),.s3 table.g5 td:nth-child(3){width:17%}
+.s3 table.g5 th:nth-child(4),.s3 table.g5 td:nth-child(4){width:52%}
+.s3 table.g5 th:nth-child(5),.s3 table.g5 td:nth-child(5){width:14%}
 .crit{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}
 .crit>div{background:var(--zb);border:1px solid var(--line);border-top:.3em solid var(--acc);border-radius:4px;padding:.7em .9em;line-height:1.45}
 .crit i{display:block;font-style:normal;font-weight:800;font-size:1.3em;color:var(--acc);line-height:1.1}
 .crit b{display:block;margin:.2em 0 .35em;font-size:1.02em}
 .crit ul{margin:0;padding-left:1.1em;font-size:.9em;color:#374151}
-.pick{display:flex;flex-direction:column;gap:.55em}
-.pick>div{display:grid;grid-template-columns:1fr auto 1.3fr;gap:.8em;align-items:center;background:var(--gray);border:1px solid var(--line);border-radius:4px;padding:.55em 1em}
-.pick .cond{font-weight:700}
-.pick .arw{color:var(--acc);font-weight:800}
-.pick .res{background:#fff;border:1.5px solid var(--accb);border-radius:3px;padding:.3em .7em;font-weight:800;color:var(--acc)}
 @media(max-width:700px){
   h2{font-size:1.35em}
   .in>header{padding-right:0;padding-top:2.4em}
@@ -290,8 +291,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   #bar button{padding:.3em .45em;min-height:34px}
   #cnt{min-width:3.2em}
   .cover h1{font-size:2em}
-  .pair,.grid2,.grid3,.auto-row,.cmp-grid,.cmp-bottom,.home-grid,.safe-grid,.case-grid,.prac-grid,.today,.prac-foot,.check4,.triage,.brief,.due,.mini4,.six,.safe-cards,.stages,.cards,.crit{grid-template-columns:1fr!important}
-  .pick>div{grid-template-columns:1fr;gap:.25em}.pick .arw{display:none}
+  .pair,.grid2,.grid3,.auto-row,.cmp-grid,.cmp-bottom,.home-grid,.safe-grid,.case-grid,.prac-grid,.today,.prac-foot,.check4,.triage,.brief,.due,.mini4,.six,.safe-cards,.stages,.cards
   .flow>div::after,.stages>div::after{display:none}
   .stages{gap:.6em}
   .bar-mobile-hide{display:none}
@@ -375,8 +375,8 @@ figure img{max-height:120mm}
       <div class="grid2" style="margin-top:.35em">
         <div class="box org" style="padding:.6em 1em"><b>1. 나에게 맞는 에이전트</b>
           <ul class="tight" style="font-size:.85em">
-            <li>나에게 맞는 AI 에이전트, 고르는 3가지 기준</li>
-            <li>고르는 순서</li>
+            <li>나에게 맞는 AI 에이전트, 고르는 5가지</li>
+            <li>고르는 세 가지 질문</li>
             <li>기준에 맞는 에이전트 — 한눈 표</li>
           </ul>
         </div>
@@ -395,11 +395,29 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s3" data-t="나에게 맞는 AI 에이전트, 고르는 3가지 기준" data-steps="0">
+<section class="slide s3" data-t="나에게 맞는 AI 에이전트, 고르는 5가지" data-steps="0">
   <div class="in">
-    <header><span class="chip">비교</span><h2>나에게 맞는 AI 에이전트, 고르는 3가지 기준</h2></header>
+    <header><span class="chip">비교</span><h2>나에게 맞는 AI 에이전트, 고르는 5가지</h2></header>
     <div class="body">
       <p class="lead">가장 좋은 AI 에이전트가 아니라, <b>내 일을 할 수 있고 나를 이미 아는</b> 에이전트를 고르세요.</p>
+      <table class="compact g5">
+        <thead><tr><th>순서</th><th>할 일</th><th>질문</th><th>하는 방법</th><th>남기는 것</th></tr></thead>
+        <tbody>
+          <tr><td>①</td><td>맡길 일 먼저 적기</td><td>“이번 주에 반복한 일이 무엇인가?”</td><td>최근 1주일을 세어 일 유형(메일·일정·전화·예약·결제·자료조사·문서작성·영상·번역)으로 3줄</td><td>맡길 일 3줄</td></tr>
+          <tr><td>②</td><td>연동 확인</td><td>“그 일에 내가 쓰는 서비스가 연결되어 있나?”</td><td>메일·캘린더·메신저·결제를 3칸(연결됨 / 안 됨 / 확인 불가)에 체크</td><td>연동 점검표</td></tr>
+          <tr><td>③</td><td>완수력·거절 빈도</td><td>“끝까지 해 주나, 어떻게 거절하나?”</td><td>같은 미션을 같은 문장으로 1회 시켜 소요시간·개입 횟수·성공 여부 3칸에 적고, 거절·확인 요청 횟수도 센다</td><td>측정형 실습 3칸</td></tr>
+          <tr><td>④</td><td>되돌리기 어려운 일은 사전 승인</td><td>“이 일은 되돌릴 수 있나?”</td><td>결제·발송·삭제·예약은 실행 전 승인 규칙을 지침에 적고, “그냥 보내 줘”로 테스트</td><td>승인 규칙 한 줄</td></tr>
+          <tr><td>⑤</td><td>가격</td><td>“하루 종일 써도 감당되나?”</td><td>구독료 + 토큰 사용량을 함께 본다. 무료 한도(하루·매주)도 확인</td><td>월 예상 비용</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="slide s4" data-t="고르는 세 가지 질문" data-steps="0">
+  <div class="in">
+    <header><span class="chip">비교</span><h2>고르는 세 가지 질문</h2></header>
+    <div class="body">
       <div class="crit">
         <div><i>01</i><b>내가 반복하는 업무는 무엇인가?</b>
           <ul class="tight"><li>매일·매주·매월 되풀이하는 일을 적는다</li><li>순서가 정해져 있고 시간이 많이 드는 일부터 고른다</li><li>예: 메일 회신, 문의 답변, 보고서 작성, 자료 취합</li></ul></div>
@@ -408,20 +426,6 @@ figure img{max-height:120mm}
         <div><i>03</i><b>내가 그동안 써온 AI 도구는 무엇인가?</b>
           <ul class="tight"><li>대화 기록, 지침, 올려둔 자료가 어디에 쌓여 있는가</li><li>이미 내 업무와 말투를 아는 도구라면 새로 가르칠 일이 적다</li></ul></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide s4" data-t="고르는 순서 — 써온 도구에서 시작합니다" data-steps="0">
-  <div class="in">
-    <header><span class="chip">비교</span><h2>고르는 순서 — 써온 도구에서 시작합니다</h2></header>
-    <div class="body">
-      <div class="pick">
-        <div><span class="cond">써온 도구가 그 업무를 할 수 있다</span><span class="arw">→</span><span class="res">그대로 쓴다</span></div>
-        <div><span class="cond">일부만 할 수 있다</span><span class="arw">→</span><span class="res">써온 도구를 중심에 두고, 안 되는 일만 다른 도구로 보완한다</span></div>
-        <div><span class="cond">할 수 없다</span><span class="arw">→</span><span class="res">지침과 자료를 정리해 옮긴다</span></div>
-      </div>
-      <div class="box red" style="padding:.5em 1em"><p style="margin:0;font-size:.9em"><b>공통 주의</b> — 개인정보와 내부 자료는 학교가 허용한 범위에서만 입력한다</p></div>
     </div>
   </div>
 </section>
