@@ -324,11 +324,16 @@ figure img{max-height:120mm}
 .basis b{display:block;font-size:1.12em;color:var(--acc)}
 .basis small{display:block;color:var(--mut)}
 .basis p{margin:.15em 0 0;font-weight:700}
-.cmpB .body{font-size:.62em}
+.cmpB .body{font-size:.68em}
 .cmpB table td{vertical-align:top;line-height:1.22;padding:.17em .35em}
 .cmpB .hero{padding:.45em 1.2em}
 .cmpB .hero strong{font-size:1.3em}
-.cmpB .note{font-size:.8em}
+.cmpB .note{font-size:.8em}.cmpB table.fit7 td:first-child{white-space:normal}
+.cmpB table.fit7 td{padding:.14em .3em;line-height:1.2}
+.cmpB table.fit7 th{padding:.3em .35em}
+.cmpB td .fy{color:var(--acc);font-weight:800}
+.cmpB td .fn{color:var(--red);font-weight:800}
+.cmpB .note a{color:var(--acc);text-decoration:underline;text-underline-offset:.15em;word-break:break-all}
 .cmpC .body{font-size:1.05em}
 .cmpC .mini4>div{padding:.7em 1em;line-height:1.5}
 .cmpC .hero{padding:1.3em 1.4em}
@@ -438,24 +443,25 @@ figure img{max-height:120mm}
     <header><span class="chip">비교</span><h2>에이전트별 한눈 표 — 내가 맡길 일 기준</h2></header>
     <div class="body">
       <div class="tblwrap">
-        <table class="compact big5">
-          <thead><tr><th style="width:11%">에이전트</th><th style="width:19%">강점</th><th style="width:22%">약점</th><th style="width:16%">연동</th><th style="width:13%">가격</th><th style="width:19%">거절·완수력</th></tr></thead>
+        <table class="compact fit7">
+          <thead><tr><th style="width:9%">에이전트</th><th style="width:15%">강점</th><th style="width:17%">약점</th><th style="width:15%">연동</th><th style="width:12%">가격</th><th style="width:14%">거절·완수력 (영상)</th><th style="width:18%">적합 (의견)</th></tr></thead>
           <tbody>
-            <tr><td><b>피클</b> <span class="vlabel">한국 특화 비서</span></td><td>대리 전화가 되는 <b>국내 유일</b> — 병원·식당 예약, 고객센터 대기, 결제창까지 · 국내 정보 검색 강함</td><td>네이버·무신사·쿠팡·코레일 차단으로 연결성 약화 · 모델 B티어(Jay Choi) · 확인 없이 호텔에 전화한 사례 후엔 먼저 묻고 AI임을 밝힘</td><td>전화 + 자체 클라우드 브라우저로 사이트를 사람처럼 조작 · 국내 다수 연결(차단으로 매주 달라짐)</td><td>한국 무료(하루 한도), 초과 시 이용권</td><td>거절 낮음 — 결제까지 <b>11분·4회 개입</b>(네이버 예약은 로그인 차단으로 실패 → 전화 예약 제안)</td></tr>
-            <tr><td><b>클로드 듀엣</b></td><td>모델 최상급 업무 비서형 — 아침 브리핑·메일·일정 확인·답장 초안·일정 준비물 정리 · 도구 5,000개+</td><td>안전상 거절 잦음 · 대리 결제(미국만)·전화 불가 · 한국 연동 적음 · 토큰 소모 큼</td><td>연결한 이메일·캘린더, 도구 5,000개+</td><td>클로드 프로 이상 구독에 포함(추가 요금 없음)</td><td>거절 높음 — 무신사 약관으로 장바구니 거부, 클라우드판 Slack 연동 안 됨</td></tr>
-            <tr><td><b>닷츠</b></td><td>확인을 많이 물어 <b>안전</b> · 챗GPT 이력 기반 먼저 제안 · 공식 발표·정부 보도자료까지 검색</td><td>가장 느림(23분·7회 개입) · 성능 C티어 · 결제는 미국만 · 하루 30만 토큰 소모 기사</td><td>국내 8곳(올리브영·무신사·컬리·요기요·교보문고 등) + 챗GPT 생태계 + Slack 직접 연동</td><td>챗GPT 플러스 월 20달러(12/2부터)</td><td>거절은 적지만 확인 요청 많음 — 로그인·결제 동의를 가장 많이 물음. 반복 업무는 5분 늦어도 자료가 가장 충실</td></tr>
-            <tr><td><b>뮤즈</b> <span class="vlabel">메타</span></td><td>무료로 기능 가장 많음 · 가장 빠름(6분) · 인스타 저장 정리 · 쇼핑 국내 9곳 · 동영상 생성·PC 제어</td><td>복잡한 업무엔 모델 부족(A티어 상한) · 결제 페이지 한계(KTX·쿠팡) · 한국어 대리 전화 없음</td><td>인스타·페이스북·스레드, 국내 9곳, 크롬 확장</td><td>한도 안에서 무료, 더 쓰면 월 20달러부터</td><td>거절 거의 없음 — 확인 단계가 적어 빠른 대신 안전장치는 본인 몫</td></tr>
-            <tr><td><b>그록봇</b> <span class="vlabel">xAI</span></td><td>5종 중 유일한 멀티봇 — 봇마다 역할·기술, 끝까지 해냄(S티어) · 웹앱 배포</td><td>국내 서비스 연동 거의 없음 · 전화는 미국 번호만 · 사용량·요금 부담 · 모델 선택 불가</td><td>해외 서비스 중심, 한국 연동 거의 없음</td><td>최저 월 30달러부터(약 4만 원)</td><td>거절 낮음(완수력 S) — 대신 비용이 붙음</td></tr>
-            <tr><td><b>젠스파크 슈퍼 에이전트</b></td><td>계획을 먼저 세워 편집·실행 — 단계마다 트레이스 공개, 언제든 중단·이어하기 · 격리된 전용 클라우드 컴퓨터 · 50가지 역할 프리셋 · 200+ 커넥터 · 모델 라우팅 · 작업 메모리 · 리서치·슬라이드·문서·시트·코드·영상까지 한 워크스페이스</td><td>내 PC가 아닌 클라우드 샌드박스에서 실행(전화 불가) · 크레딧 소모 빠름(작업당 30~40크레딧 후기) · 요금 상위 플랜일수록 넉넉 · 국내 서비스(네이버·쿠팡) 연동은 확인되지 않음</td><td>200+ 커넥터(Google Workspace·Slack·Notion·GitHub·Salesforce 등) · Super App의 GenMail(메일·캘린더)·GenTeam·GenCode·Speakly · 폴더 접근(승인 규칙 설정)</td><td>Free 월 $0(일일 100크레딧·1GB) · Plus 월 $24.99(연간 $19.99, 월 10,000크레딧·Super Agent 주간 Free Quota) · Pro 월 $249.99(연간 $199.99) — 모든 플랜에 포함</td><td>영상 비교 없음 → 확인되지 않음. 실행 전 계획을 보여주고 언제든 중단·개입, 승인 요청 규칙 설정</td></tr>
+            <tr><td><b>피클</b></td><td>한국어 대리 전화, 국내 생활 업무</td><td>네이버 로그인·쿠팡·코레일·통신사 상담 차단</td><td>전화, 클라우드 브라우저</td><td>무료(하루 한도), 초과 시 이용권</td><td>거절 낮음 · 결제 11분·개입 4회</td><td><span class="fy">적합:</span> 식당·병원 전화 예약, 입문 실습 / <span class="fn">부적합:</span> 네이버·쿠팡 업무</td></tr>
+            <tr><td><b>젠스파크 슈퍼에이전트</b></td><td>조사·슬라이드·시트·전화를 한곳에서, 여러 에이전트로 팀 구성</td><td>실패한 작업도 크레딧 차감, 전화 1건에 500크레딧</td><td>Slack·텔레그램·카카오톡·라인 등(지역별 제한 가능)</td><td>무료 하루 100크레딧(평생 한도), Plus 월 24.99달러·1만 크레딧</td><td>영상 실측 없음</td><td><span class="fy">적합:</span> 보고서·PPT·조사 자료, 역할별 에이전트 팀 / <span class="fn">부적합:</span> 국내 쇼핑·결제, 잦은 전화</td></tr>
+            <tr><td><b>클로드 듀엣</b></td><td>아침 브리핑, 메일·일정·문서 정리, 기억·스킬 승계</td><td>전화·문자 불가, 결제 미국만, 사용량 한도 공유</td><td>Gmail·캘린더·드라이브·Slack 등 15,000개+</td><td>클로드 유료 구독 포함(Pro 월 20달러부터)</td><td>거절 높음 · 반복 업무 9:55</td><td><span class="fy">적합:</span> 메일·일정 많은 직장인 / <span class="fn">부적합:</span> 국내 예약·쇼핑</td></tr>
+            <tr><td><b>닷츠</b></td><td>챗GPT 맥락 활용, 충실한 자료조사</td><td>확인 요청 많고 느림, 국내 결제는 본인 직접</td><td>올리브영·무신사·NOL·G마켓·컬리·요기요·교보문고·하나투어</td><td>챗GPT 플러스 월 2만 9,000원</td><td>거절 적음 · 23분·개입 7회, 반복 업무 10:05</td><td><span class="fy">적합:</span> 정기 자료조사 / <span class="fn">부적합:</span> 급한 일, 결제</td></tr>
+            <tr><td><b>뮤즈</b></td><td>무료 기능 많음, 인스타 활용, 영상 생성, 카카오페이</td><td>한국어 전화 불가, 복잡한 업무 약함, 사생활 우려</td><td>11번가·무신사/29CM·올리브영·G마켓·쏘카 등 국내 9곳, 메타 SNS</td><td>무료(주간 한도), 유료 월 2만 9,000원부터</td><td>거절 거의 없음 · 담기 6분, 예약 25분</td><td><span class="fy">적합:</span> 쇼핑 비교, SNS 콘텐츠 / <span class="fn">부적합:</span> 민감한 자료, 긴 업무</td></tr>
+            <tr><td><b>그록봇</b></td><td>봇별 역할 분담, 웹앱 배포</td><td>국내 연동 거의 없음, 전화는 미국만</td><td>해외 서비스 중심</td><td>월 30달러 Premium부터</td><td>거절 낮음 · 완수력 S</td><td><span class="fy">적합:</span> 개발, 해외 업무 자동화 / <span class="fn">부적합:</span> 국내 생활 업무, 입문자</td></tr>
           </tbody>
         </table>
       </div>
       <p class="note" style="font-size:.92em"><b>평가가 갈리는 지점</b> — 피클: 전화·예약은 1순위, 연결성 점수는 흔들림 / 클로드 듀엣: 모델은 최고, 거절이 잦음(브리핑·초안은 강함) / 닷츠: 느리지만 확인을 많이 물어 안전 → <b>티어표보다 ‘내가 맡길 일’이 기준</b>.</p>
       <div class="hero"><strong>표는 외우지 않습니다 — 여러분이 쓰는 도구가 이 표에 없어도 괜찮습니다. 기준이 같습니다.</strong></div>
-      <p class="note">※ 모든 수치·티어는 영상 기준(2026-12 확인)이고, 티어는 측정 점수가 아니라 진행자 주관 평가입니다. 실험 수치는 쇼핑·심부름 실험 계열 값이라 메일·일정 성능과 섞지 않습니다. 네이버 버드·제미나이·키링·부이·모두의 AI 3종은 이번 비교에서 뺐습니다. 요금·기능은 [강의 직전 확인].<br>※ 젠스파크 슈퍼에이전트는 영상 5편 비교 밖 — 공식 페이지 기준(2026-12 확인)입니다.</p>
+      <p class="note">※ 모든 수치·티어는 영상 기준(2026-12 확인)이고, 티어는 측정 점수가 아니라 진행자 주관 평가입니다. 실험 수치는 쇼핑·심부름 실험 계열 값이라 메일·일정 성능과 섞지 않습니다. 네이버 버드·제미나이·키링·부이·모두의 AI 3종은 참고자료 페이지의 11종 표에 있습니다. 요금·기능은 [강의 직전 확인].<br>※ 젠스파크 슈퍼에이전트는 영상 5편 비교 밖 — 공식 페이지 기준(2026-12 확인)입니다.<br>※ 적합도는 의견(강사 정리)입니다. 전체 11종 표는 참고자료 페이지에서 — <a href="https://hiran75.github.io/lecture/02_aiAgent_use/02_agents_reference.html" target="_blank" rel="noopener">https://hiran75.github.io/lecture/02_aiAgent_use/02_agents_reference.html</a></p>
     </div>
   </div>
 </section>
+
 
 <section class="slide s6" data-t="교직원의 아침: 메일함에서 시작되는 하루" data-steps="0">
   <div class="in">
@@ -944,6 +950,7 @@ figure img{max-height:120mm}
         </tbody>
       </table></div>
       <div class="quote"><b>먼저 볼 2편 (★)</b> — 1편 기준·티어가 한 화면, 2편 가장 최신 수행 비교 · 분석 자료: 「2주차 교안 – AI 에이전트 비교 요약 (2026-12-23)」 (비서실장 분석, 2026-12-23)</div>
+      <p class="note"><b>에이전트 11종 전체 비교표</b> — <a href="https://hiran75.github.io/lecture/02_aiAgent_use/02_agents_reference.html" target="_blank" rel="noopener">https://hiran75.github.io/lecture/02_aiAgent_use/02_agents_reference.html</a></p>
       <p class="note">※ 요금·기능·수치·티어는 영상 기준(2026-12 확인)이고, 티어는 측정 점수가 아니라 진행자 주관 평가입니다 — 절대 순위가 아닙니다. [강의 직전 확인]</p>
     </div>
   </div>

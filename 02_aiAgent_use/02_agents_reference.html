@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2주차 참고자료 — AI 에이전트 11종 비교</title>
+<meta name="description" content="교직원을 위한 AI에이전트 활용 2주차 참고자료. AI 에이전트 11종을 강점·약점·연동·가격·거절·완수력·적합도로 비교한 표와 상황별 추천, 영상 5편 출처를 정리한 페이지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--ink:#1F2933;--mut:#6B7280;--dark:#1F2933;--acc:#0F766E;--accl:#EEF7F6;--accb:#9FCFCA;--gray:#F3F4F6;--zb:#F9FAFB;--line:#E5E7EB;--red:#C62828;--redl:#FDEDED;--redb:#E8A5A5;--peach:#9ED9D3}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;color:var(--ink);font:16px/1.6 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+.doc{max-width:1480px;margin:0 auto;padding:28px 28px 56px}
+.top{border-left:.45em solid var(--acc);padding:2px 0 2px 18px;margin-bottom:22px}
+.crumb{margin:0 0 8px;font-size:.86em}
+.crumb a{color:var(--acc);text-decoration:none;font-weight:700}
+.crumb a:hover{text-decoration:underline}
+.kick{margin:0;color:var(--mut);font-size:.86em;letter-spacing:.01em}
+h1{font-size:clamp(1.5rem,3.1vw,2.2rem);line-height:1.28;margin:.2em 0 .35em;letter-spacing:-.01em}
+.lead{margin:0;font-size:1.02em;color:#374151}
+h2{font-size:1.12em;margin:30px 0 10px;padding-left:.55em;border-left:.28em solid var(--acc);line-height:1.35}
+h3{font-size:.98em;margin:18px 0 6px;color:#374151}
+.tblwrap{border:1px solid var(--line);border-radius:5px;overflow-x:auto;background:#fff}
+table{width:100%;min-width:1180px;border-collapse:collapse;font-size:.8em}
+thead th{position:sticky;top:0;background:var(--dark);color:#fff;text-align:left;padding:.62em .7em;font-weight:700;line-height:1.3;z-index:1}
+tbody td{padding:.6em .7em;border:1px solid var(--line);vertical-align:top;line-height:1.45}
+tbody tr:nth-child(even) td{background:var(--zb)}
+tbody td:first-child{font-weight:700;background:var(--gray);white-space:nowrap}
+tbody td:first-child small{display:block;font-weight:500;color:var(--mut);font-size:.88em;white-space:normal}
+.fy{color:var(--acc);font-weight:800}
+.fn{color:var(--red);font-weight:800}
+.note{font-size:.86em;color:var(--mut);margin:.7em 0 0}
+.rec{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rec li{background:var(--zb);border:1px solid var(--line);border-left:.32em solid var(--acc);border-radius:4px;padding:.6em .9em;line-height:1.5}
+.rec b{color:var(--acc)}
+.hero{background:var(--dark);color:#fff;border-radius:4px;padding:1.1em 1.3em;margin-top:22px}
+.hero small{display:block;color:var(--peach);font-weight:800;font-size:.8em;letter-spacing:.02em;margin-bottom:.2em}
+.hero strong{display:block;font-size:1.28em;line-height:1.45;font-weight:700}
+.warn{margin-top:26px;border:1px solid var(--line);border-top:.3em solid var(--acc);border-radius:4px;padding:14px 18px;background:#fff}
+.warn h2{margin:0 0 8px;border:0;padding:0;font-size:1.02em;color:var(--acc)}
+.warn ul{margin:0;padding-left:1.15em;font-size:.92em;line-height:1.6}
+.srcs{margin:10px 0 0;padding-left:1.4em;font-size:.9em;line-height:1.65}
+.srcs a,.warn a{color:var(--acc);text-decoration:underline;text-underline-offset:.14em;word-break:break-all}
+.foot{margin-top:26px;color:var(--mut);font-size:.85em}
+@media (max-width:700px){
+ .doc{padding:18px 14px 40px}
+ .top{padding-left:12px}
+ .hero strong{font-size:1.1em}
+ table{display:block;min-width:0;font-size:.95em}
+ thead{display:none}
+ tbody,tr,td{display:block;width:auto!important}
+ tr{border:1px solid var(--line);border-radius:6px;margin-bottom:9px;overflow:hidden;background:#fff}
+ td{border:0;border-bottom:1px solid var(--line);display:block;padding:.42em .75em .5em;line-height:1.45}
+ td:last-child{border-bottom:0}
+ td::before{content:attr(data-label);display:block;font-weight:700;color:var(--acc);font-size:.8em;line-height:1.4;letter-spacing:.01em}
+ td:first-child{background:var(--gray)!important;font-size:1.06em;padding:.42em .75em}
+ td:first-child::before{display:none}
+ tbody tr:nth-child(even) td{background:transparent}
+ tbody tr:nth-child(even) td:first-child{background:var(--gray)!important}
+ .tblwrap{border:0;border-radius:0;overflow:visible;background:transparent}
+}
+.swipe{display:none}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ html,body{background:#fff}
+ body{font-size:10.5pt}
+ .doc{max-width:none;padding:0}
+ .crumb,.swipe{display:none}
+ .top{margin-bottom:12px}
+ .tblwrap{overflow:visible;border:0}
+ table{min-width:0;font-size:8.4pt}
+ thead th{position:static;padding:.4em .5em}
+ tbody td{padding:.36em .5em;line-height:1.35}
+ thead{display:table-header-group}
+ tr{break-inside:avoid;page-break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+ .hero{margin-top:10px;padding:.7em 1em}
+ .rec{grid-template-columns:1fr 1fr;gap:6px}
+ .rec li{padding:.4em .7em}
+ .warn{margin-top:10px;padding:8px 12px;break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="doc">
+  <header class="top">
+    <p class="crumb"><a href="./02_lecture.html">← 2주차 교안으로</a></p>
+    <p class="kick">교직원을 위한 AI에이전트 활용 · 2주차 · 참고자료</p>
+    <h1>2주차 참고자료 — AI 에이전트 11종 비교</h1>
+    <p class="lead">영상 5편의 실사용 비교에 공개 자료를 더해 AI 에이전트 11종을 한 표로 정리했습니다. 강의 화면의 한눈 표(6종)에서 뺀 다섯 종을 포함한 전체 표이고, 마지막 열 「적합도」는 강사 의견입니다.</p>
+  </header>
+
+  <span class="swipe">표가 넓어 좌우로 밀어 볼 수 있습니다. 각 항목은 위에서 아래로 읽습니다.</span>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:8%">에이전트</th><th style="width:16%">강점</th><th style="width:17%">약점</th><th style="width:16%">연동</th><th style="width:13%">가격</th><th style="width:13%">거절·완수력 (영상)</th><th style="width:17%">적합도 (의견)</th></tr></thead>
+      <tbody>
+        <tr><td data-label="에이전트">피클</td><td data-label="강점">한국어 대리 전화, 국내 생활 업무</td><td data-label="약점">네이버 로그인·쿠팡·코레일·통신사 상담 차단</td><td data-label="연동">전화, 클라우드 브라우저</td><td data-label="가격">무료(하루 한도), 초과 시 이용권</td><td data-label="거절·완수력 (영상)">거절 낮음 · 결제 11분·개입 4회</td><td data-label="적합도 (의견)"><span class="fy">적합:</span> 식당·병원 전화 예약, 입문 실습 / <span class="fn">부적합:</span> 네이버·쿠팡 업무</td></tr>
+        <tr><td data-label="에이전트">젠스파크 슈퍼에이전트</td><td data-label="강점">조사·슬라이드·시트·전화를 한곳에서, 여러 에이전트로 팀 구성</td><td data-label="약점">실패한 작업도 크레딧 차감, 전화 1건에 500크레딧</td><td data-label="연동">Slack·텔레그램·카카오톡·라인 등(지역별 제한 가능)</td><td data-label="가격">무료 하루 100크레딧(평생 한도), Plus 월 24.99달러·1만 크레딧</td><td data-label="거절·완수력 (영상)">영상 실측 없음</td><td data-label="적합도 (의견)"><span class="fy">적합:</span> 보고서·PPT·조사 자료, 역할별 에이전트 팀 / <span class="fn">부적합:</span> 국내 쇼핑·결제, 잦은 전화</td></tr>
+        <tr><td data-label="에이전트">클로드 듀엣</td><td data-label="강점">아침 브리핑, 메일·일정·문서 정리, 기억·스킬 승계</td><td data-label="약점">전화·문자 불가, 결제 미국만, 사용량 한도 공유</td><td data-label="연동">Gmail·캘린더·드라이브·Slack 등 15,000개+</td><td data-label="가격">클로드 유료 구독 포함(Pro 월 20달러부터)</td><td data-label="거절·완수력 (영상)">거절 높음 · 반복 업무 9:55</td><td data-label="적합도 (의견)"><span class="fy">적합:</span> 메일·일정 많은 직장인 / <span class="fn">부적합:</span> 국내 예약·쇼핑</td></tr>
+        <tr><td data-label="에이전트">닷츠</td><td data-label="강점">챗GPT 맥락 활용, 충실한 자료조사</td><td data-label="약점">확인 요청 많고 느림, 국내 결제는 본인 직접</td><td data-label="연동">올리브영, 무신사, NOL, G마켓, 컬리, 요기요, 교보문고, 하나투어</td><td data-label="가격">챗GPT 플러스 월 2만 9,000원</td><td data-label="거절·완수력 (영상)">거절 적음 · 23분·개입 7회, 반복 업무 10:05</td><td data-label="적합도 (의견)"><span class="fy">적합:</span> 정기 자료조사 / <span class="fn">부적합:</span> 급한 일, 결제</td></tr>
+        <tr><td data-label="에이전트">뮤즈</td><td data-label="강점">무료 기능 많음, 인스타 활용, 영상 생성, 카카오페이</td><td data-label="약점">한국어 전화 불가, 복잡한 업무 약함, 사생활 우려</td><td data-label="연동">11번가, 무신사/29CM, 올리브영, G마켓, 쏘카, 요기요 등 국내 9개 항목, 메타 SNS</td><td data-label="가격">무료(주간 한도), 유료 월 2만 9,000원부터</td><td data-label="거절·완수력 (영상)">거절 거의 없음 · 담기 6분, 예약 25분</td><td data-label="적합도 (의견)"><span class="fy">적합:</span> 쇼핑 비교, SNS 콘텐츠 / <span class="fn">부적합:</span> 민감한 자료, 긴 업무</td></tr>
+        <tr><td data-label="에이전트">그록봇</td><td data-label="강점">봇별 역할 분담, 웹앱 배포</td><td data-label="약점">국내 연동 거의 없음, 전화는 미국만</td><td data-label="연동">해외 서비스 중심</td><td data-label="가격">월 30달러 Premium부터</td><td data-label="거절·완수력 (영상)">거절 낮음 · 완수력 S</td><td data-label="적합도 (의견)"><span class="fy">적합:</span> 개발, 해외 업무 자동화 / <span class="fn">부적합:</span> 국내 생활 업무, 입문자</td></tr>
+        <tr><td data-label="에이전트">네이버 버드</td><td data-label="강점">네이버 메일·캘린더·쇼핑·예약을 한 창에서</td><td data-label="약점">대기 신청·초대 방식으로 순차 확대, PC 버전 없음</td><td data-label="연동">네이버 메일·캘린더·쇼핑·예약</td><td data-label="가격">무료(하루 한도), 19세 이상</td><td data-label="거절·완수력 (영상)">캘린더 저장 실패, 옷 10벌 요청에 2개, 300통 학습 요청에 5통</td><td data-label="적합도 (의견)"><span class="fy">적합:</span> 네이버 메일·예약 사용자 / <span class="fn">부적합:</span> PC 작업, 복잡한 업무</td></tr>
+        <tr><td data-label="에이전트">제미나이 에이전트</td><td data-label="강점">Gmail·캘린더·드라이브·포토를 한 대화에서</td><td data-label="약점">구글 밖 연결은 적음, 전화·결제 불가</td><td data-label="연동">Gmail·캘린더·드라이브·포토</td><td data-label="가격">무료(11/17부터 한국)</td><td data-label="거절·완수력 (영상)">영상 실측 없음</td><td data-label="적합도 (의견)"><span class="fy">적합:</span> 구글 사용자의 첫 무료 메일·일정 비서 / <span class="fn">부적합:</span> 전화, 결제</td></tr>
+        <tr><td data-label="에이전트">키링</td><td data-label="강점">되돌리기 어려운 일은 금액을 먼저 보여주고 동의</td><td data-label="약점">초대제, 느리고 멈춘다는 리뷰</td><td data-label="연동">영상에서 연동 항목은 확인되지 않음</td><td data-label="가격">초대제(친구 4명)</td><td data-label="거절·완수력 (영상)">영상 실측 없음 — 되돌리기 어려운 일은 금액을 먼저 보여주고 동의</td><td data-label="적합도 (의견)"><span class="fy">적합:</span> 결제·예약 전 승인 습관 연습 / <span class="fn">부적합:</span> 빠른 실행, 복잡한 업무</td></tr>
+        <tr><td data-label="에이전트">부이</td><td data-label="강점">단톡방에서 부이들끼리 일정을 맞추고 식당 예약</td><td data-label="약점">초대제 — 영상에서 확인된 기능은 일정·식당 예약</td><td data-label="연동">단톡방(초대한 사람끼리)</td><td data-label="가격">초대제</td><td data-label="거절·완수력 (영상)">영상 실측 없음</td><td data-label="적합도 (의견)"><span class="fy">적합:</span> 친구·동료와 일정·식당 예약 맞추기 / <span class="fn">부적합:</span> 혼자 하는 업무, PC 작업</td></tr>
+        <tr><td data-label="에이전트">모두의 AI 3종<small>에이닷올·이음큐브·톡톡박사</small></td><td data-label="강점">무료, 전화·카톡으로 접근</td><td data-label="약점">자체 컴퓨터 없이 공식 연동만 조회 — 앱에 익숙하면 쓸 이유가 없다는 평</td><td data-label="연동">에이닷올 1532-1000, 톡톡박사(카톡), 이음큐브(TV·다음)</td><td data-label="가격">무료</td><td data-label="거절·완수력 (영상)">영상 실측 없음</td><td data-label="적합도 (의견)"><span class="fy">적합:</span> 무료로 전화·카톡에서 가볍게 시험 / <span class="fn">부적합:</span> 복잡한 업무, PC 작업</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">※ 적합도는 의견(강사 정리)입니다. 「거절·완수력」은 영상 실측이 있는 다섯 종만 값이 있고, 나머지는 「영상 실측 없음」으로 두었습니다. 수치·가격·기능은 영상 기준과 공개 자료(2026-12 확인)입니다.</p>
+
+  <h2>상황별 추천 (의견)</h2>
+  <ul class="rec">
+    <li><b>결과물 제작:</b> 젠스파크(11종 중 문서·PPT 완성본을 받는 용도에 가장 가까움)</li>
+    <li><b>국내 전화·예약:</b> 피클(네이버 예약만 버드로 보완)</li>
+    <li><b>메일·일정:</b> 구글만 쓰면 무료인 제미나이, 여러 업무 앱을 함께 쓰면 듀엣</li>
+    <li><b>비용 없이 시작:</b> 피클(전화)+뮤즈(쇼핑·SNS) 조합</li>
+  </ul>
+
+  <div class="hero">
+    <small>한 줄 결론</small>
+    <strong>만들기는 젠스파크, 전화는 피클, 쇼핑은 뮤즈, 조사는 닷츠, 메일·일정은 듀엣·제미나이, 개발은 그록봇입니다.</strong>
+  </div>
+
+  <div class="warn">
+    <h2>주의 · 출처</h2>
+    <ul>
+      <li>영상 5편 기준 + 공개 자료(2026-12 확인, 가격·지역 제한은 바뀔 수 있음)입니다. 요금·기능·수치는 <b>[강의 직전 확인]</b>.</li>
+      <li>젠스파크 한국어 전화는 국내 번호까지 지원한다는 소개 글이 있으나 공식 도움말에 지원 국가 목록이 없습니다 → 시험 통화로 먼저 확인(echeveau, kaicalls).</li>
+    </ul>
+    <h3>영상 5편</h3>
+    <ol class="srcs">
+      <li>「AI 비서, 이 영상 하나로 정리합니다 (직접 써 본 5개 티어리스트)」 Jay Choi | 인디해커 라이프 · 2026-12-16 — <a href="https://www.youtube.com/watch?v=DUsxef-pVhM" target="_blank" rel="noopener">https://www.youtube.com/watch?v=DUsxef-pVhM</a></li>
+      <li>「AI 에이전트 4종 비교, 피클·뮤즈·닷츠·듀엣 승자는?」 아웃스탠딩TV · 2026-12-21 — <a href="https://www.youtube.com/watch?v=NNozCmWCilE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=NNozCmWCilE</a></li>
+      <li>「모든 Ai 비서앱 티어표」 혼잡스 · 2026-12-16 — <a href="https://www.youtube.com/watch?v=bm4btxFt5Q0" target="_blank" rel="noopener">https://www.youtube.com/watch?v=bm4btxFt5Q0</a></li>
+      <li>「AI 비서 10종 특징 비교 &amp; 유형별 추천」 미래채널 MyF · 2026-12-17 — <a href="https://www.youtube.com/watch?v=i8h1BFNcl1M" target="_blank" rel="noopener">https://www.youtube.com/watch?v=i8h1BFNcl1M</a></li>
+      <li>「피클 부이 키링 뮤즈 클로드 듀엣 닷츠, 국내외 AI 에이전트 비교분석」 윤자동 · 2026-12-10 — <a href="https://www.youtube.com/watch?v=jWYV1W7dRtY" target="_blank" rel="noopener">https://www.youtube.com/watch?v=jWYV1W7dRtY</a></li>
+    </ol>
+  </div>
+
+  <p class="foot">교직원을 위한 AI에이전트 활용 2주차 「나에게 맞는 에이전트, 메일 업무 자동화」 부속 참고자료 · 2026-12</p>
+</main>
+</body>
+</html>
