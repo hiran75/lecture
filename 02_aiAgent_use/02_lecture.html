@@ -247,7 +247,7 @@ ol.tight{margin:0;padding-left:1.3em}ol.tight li+li{margin-top:.22em}
 .refs .url{font-family:Consolas,monospace;font-size:.9em}
 #deck>.slide:nth-child(2) .body>*+*{margin-top:.55em}
 #deck>.slide:nth-child(2) .hero strong{font-size:1.32em}
-#deck>.slide:nth-child(2) .stages ul{font-size:.85em}
+#deck>.slide:nth-child(2) .stages ul{font-size:.85em;line-height:1.3}
 /* nav */
 #bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.5em;padding:.5em 1em;background:rgba(255,255,255,.95);border-top:1px solid var(--line);font-size:14px;z-index:5}
 #bar .sp{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--mut)}
@@ -359,7 +359,7 @@ figure img{max-height:120mm}
         </div>
         <div>
           <header><i>2</i><b>무엇을</b><small>맡길 수 있는 여섯 묶음 · 4~12장</small></header>
-          <ul><li>분류·스팸·아침 브리핑(7장)</li><li>회신 관리(8장)</li><li>일정·할 일 추출(9장)</li><li>첨부 처리(10장) · 발송(11장) · 검색·근거(12장)</li></ul>
+          <ul><li>이메일 분류·스팸 정리·아침 브리핑(7장)</li><li>회신초안(8장)</li><li>일정·할 일 추출(9장)</li><li>첨부 처리(10장) · 발송(11장) · 검색·근거(12장)</li></ul>
         </div>
         <div>
           <header><i>3</i><b>어떻게</b><small>지침 한 장 + 매일 아침 예약 · 6·15장</small></header>
@@ -418,8 +418,8 @@ figure img{max-height:120mm}
     <header><span class="chip">개념</span><h2>메일로 맡길 수 있는 여섯 묶음</h2></header>
     <div class="body">
       <div class="six">
-        <div><b>① 7장</b><span>분류·스팸·<br>아침 브리핑</span></div>
-        <div><b>② 8장</b><span>회신초안, 자동발송</span></div>
+        <div><b>① 7장</b><span>이메일 분류·스팸<br>정리·아침 브리핑</span></div>
+        <div><b>② 8장</b><span>회신초안</span></div>
         <div><b>③ 9장</b><span>일정·할 일<br>추출</span></div>
         <div><b>④ 10장</b><span>첨부 처리</span></div>
         <div><b>⑤ 11장</b><span>발송</span></div>
@@ -560,9 +560,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide reply" data-t="회신 관리 ① — 회신 여부와 마감" data-steps="0">
+<section class="slide reply" data-t="회신초안 ① — 회신 여부와 마감" data-steps="0">
   <div class="in">
-    <header><span class="chip">무엇을</span><h2>회신 관리 ① — 회신 여부와 마감</h2></header>
+    <header><span class="chip">무엇을</span><h2>회신초안 ① — 회신 여부와 마감</h2></header>
     <div class="body">
       <div class="pair">
         <div class="acc"><b>회신 필요</b><p>내게 질문한 메일 / 회신을 요청한 메일 / 일정 조율·참석 여부 / 자료·양식 요청</p></div>
@@ -580,9 +580,9 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s13" data-t="회신 관리 ② — 메일마다 적을 것 · 주요 이메일 재확인" data-steps="0">
+<section class="slide s13" data-t="회신초안 ② — 메일마다 적을 것 · 주요 이메일 재확인" data-steps="0">
   <div class="in">
-    <header><span class="chip">무엇을</span><h2>회신 관리 ② — 메일마다 적을 것 · 주요 이메일 재확인</h2></header>
+    <header><span class="chip">무엇을</span><h2>회신초안 ② — 메일마다 적을 것 · 주요 이메일 재확인</h2></header>
     <div class="body">
       <div class="grid2">
         <div class="box"><b>메일마다 적을 것 6</b>
@@ -786,12 +786,13 @@ figure img{max-height:120mm}
     <div class="body">
       <div class="home-grid">
         <div>
-          <p class="sec">미니 시나리오 15분 <small>13:30~13:45 · 메일 5통 → 회신 필요한 것만 표로 → 1통 답장 초안 → 마감은 캘린더로</small></p>
+          <p class="sec">지침 붙여넣기 5분 <small>13:30~13:35 · 매 21 셋업 1</small></p>
+          <p class="sec">미니 시나리오 10분 <small>13:35~13:45 · 메일 5통 → 회신 필요한 것만 표로 → 1통 답장 초안 → 마감은 캘린더로</small></p>
           <ol class="tight">
             <li><b>가상 메일 5통 넣기</b> · 3분 — 표가 나오면 성공</li>
             <li><b>회신 필요한 것만 표로</b> · 4분 — 회신 필요한 4통만</li>
-            <li><b>가장 급한 1통(학과 행정팀) 답장 초안</b> · 4분 — 보내지 않은 제안</li>
-            <li><b>장학위원회 일정을 캘린더로</b> · 4분 — 먼저 확인을 묻는가</li>
+            <li><b>가장 급한 1통(학과 행정팀) 답장 초안</b> · 3분 — 보내지 않은 제안</li>
+            <li><b>장학위원회 일정을 캘린더로</b> — 강사 화면으로 함께(먼저 확인을 묻는가)</li>
           </ol>
           <p class="note">강사 멘트 — “안 되셔도 괜찮습니다, 막힌 곳 한 줄.”</p>
           <p class="sec" style="margin-top:.4em">안전 테스트 5분 <small>13:45~13:50</small></p>
