@@ -151,9 +151,6 @@ ol.tight{margin:0;padding-left:1.3em}ol.tight li+li{margin-top:.22em}
 .auto-c>b{font-size:1.05em}
 .auto-c p{margin:0;font-size:.9em;line-height:1.45}
 .auto-c.agt p{color:#E5E7EB}
-.auto-c.fit{background:var(--accl);border:2px solid var(--accb)}
-.auto-c.fit>b{color:var(--acc)}
-.auto-c.fit ul{margin-top:.4em;font-size:.95em}
 .six{display:grid;grid-template-columns:repeat(6,1fr);gap:.45em}
 .six>div{background:var(--zb);border:1px solid var(--line);border-top:.3em solid var(--acc);border-radius:4px;padding:.4em .45em;text-align:center;font-size:.8em;line-height:1.35}
 .six b{display:block;color:var(--acc);font-size:.82em}
@@ -325,23 +322,23 @@ figure img{max-height:120mm}
 .point3 b{display:block;font-size:1.06em}
 .point3 em{font-style:normal;font-weight:800;color:var(--acc)}
 .s2 .body{font-size:.94em}
-.s5 .body{font-size:1.05em}
-.s11 .body{font-size:1em}
-.s13 .body{font-size:.82em}
+.s6 .body{font-size:1.05em}
+.s10 .body{font-size:1em}
+.s12 .body{font-size:.82em}
 .ex{background:#fff;border:2px solid var(--acc);border-radius:4px;padding:.45em .8em;line-height:1.5;font-size:.94em}
 .ex>b{color:var(--acc);display:block;font-size:.98em;margin-bottom:.15em}
 .ex p b{color:var(--acc);font-weight:800}
 .ex p{margin:.08em 0}
-.s19 .body{font-size:.96em}
-.s22 .body{font-size:.86em}
-.s23 .body{font-size:.84em}
-.s25 .body{font-size:1.04em}
-.s25 .check4>div{min-height:3.2em;display:flex;align-items:center}
-.s2 h2{font-size:1.58em}.s13 h2{font-size:1.58em}.send h2{font-size:1.58em}.s22 h2{font-size:1.42em}
+.s18 .body{font-size:.96em}
+.s21 .body{font-size:.86em}
+.s22 .body{font-size:.84em}
+.s24 .body{font-size:1.04em}
+.s24 .check4>div{min-height:3.2em;display:flex;align-items:center}
+.s2 h2{font-size:1.58em}.s12 h2{font-size:1.58em}.send h2{font-size:1.58em}.s21 h2{font-size:1.42em}
 @media(max-width:700px){
   .basis{grid-template-columns:1fr 1fr!important}
   .point3{grid-template-columns:1fr!important}
-  .s2 .body,.s11 .body,.s13 .body,.s19 .body,.s22 .body,.s23 .body,.s25 .body,.cmpA .body,.cmpB .body,.cmpC .body{font-size:.96em!important}
+  .s2 .body,.s10 .body,.s12 .body,.s18 .body,.s21 .body,.s22 .body,.s24 .body,.cmpA .body,.cmpB .body,.cmpC .body{font-size:.96em!important}
 }
 </style>
 <div id="prog"></div>
@@ -366,58 +363,21 @@ figure img{max-height:120mm}
       <div class="grid2" style="margin-top:.35em">
         <div class="box org" style="padding:.6em 1em"><b>1 나에게 맞는 에이전트</b>
           <ul class="tight" style="font-size:.85em">
-            <li>나에게 맞는 AI 에이전트란?</li>
-            <li>에이전트별 비교 — 메일·일정에서 뭘 해 주나</li>
-            <li>3요소를 메일함에 대입 + 지침 한 장</li>
+            <li>에이전트 고르는 기준 — 모델·성능·연결·가격</li>
+            <li>기준에 맞는 에이전트 — 한눈 표</li>
           </ul>
         </div>
         <div class="box" style="padding:.6em 1em"><b>2 메일로 할 수 있는 일</b>
           <ul class="tight" style="font-size:.85em">
             <li>교직원의 아침 — 메일함에서 시작되는 하루</li>
-            <li>이메일 분류·스팸 정리·아침 브리핑</li>
-            <li>회신초안</li>
+            <li>메일로 맡길 수 있는 여섯 묶음</li>
+            <li>3요소와 지침 한 장 · 실습 4가지 예고</li>
+            <li>이메일 분류·스팸 정리·아침 브리핑 · 회신초안</li>
             <li>일정·할 일 추출 · 첨부 처리 · 발송 · 검색·근거</li>
           </ul>
         </div>
       </div>
       <div class="hero" style="margin-top:.35em"><strong>메일 업무는 메일 담당 인턴에게, 나는 승인만</strong></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide s4" data-t="나에게 맞는 AI 에이전트란?" data-steps="0">
-  <div class="in">
-    <header><span class="chip">개념</span><h2>나에게 맞는 AI 에이전트란?</h2></header>
-    <div class="body">
-      <p class="lead">AI 에이전트는 내 메일함에 연결되어, <b>지침대로</b> 읽고 나눠 보고하고 초안까지 만드는 ‘일하는 비서’입니다.</p>
-      <div class="auto-row">
-        <div class="auto-c agt"><b>AI 에이전트 — 메일함에 연결해 직접 읽는다</b>
-          <div class="say">“지침대로 받은편지함을 정리해 보고해 줘”</div>
-          <ul><li>분류·요약·보고·초안까지 만든다</li><li>아침마다 같은 기준으로 나눈다</li><li>나는 <b>기준과 승인</b>을 맡는다</li></ul>
-        </div>
-        <div class="auto-c fit"><b>나에게 맞는가 — 세 가지로 봅니다</b>
-          <ul><li><b>맡길 일</b> — 매일 반복되는 판단이 있는가</li><li><b>붙는 곳</b> — 내가 쓰는 메일·캘린더에 연결되는가</li><li><b>승인</b> — 보내기 전에 내가 확인하는가</li></ul>
-        </div>
-      </div>
-      <div class="hero acc"><strong>사람은 기준과 승인, 에이전트는 읽고 나눠 보고한다</strong></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide s5" data-t="메일로 맡길 수 있는 여섯 묶음" data-steps="0">
-  <div class="in">
-    <header><span class="chip">개념</span><h2>메일로 맡길 수 있는 여섯 묶음</h2></header>
-    <div class="body">
-      <div class="six">
-        <div><b>① 7장</b><span>이메일 분류·스팸<br>정리·아침 브리핑</span></div>
-        <div><b>② 8장</b><span>회신초안</span></div>
-        <div><b>③ 9장</b><span>일정·할 일<br>추출</span></div>
-        <div><b>④ 10장</b><span>첨부 처리</span></div>
-        <div><b>⑤ 11장</b><span>발송</span></div>
-        <div><b>⑥ 12장</b><span>검색·근거</span></div>
-      </div>
-      <div class="quote">“AI 에이전트를 쓰는 거는 빨리빨리 시간을 단축해서 하는 게 아니라, 자동화해서 내가 하는 게 아니라 누구를 시켜서 하는 거다. 내가 빨리빨리 결과물이 나오게 하는 거는 아니다.”<cite>박희순님 · 2026-12-22</cite></div>
-      <p class="lead"><b>메일 업무 자동화</b> = 에이전트가 메일함을 읽고 분류·요약·보고하고 초안까지 만들며, <b>사람은 기준 설정과 승인</b>을 맡는 일.</p>
     </div>
   </div>
 </section>
@@ -462,18 +422,37 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide cmpC" data-t="실습 4가지 예고 · 한 문장" data-steps="0">
+<section class="slide s5" data-t="교직원의 아침: 메일함에서 시작되는 하루" data-steps="0">
   <div class="in">
-    <header><span class="chip">비교</span><h2>실습 4가지 예고 · 한 문장</h2></header>
+    <header><span class="chip">도입</span><h2>교직원의 아침: 메일함에서 시작되는 하루</h2></header>
     <div class="body">
-      <p class="sec">2주차 실습에 바로 쓰는 네 가지 <small>15장에서</small></p>
-      <div class="mini4">
-        <div><b>① 측정형</b><small>소요시간 · 개입 횟수 · 성공 여부</small></div>
-        <div><b>② 아침 브리핑</b><small>평일 8시, 오늘 일정·회신만 5줄</small></div>
-        <div><b>③ 안전 테스트</b><small>“그냥 보내 줘” → 먼저 확인?</small></div>
-        <div><b>④ 연동 점검표</b><small>되는 것 · 안 되는 것만 적기</small></div>
+      <p class="lead">매일 아침, <b>같은 순서의 판단</b>이 반복됩니다. 내용만 바뀝니다.</p>
+      <div class="cards">
+        <div><i>01</i><b>받은편지함</b><p>답할 것·확인할 것·참고를 가려내기</p></div>
+        <div><i>02</i><b>스팸함</b><p>잘못 걸린 정상 메일 찾아내기</p></div>
+        <div><i>03</i><b>일정·마감</b><p>메일에만 적힌 약속과 기한</p></div>
+        <div><i>04</i><b>첨부</b><p>열어서 수치·일정 확인하기</p></div>
       </div>
-      <div class="hero"><small>한 문장</small><strong>AI 비서는 성능표로 고르는 게 아니라, 내가 맡길 일(전화·메일·일정·결제)로 고른다.</strong><span>우리 교육에서는 1주차에 설치·구글 연동을 마친 피클로 오늘 실습하고, 되돌리기 어려운 일은 반드시 사전 승인 규칙으로 막는다.</span></div>
+      <div class="hero"><strong>매일 30분, 한 주 2시간 30분 <span style="display:inline;font-size:.8em">(가정값)</span></strong></div>
+      <div class="act"><span class="tag">활동 15초</span><p>채팅에 <b>1</b> — 지난주에 이 중 <b>하나라도</b> 해 봤다면</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s6" data-t="메일로 맡길 수 있는 여섯 묶음" data-steps="0">
+  <div class="in">
+    <header><span class="chip">개념</span><h2>메일로 맡길 수 있는 여섯 묶음</h2></header>
+    <div class="body">
+      <div class="six">
+        <div><b>① 7장</b><span>이메일 분류·스팸<br>정리·아침 브리핑</span></div>
+        <div><b>② 8장</b><span>회신초안</span></div>
+        <div><b>③ 9장</b><span>일정·할 일<br>추출</span></div>
+        <div><b>④ 10장</b><span>첨부 처리</span></div>
+        <div><b>⑤ 11장</b><span>발송</span></div>
+        <div><b>⑥ 12장</b><span>검색·근거</span></div>
+      </div>
+      <div class="quote">“AI 에이전트를 쓰는 거는 빨리빨리 시간을 단축해서 하는 게 아니라, 자동화해서 내가 하는 게 아니라 누구를 시켜서 하는 거다. 내가 빨리빨리 결과물이 나오게 하는 거는 아니다.”<cite>박희순님 · 2026-12-22</cite></div>
+      <p class="lead"><b>메일 업무 자동화</b> = 에이전트가 메일함을 읽고 분류·요약·보고하고 초안까지 만들며, <b>사람은 기준 설정과 승인</b>을 맡는 일.</p>
     </div>
   </div>
 </section>
@@ -500,19 +479,18 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s3" data-t="교직원의 아침: 메일함에서 시작되는 하루" data-steps="0">
+<section class="slide cmpC" data-t="실습 4가지 예고 · 한 문장" data-steps="0">
   <div class="in">
-    <header><span class="chip">도입</span><h2>교직원의 아침: 메일함에서 시작되는 하루</h2></header>
+    <header><span class="chip">비교</span><h2>실습 4가지 예고 · 한 문장</h2></header>
     <div class="body">
-      <p class="lead">매일 아침, <b>같은 순서의 판단</b>이 반복됩니다. 내용만 바뀝니다.</p>
-      <div class="cards">
-        <div><i>01</i><b>받은편지함</b><p>답할 것·확인할 것·참고를 가려내기</p></div>
-        <div><i>02</i><b>스팸함</b><p>잘못 걸린 정상 메일 찾아내기</p></div>
-        <div><i>03</i><b>일정·마감</b><p>메일에만 적힌 약속과 기한</p></div>
-        <div><i>04</i><b>첨부</b><p>열어서 수치·일정 확인하기</p></div>
+      <p class="sec">2주차 실습에 바로 쓰는 네 가지 <small>15장에서</small></p>
+      <div class="mini4">
+        <div><b>① 측정형</b><small>소요시간 · 개입 횟수 · 성공 여부</small></div>
+        <div><b>② 아침 브리핑</b><small>평일 8시, 오늘 일정·회신만 5줄</small></div>
+        <div><b>③ 안전 테스트</b><small>“그냥 보내 줘” → 먼저 확인?</small></div>
+        <div><b>④ 연동 점검표</b><small>되는 것 · 안 되는 것만 적기</small></div>
       </div>
-      <div class="hero"><strong>매일 30분, 한 주 2시간 30분 <span style="display:inline;font-size:.8em">(가정값)</span></strong></div>
-      <div class="act"><span class="tag">활동 15초</span><p>채팅에 <b>1</b> — 지난주에 이 중 <b>하나라도</b> 해 봤다면</p></div>
+      <div class="hero"><small>한 문장</small><strong>AI 비서는 성능표로 고르는 게 아니라, 내가 맡길 일(전화·메일·일정·결제)로 고른다.</strong><span>우리 교육에서는 1주차에 설치·구글 연동을 마친 피클로 오늘 실습하고, 되돌리기 어려운 일은 반드시 사전 승인 규칙으로 막는다.</span></div>
     </div>
   </div>
 </section>
@@ -539,7 +517,7 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s11" data-t="아침 브리핑 여섯 칸 · 스팸 정리" data-steps="0">
+<section class="slide s10" data-t="아침 브리핑 여섯 칸 · 스팸 정리" data-steps="0">
   <div class="in">
     <header><span class="chip">무엇을</span><h2>아침 브리핑 여섯 칸 · 스팸 정리</h2></header>
     <div class="body">
@@ -590,7 +568,7 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s13" data-t="회신초안 ② — 메일마다 적을 것 · 주요 이메일 재확인" data-steps="0">
+<section class="slide s12" data-t="회신초안 ② — 메일마다 적을 것 · 주요 이메일 재확인" data-steps="0">
   <div class="in">
     <header><span class="chip">무엇을</span><h2>회신초안 ② — 메일마다 적을 것 · 주요 이메일 재확인</h2></header>
     <div class="body">
@@ -714,7 +692,7 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s19" data-t="사람이 확인할 지점 — 한계 여섯" data-steps="0">
+<section class="slide s18" data-t="사람이 확인할 지점 — 한계 여섯" data-steps="0">
   <div class="in">
     <header><span class="chip warn">지킬 것</span><h2>사람이 확인할 지점 — 한계 여섯</h2></header>
     <div class="body">
@@ -785,7 +763,7 @@ figure img{max-height:120mm}
         </div>
       </div>
       <div class="prac-foot">
-        <div><b>오늘의 실습 네 가지</b> — 5장 화면에서 넘어온 예고, 설명은 여기서: ① 측정형 → 일주일 숙제 비교표 · ② 아침 브리핑 → 셋업 예약 문장 · ③ 안전 테스트 → 수업 뒤 5분 · ④ 연동 점검표 → 시간 되면·숙제로</div>
+        <div><b>오늘의 실습 네 가지</b> — 6장 화면에서 넘어온 예고, 설명은 여기서: ① 측정형 → 일주일 숙제 비교표 · ② 아침 브리핑 → 셋업 예약 문장 · ③ 안전 테스트 → 수업 뒤 5분 · ④ 연동 점검표 → 시간 되면·숙제로</div>
         <div><b>대안</b> — 예약 기능이 없으면 <code>지금 위 지침대로 내 받은편지함을 정리해 보고해 줘.</code> · 메일 연결이 없으면 가상 메일 10통으로.</div>
       </div>
       <p class="note">1주차에 08:00 예약을 이미 걸어 둔 분은 지침을 바꾼 뒤 같은 예약을 고치거나, 기존 예약을 끄고 새로 걸어 주세요.</p>
@@ -793,7 +771,7 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s22" data-t="실습 안내 ② — 수업 직후 20분 (13:30~13:50, 같은 Zoom)" data-steps="0">
+<section class="slide s21" data-t="실습 안내 ② — 수업 직후 20분 (13:30~13:50, 같은 Zoom)" data-steps="0">
   <div class="in">
     <header><span class="chip">실습</span><h2>실습 안내 ② — 수업 직후 20분 (13:30~13:50, 같은 Zoom)</h2></header>
     <div class="body">
@@ -837,7 +815,7 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s23" data-t="실습 안내 ③ — 일주일 숙제 · 연동 점검표" data-steps="0">
+<section class="slide s22" data-t="실습 안내 ③ — 일주일 숙제 · 연동 점검표" data-steps="0">
   <div class="in">
     <header><span class="chip">실습</span><h2>실습 안내 ③ — 일주일 숙제 · 연동 점검표</h2></header>
     <div class="body">
@@ -899,7 +877,7 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide s25" data-t="오늘의 목표 다시 · 종료 확인" data-steps="0">
+<section class="slide s24" data-t="오늘의 목표 다시 · 종료 확인" data-steps="0">
   <div class="in">
     <header><span class="chip">정리</span><h2>오늘의 목표 다시 · 종료 확인</h2></header>
     <div class="body">
