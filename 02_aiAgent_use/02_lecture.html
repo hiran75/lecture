@@ -274,9 +274,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ov .g button{text-align:left;min-height:44px}.ov small{color:var(--mut);margin-right:.5em}
 .ov .x{position:fixed;top:1em;right:1.5em}
 .s3 .body{font-size:.86em}
-.s3 table.g5 td:first-child,.s3 table.g5 th:first-child{text-align:center;white-space:nowrap;width:5%}
-.s3 table.g5 th:nth-child(2),.s3 table.g5 td:nth-child(2){width:30%}
-.s3 table.g5 th:nth-child(3),.s3 table.g5 td:nth-child(3){width:65%}
+.s3 table.g5 td:first-child,.s3 table.g5 th:first-child{text-align:center;white-space:nowrap;width:9%}
+.s3 table.g5 td:first-child .num{font-weight:400}
+.s3 table.g5 th:nth-child(2),.s3 table.g5 td:nth-child(2){width:29%}
+.s3 table.g5 th:nth-child(3),.s3 table.g5 td:nth-child(3){width:62%}
 .crit{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}
 .s5 .crit{grid-template-columns:repeat(2,1fr)}
 .crit>div{background:var(--zb);border:1px solid var(--line);border-top:.3em solid var(--acc);border-radius:4px;padding:.7em .9em;line-height:1.45}
@@ -421,13 +422,13 @@ figure img{max-height:120mm}
     <div class="body">
       <p class="lead">가장 좋은 AI 에이전트가 아니라, <b>내 일을 할 수 있고 나를 이미 아는</b> 에이전트를 고르세요.</p>
       <table class="compact g5">
-        <thead><tr><th>순서</th><th>질문</th><th>하는 방법</th></tr></thead>
+        <thead><tr><th>기준</th><th>질문</th><th>하는 방법</th></tr></thead>
         <tbody>
-          <tr><td>①</td><td>“내가 반복하는 업무는 무엇인가?”</td><td>최근 1주일을 세어 반복된 일 유형(메일·일정·전화·예약·결제·자료조사·문서작성·영상·번역) 중 3가지를 골라 한 줄씩 적는다</td></tr>
-          <tr><td>②</td><td>“그 업무를 이 에이전트가 해줄 수 있는가?”</td><td>메일·캘린더·메신저·결제를 3칸(연결됨 / 안 됨 / 확인 불가)에 체크</td></tr>
-          <tr><td>③</td><td>“내가 쓰고 있는 에이전트는 무엇인가?”</td><td>대화 기록, 지침, 올려둔 자료가 어디에 쌓여 있는가 · 이미 내 업무와 말투를 아는 도구라면 새로 가르칠 일이 적다</td></tr>
-          <tr><td>④</td><td>“하루 종일 써도 감당되나?”</td><td>구독료 + 토큰 사용량을 함께 본다. 무료 한도(하루·매주)도 확인</td></tr>
-          <tr><td>⑤</td><td>“끝까지 해 주나, 어떻게 거절하나?”</td><td>같은 미션을 같은 문장으로 1회 시켜 소요시간·개입 횟수·성공 여부 3칸에 적고, 거절·확인 요청 횟수도 센다</td></tr>
+          <tr><td><span class="num">①</span> <b>업무</b></td><td>“내가 반복하는 업무는 무엇인가?”</td><td>최근 1주일을 세어 반복된 일 유형(메일·일정·전화·예약·결제·자료조사·문서작성·영상·번역) 중 3가지를 골라 한 줄씩 적는다</td></tr>
+          <tr><td><span class="num">②</span> <b>기능</b></td><td>“그 업무를 이 에이전트가 해줄 수 있는가?”</td><td>메일·캘린더·메신저·결제를 3칸(연결됨 / 안 됨 / 확인 불가)에 체크</td></tr>
+          <tr><td><span class="num">③</span> <b>지식</b></td><td>“내가 쓰고 있는 에이전트는 무엇인가?”</td><td>대화 기록, 지침, 올려둔 자료가 어디에 쌓여 있는가 · 이미 내 업무와 말투를 아는 도구라면 새로 가르칠 일이 적다</td></tr>
+          <tr><td><span class="num">④</span> <b>가격</b></td><td>“하루 종일 써도 감당되나?”</td><td>구독료 + 토큰 사용량을 함께 본다. 무료 한도(하루·매주)도 확인</td></tr>
+          <tr><td><span class="num">⑤</span> <b>성능</b></td><td>“끝까지 해 주나, 어떻게 거절하나?”</td><td>같은 미션을 같은 문장으로 1회 시켜 소요시간·개입 횟수·성공 여부 3칸에 적고, 거절·확인 요청 횟수도 센다</td></tr>
         </tbody>
       </table>
     </div>
