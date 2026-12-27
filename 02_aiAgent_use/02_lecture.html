@@ -302,6 +302,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @page{size:A4 landscape;margin:0}
 @media print{
 html,body{height:auto;overflow:visible;font-size:16pt}
+.body{zoom:1!important}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #deck{display:block;height:auto;overflow:visible}
 .slide{height:210mm;overflow:hidden;padding:6mm 6mm;break-after:page;page-break-after:always}
@@ -450,7 +451,7 @@ figure img{max-height:120mm}
 
 <section class="slide s6" data-t="교직원의 아침: 메일함에서 시작되는 하루" data-steps="0">
   <div class="in">
-    <header><span class="chip">도입</span><h2>교직원의 아침: 메일함에서 시작되는 하루</h2></header>
+    <header><span class="chip">무엇을</span><h2>교직원의 아침: 메일함에서 시작되는 하루</h2></header>
     <div class="body">
       <p class="lead">매일 아침, <b>같은 순서의 판단</b>이 반복됩니다. 내용만 바뀝니다.</p>
       <div class="cards">
@@ -507,7 +508,7 @@ figure img{max-height:120mm}
 
 <section class="slide cmpC" data-t="실습 4가지 예고 · 한 문장" data-steps="0">
   <div class="in">
-    <header><span class="chip">비교</span><h2>실습 4가지 예고 · 한 문장</h2></header>
+    <header><span class="chip">개념</span><h2>실습 4가지 예고 · 한 문장</h2></header>
     <div class="body">
       <p class="sec">2주차 실습에 바로 쓰는 네 가지 <small>15장에서</small></p>
       <div class="mini4">
@@ -985,7 +986,22 @@ document.getElementById('ovb').onclick=()=>document.getElementById('ov').classLi
 document.getElementById('ovx').onclick=()=>document.getElementById('ov').classList.remove('on');
 const m=/^#s(\d+)$/.exec(location.hash);const st=m?(+m[1]-1):0;
 requestAnimationFrame(()=>{go(st,false);upd(Math.max(0,Math.min(N-1,st)))});
-addEventListener('resize',()=>go(cur,false));
+const fitBody=()=>{
+ if(innerWidth<=700)return;
+ const bds=[...document.querySelectorAll('.slide .body')];
+ const setZ=z=>bds.forEach(b=>{b.style.zoom=z>=0.999?'':z});
+ for(let z=1;z>=0.7;z-=0.01){
+  setZ(z); let over=0;
+  sl.forEach(s=>{const ins=s.querySelector('.in'); over=Math.max(over,s.scrollHeight-s.clientHeight,ins?ins.scrollHeight-ins.clientHeight:0)});
+  if(over<=1)break;
+ }
+};
+fitBody();
+addEventListener('load',fitBody);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBody);
+addEventListener('resize',()=>{go(cur,false);fitBody()});
+addEventListener('beforeprint',()=>document.querySelectorAll('.slide .body').forEach(b=>{b.style.zoom=''}));
+addEventListener('afterprint',fitBody);
 }
 </script>
 </body>
