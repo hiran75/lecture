@@ -397,7 +397,7 @@ Streamlit은 Enter를 칠 때마다 파일을 처음부터 다시 실행해요. 
 <pre style="font-size:16px;line-height:1.6"><span class="nm">role</span> = <span class="nm">st</span>.<span class="nm">sidebar</span>.<span class="fn">text_area</span>(<span class="st">"챗봇 역할"</span>, <span class="st">"친절한 여행 도우미"</span>)
 
 <span class="nm">system</span> = {<span class="st">"role"</span>: <span class="st">"system"</span>, <span class="st">"content"</span>: <span class="nm">role</span>}
-<span class="hl"><span class="nm">answer</span> = <span class="fn">ask_ai</span>([<span class="nm">system</span>] + <span class="nm">messages</span>)</span></pre></div>
+<span class="hl"><span class="nm">answer</span> = <span class="fn">ask_ai</span>([<span class="nm">system</span>] + <span class="nm">st</span>.<span class="nm">session_state</span>.<span class="nm">messages</span>)</span></pre></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
     <div class="card" style="padding:18px 24px;font-size:16px;line-height:1.6"><b class="t">시스템 프롬프트</b><br><span class="g">질문보다 먼저, AI에게 주는 지시 — "너는 이런 챗봇이야"</span></div>
     <div class="card" style="padding:18px 24px;font-size:16px;line-height:1.6;background:var(--card-hi)"><b class="t">맨 앞에 끼우기</b><br><span class="g">AI는 역할부터 읽고, 그다음 대화를 읽습니다</span></div>
