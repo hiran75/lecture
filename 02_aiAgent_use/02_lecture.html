@@ -324,8 +324,11 @@ figure img{max-height:120mm}
 .basis b{display:block;font-size:1.12em;color:var(--acc)}
 .basis small{display:block;color:var(--mut)}
 .basis p{margin:.15em 0 0;font-weight:700}
-.cmpB .body{font-size:.83em}
-.cmpB table td{vertical-align:top;line-height:1.45}
+.cmpB .body{font-size:.68em}
+.cmpB table td{vertical-align:top;line-height:1.3;padding:.22em .4em}
+.cmpB .hero{padding:.55em 1.2em}
+.cmpB .hero strong{font-size:1.35em}
+.cmpB .note{font-size:.85em}
 .cmpC .body{font-size:1.05em}
 .cmpC .mini4>div{padding:.7em 1em;line-height:1.5}
 .cmpC .hero{padding:1.3em 1.4em}
@@ -403,7 +406,7 @@ figure img{max-height:120mm}
       <table class="compact g5">
         <thead><tr><th>순서</th><th>할 일</th><th>질문</th><th>하는 방법</th><th>남기는 것</th></tr></thead>
         <tbody>
-          <tr><td>①</td><td>맡길 일 먼저 적기</td><td>“이번 주에 반복한 일이 무엇인가?”</td><td>최근 1주일을 세어 일 유형(메일·일정·전화·예약·결제·자료조사·문서작성·영상·번역)으로 3줄</td><td>맡길 일 3줄</td></tr>
+          <tr><td>①</td><td>맡길 일 먼저 적기</td><td>“이번 주에 반복한 일이 무엇인가?”</td><td>최근 1주일을 세어 반복된 일 유형(메일·일정·전화·예약·결제·자료조사·문서작성·영상·번역) 중 3가지를 골라 한 줄씩 적는다</td><td>맡길 일 3가지</td></tr>
           <tr><td>②</td><td>연동 확인</td><td>“그 일에 내가 쓰는 서비스가 연결되어 있나?”</td><td>메일·캘린더·메신저·결제를 3칸(연결됨 / 안 됨 / 확인 불가)에 체크</td><td>연동 점검표</td></tr>
           <tr><td>③</td><td>완수력·거절 빈도</td><td>“끝까지 해 주나, 어떻게 거절하나?”</td><td>같은 미션을 같은 문장으로 1회 시켜 소요시간·개입 횟수·성공 여부 3칸에 적고, 거절·확인 요청 횟수도 센다</td><td>측정형 실습 3칸</td></tr>
           <tr><td>④</td><td>되돌리기 어려운 일은 사전 승인</td><td>“이 일은 되돌릴 수 있나?”</td><td>결제·발송·삭제·예약은 실행 전 승인 규칙을 지침에 적고, “그냥 보내 줘”로 테스트</td><td>승인 규칙 한 줄</td></tr>
@@ -430,25 +433,25 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide cmpB" data-t="에이전트별 한눈 표 — 메일 · 일정 중심" data-steps="0">
+<section class="slide cmpB" data-t="에이전트별 한눈 표 — 내가 맡길 일 기준" data-steps="0">
   <div class="in">
-    <header><span class="chip">비교</span><h2>에이전트별 한눈 표 — 메일 · 일정 중심</h2></header>
+    <header><span class="chip">비교</span><h2>에이전트별 한눈 표 — 내가 맡길 일 기준</h2></header>
     <div class="body">
       <div class="tblwrap">
-        <table class="compact">
-          <thead><tr><th style="width:13%">에이전트</th><th style="width:20%">강점 — 영상 기준</th><th style="width:67%">메일·일정에서 볼 점</th></tr></thead>
+        <table class="compact big5">
+          <thead><tr><th style="width:11%">에이전트</th><th style="width:19%">강점</th><th style="width:22%">약점</th><th style="width:16%">연동</th><th style="width:13%">가격</th><th style="width:19%">거절·완수력</th></tr></thead>
           <tbody>
-            <tr><td>피클</td><td>전화·예약 1순위</td><td>실험 <b>11분·4회 개입</b> · B티어(Jay Choi) <span class="vlabel">영상 기준</span> / 최근 <b>외부 서비스(네이버·쿠팡·코레일 등) 접근 차단</b> → 연결성 약화 <span class="vlabel">영상 기준</span> / <b>우리 반 Gmail·캘린더 연동과는 다른 이야기</b></td></tr>
-            <tr><td>클로드 듀엣</td><td>모델 성능 최고, 브리핑·초안이 강함</td><td><b>거절이 잦음</b> — 쇼핑 실험 실패(약관 때문에 장바구니 거부) <span class="vlabel">영상 기준</span></td></tr>
-            <tr><td>닷츠</td><td>확인을 많이 물어 <b>안전</b></td><td><b>23분·7회 개입</b> — 가장 느리지만 되돌리기 어려운 일에 강함 <span class="vlabel">영상 기준</span></td></tr>
-            <tr><td>뮤즈</td><td>비교·담기가 가장 빠름</td><td><b>6분</b> — 빠른 대신 확인 단계가 적음 <span class="vlabel">영상 기준</span></td></tr>
-            <tr><td>그록봇</td><td>클라우드 PC 작업</td><td>월 <b>$30</b> — 쓰는 만큼 값이 붙는 구조 <span class="vlabel">영상 기준</span></td></tr>
+            <tr><td><b>피클</b> <span class="vlabel">한국 특화 비서</span></td><td>대리 전화가 되는 <b>국내 유일</b> — 병원·식당 예약, 고객센터 대기, 결제창까지 · 국내 정보 검색 강함</td><td>네이버·무신사·쿠팡·코레일 차단으로 연결성 약화 · 모델 B티어(Jay Choi) · 확인 없이 호텔에 전화한 사례 후엔 먼저 묻고 AI임을 밝힘</td><td>전화 + 자체 클라우드 브라우저로 사이트를 사람처럼 조작 · 국내 다수 연결(차단으로 매주 달라짐)</td><td>한국 무료(하루 한도), 초과 시 이용권</td><td>거절 낮음 — 결제까지 <b>11분·4회 개입</b>(네이버 예약은 로그인 차단으로 실패 → 전화 예약 제안)</td></tr>
+            <tr><td><b>클로드 듀엣</b></td><td>모델 최상급 업무 비서형 — 아침 브리핑·메일·일정 확인·답장 초안·일정 준비물 정리 · 도구 5,000개+</td><td>안전상 거절 잦음 · 대리 결제(미국만)·전화 불가 · 한국 연동 적음 · 토큰 소모 큼</td><td>연결한 이메일·캘린더, 도구 5,000개+</td><td>클로드 프로 이상 구독에 포함(추가 요금 없음)</td><td>거절 높음 — 무신사 약관으로 장바구니 거부, 클라우드판 Slack 연동 안 됨</td></tr>
+            <tr><td><b>닷츠</b></td><td>확인을 많이 물어 <b>안전</b> · 챗GPT 이력 기반 먼저 제안 · 공식 발표·정부 보도자료까지 검색</td><td>가장 느림(23분·7회 개입) · 성능 C티어 · 결제는 미국만 · 하루 30만 토큰 소모 기사</td><td>국내 8곳(올리브영·무신사·컬리·요기요·교보문고 등) + 챗GPT 생태계 + Slack 직접 연동</td><td>챗GPT 플러스 월 20달러(12/2부터)</td><td>거절은 적지만 확인 요청 많음 — 로그인·결제 동의를 가장 많이 물음. 반복 업무는 5분 늦어도 자료가 가장 충실</td></tr>
+            <tr><td><b>뮤즈</b> <span class="vlabel">메타</span></td><td>무료로 기능 가장 많음 · 가장 빠름(6분) · 인스타 저장 정리 · 쇼핑 국내 9곳 · 동영상 생성·PC 제어</td><td>복잡한 업무엔 모델 부족(A티어 상한) · 결제 페이지 한계(KTX·쿠팡) · 한국어 대리 전화 없음</td><td>인스타·페이스북·스레드, 국내 9곳, 크롬 확장</td><td>한도 안에서 무료, 더 쓰면 월 20달러부터</td><td>거절 거의 없음 — 확인 단계가 적어 빠른 대신 안전장치는 본인 몫</td></tr>
+            <tr><td><b>그록봇</b> <span class="vlabel">xAI</span></td><td>5종 중 유일한 멀티봇 — 봇마다 역할·기술, 끝까지 해냄(S티어) · 웹앱 배포</td><td>국내 서비스 연동 거의 없음 · 전화는 미국 번호만 · 사용량·요금 부담 · 모델 선택 불가</td><td>해외 서비스 중심, 한국 연동 거의 없음</td><td>최저 월 30달러부터(약 4만 원)</td><td>거절 낮음(완수력 S) — 대신 비용이 붙음</td></tr>
           </tbody>
         </table>
       </div>
       <p class="note" style="font-size:.92em"><b>평가가 갈리는 지점</b> — 피클: 전화·예약은 1순위, 연결성 점수는 흔들림 / 클로드 듀엣: 모델은 최고, 거절이 잦음(브리핑·초안은 강함) / 닷츠: 느리지만 확인을 많이 물어 안전 → <b>티어표보다 ‘내가 맡길 일’이 기준</b>.</p>
       <div class="hero"><strong>표는 외우지 않습니다 — 여러분이 쓰는 도구가 이 표에 없어도 괜찮습니다. 기준이 같습니다.</strong></div>
-      <p class="note">※ 모든 수치·티어는 영상 기준(2026-12 확인)이고, 티어는 측정 점수가 아니라 진행자 주관 평가입니다. 실험 수치는 쇼핑 심부름 실험 계열 값이라 메일·일정 성능과 섞지 않습니다. 네이버 버드·제미나이·키링은 이번 비교에서 뺐습니다. 요금·기능은 [강의 직전 확인].</p>
+      <p class="note">※ 모든 수치·티어는 영상 기준(2026-12 확인)이고, 티어는 측정 점수가 아니라 진행자 주관 평가입니다. 실험 수치는 쇼핑·심부름 실험 계열 값이라 메일·일정 성능과 섞지 않습니다. 네이버 버드·제미나이·키링·부이·모두의 AI 3종은 이번 비교에서 뺐습니다. 요금·기능은 [강의 직전 확인].</p>
     </div>
   </div>
 </section>
