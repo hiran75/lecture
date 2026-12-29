@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 서비스 기획 — 샘플 온라인 강의</title>
+<meta name="description" content="AI 서비스 기획 샘플 온라인 강의 홈. 과정 소개와 1강 교안으로 이동한다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1F2933;--mut:#6B7280;--dark:#1F2933;--acc:#0F766E;--accl:#EEF7F6;--accb:#9FCFCA;--line:#E5E7EB;--gray:#F3F4F6;--peach:#9ED9D3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--gray);color:var(--ink);font:clamp(15px,1.25vw,19px)/1.55 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:inherit}
+.top{background:var(--dark);border-bottom:.28em solid var(--acc)}
+.top-in,.wrap{max-width:min(1280px,94vw);margin:0 auto;padding:0 3.2vw}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:1em;min-height:64px}
+.brand{display:flex;align-items:center;gap:.7em;text-decoration:none;font-weight:800}
+.brand img{height:2em;width:auto}
+.nav{display:flex;gap:.4em;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:700;font-size:.92em;padding:.4em .85em;border-radius:999px;color:#D1D5DB}
+.nav a:hover,.nav a:focus-visible,.nav a.on{background:rgba(15,118,110,.28);color:var(--peach);outline:none}
+.hero{background:var(--dark);color:#fff;padding:5vh 0 6vh}
+.hero .kicker{margin:0 0 .7em;opacity:.82;font-weight:600}
+.hero h1{margin:0;font-size:clamp(1.9em,4vw,3em);line-height:1.22;letter-spacing:-.02em}
+.hero h1 .hl{color:var(--peach);font-weight:800}
+.hero .tag{margin:.7em 0 0;color:var(--peach);font-size:1.2em;font-weight:700}
+.hero .meta{margin:1.3em 0 0;opacity:.78}
+.cta{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.6em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.55em 1.2em;border-radius:8px;text-decoration:none;font-weight:800}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sec{border:2px solid var(--peach);color:var(--peach)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{padding:4.5vh 0 6vh}
+.sec{margin-top:2.4em}
+.sec:first-child{margin-top:0}
+.sec h2{margin:0 0 .8em;font-size:1.35em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em}
+.card{background:#fff;border:1px solid #B7D8D4;border-top:.5em solid var(--acc);border-radius:12px;padding:1.45em 1.5em 1.55em;box-shadow:0 10px 24px rgba(15,118,110,.14)}
+.card i{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;margin-bottom:.55em;border-radius:999px;background:var(--acc);color:#fff;font-style:normal;font-weight:800;font-size:.92em}
+.card b{display:block;margin-bottom:.4em;font-size:1.22em;color:var(--dark)}
+.card p{margin:0;color:#374151;font-size:1.02em;line-height:1.6}
+.wk{display:flex;align-items:center;gap:1.4em;background:#fff;border:1px solid #D1D5DB;border-left:.4em solid var(--acc);border-radius:6px;padding:1.1em 1.5em;color:inherit;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.wk:hover{border-color:var(--acc)}
+.no{flex:0 0 auto;text-align:center;background:var(--dark);color:#fff;border-radius:4px;padding:.4em .8em;font-weight:800;min-width:4.6em}
+.no small{display:block;font-weight:500;font-size:.7em;opacity:.75}
+.tx b{display:block;font-size:1.2em}
+.tx span{color:var(--mut)}
+.dur{display:inline-block;vertical-align:middle;font-style:normal;font-size:.65em;font-weight:700;color:var(--acc);background:var(--accl);border:1px solid var(--acc);border-radius:999px;padding:.05em .7em;margin-left:.4em}
+.go{margin-left:auto;color:var(--acc);font-weight:700;white-space:nowrap}
+.tip-wrap{margin-top:2.2em;text-align:center}
+.tip{display:inline-block;line-height:1.9;background:#FFF8DB;border:2px solid #F2C94C;border-radius:8px;padding:.8em 1.6em;font-size:1.05em;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tip b{background:var(--dark);color:#fff;font-size:.8em;padding:.2em .7em;border-radius:3px;margin-right:.5em}
+.tip em{font-style:normal;font-weight:800;color:var(--acc)}
+kbd{display:inline-block;min-width:1.9em;text-align:center;font-family:inherit;font-weight:800;line-height:1.2;background:#fff;color:var(--ink);border:1px solid #9CA3AF;border-bottom-width:3px;border-radius:5px;padding:.15em .45em}
+footer{padding:0 0 5vh;color:var(--mut);text-align:center}
+@media (max-width:800px){
+.cards{grid-template-columns:1fr}
+.wk{flex-wrap:wrap}
+.go{margin-left:0;width:100%}
+.top-in{align-items:flex-start;flex-direction:column;padding-top:.8em;padding-bottom:.8em}
+}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="top-in">
+<a class="brand" href="../index.html"><img src="./img/logo/sjcu_footer-logo.png" alt="세종사이버대학교"></a>
+<nav class="nav" aria-label="과정 메뉴">
+<a class="on" href="index.html">과정 홈</a>
+<a href="01_lecture.html">1강 교안</a>
+</nav>
+</div>
+</div>
+<header class="hero">
+<div class="wrap">
+<p class="kicker">샘플 온라인 강의 · AI 서비스 기획</p>
+<h1>아이디어를 <span class="hl">한 장 기획서</span>로</h1>
+<p class="tag">만들기 전에, 누구의 어떤 문제를 풀지 먼저 정합니다</p>
+<p class="meta">세종사이버대학교 박희순 · 샘플 교안</p>
+<div class="cta">
+<a class="btn pri" href="01_lecture.html">1강 교안 보기 ▶</a>
+<a class="btn sec" href="../index.html">전체 강의 목록</a>
+</div>
+</div>
+</header>
+<main>
+<div class="wrap">
+<section class="sec">
+<h2>이 샘플 강의에서 하는 일</h2>
+<div class="cards">
+<div class="card"><i>1</i><b>문제를 한 줄로 적기</b><p>기능 목록보다 먼저, 사용자가 지금 겪는 불편을 한 문장으로 고정합니다.</p></div>
+<div class="card"><i>2</i><b>범위와 근거 정하기</b><p>이번에 만들 일과 미룰 일을 나누고, AI 답이 기대는 자료를 밝힙니다.</p></div>
+<div class="card"><i>3</i><b>한 장 기획서 쓰기</b><p>가상 사례로 문제·사용자·기능·확인 지점을 한 장에 모읍니다.</p></div>
+</div>
+</section>
+<section class="sec" id="weeks">
+<h2>강의 목록</h2>
+<a class="wk" href="01_lecture.html">
+<div class="no"><small>SAMPLE</small>1강</div>
+<div class="tx"><b>AI 서비스 기획 첫걸음 <i class="dur">30분</i></b><span>문제 정의 · 사용자 · 기능 범위 · 데이터 · 화면 흐름 · 한 장 기획서</span></div>
+<span class="go">교안 보기 ▶</span>
+</a>
+<div class="tip-wrap"><div class="tip"><b>키보드 사용법</b>교안 화면에서 <kbd>H</kbd> 키를 누르면 <em>과정 홈으로</em>, <kbd>Home</kbd> 키는 <em>첫 장으로</em>, <kbd>←</kbd> <kbd>→</kbd> 키로 <em>장을 넘깁니다</em>.</div></div>
+</section>
+</div>
+</main>
+<footer>세종사이버대학교 박희순 · AI 서비스 기획 샘플 온라인 강의</footer>
+</body>
+</html>

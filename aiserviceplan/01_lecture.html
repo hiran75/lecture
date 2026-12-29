@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1강 AI 서비스 기획 — 아이디어를 한 장 기획서로</title>
+<meta name="description" content="AI 서비스 기획 샘플 온라인 강의 1강 교안. 화살표 키나 버튼으로 장을 넘기고, 문제 정의부터 한 장 기획서까지 살펴본다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--ink:#1F2933;--mut:#6B7280;--dark:#1F2933;--acc:#0F766E;--accl:#EEF7F6;--accb:#9FCFCA;--gray:#F3F4F6;--zb:#F9FAFB;--line:#E5E7EB;--red:#C62828;--redl:#FDEDED;--redb:#E8A5A5;--peach:#9ED9D3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+body{color:var(--ink);font:clamp(16px,min(1.9vw,3.4vh),34px)/1.5 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;display:flex;align-items:flex-start;padding:2vh 2vw calc(56px + 1.5vh);background:var(--gray)}
+.in{position:relative;width:100%;max-width:1800px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;padding:3vh 3vw;background:#fff;border:1px solid #D1D5DB;border-top:.4em solid var(--acc);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.slide-meta{position:absolute;top:1.5vh;right:3vw;z-index:2;text-align:right;line-height:1.35;pointer-events:none}
+.slide-meta b{display:block;color:var(--acc);font-size:.62em;font-weight:800}
+.slide-meta span{display:block;color:var(--mut);font-size:.58em;font-weight:700}
+.in>header{padding-right:min(16em,28%);display:flex;align-items:center;flex-wrap:wrap;gap:.6em;padding-bottom:.45em;border-bottom:2px solid var(--line);margin-bottom:.55em}
+.cover .slide-meta{top:3.2vh}
+.cover .slide-meta b{color:var(--peach)}
+.cover .slide-meta span{color:#D1D5DB}
+.in>header .chip{margin-bottom:0}
+.in>.pttl{margin:0 0 .5em;font-size:1.46em;line-height:1.22;font-weight:800;color:var(--ink)}
+.chip{display:inline-block;background:var(--dark);color:#fff;font-size:.62em;font-weight:700;padding:.15em .7em;border-radius:3px;margin-bottom:.4em}
+.chip.acc{background:var(--acc)}
+h2{margin:0;font-size:1.75em;line-height:1.25;color:var(--ink)}
+.body>*+*{margin-top:.9em}
+.body p{margin:0}
+.cover{background:#111827;color:#fff}
+.cover .in{justify-content:center;background:var(--dark);border-color:#4B5563;border-top-color:var(--acc);position:relative}
+.cover .kick{opacity:.75;margin:0}
+.cover h1{font-size:2.7em;line-height:1.2;margin:.4em 0 .6em}
+.cover .tag{font-size:1.3em;color:var(--peach);margin:0 0 2.2em}
+.cover .cv-quote{font-size:1.05em;opacity:.92;border-left:.25em solid var(--acc);padding-left:.8em;margin:0 0 2em}
+.cover .org{margin:0;padding-top:1em;border-top:1px solid #4B5563;opacity:.8}
+.cover .cv-logo{position:absolute;top:3.5vh;left:3vw;height:2.4em;width:auto;max-width:none!important;opacity:.95}
+table{width:100%;border-collapse:collapse;font-size:.85em}
+th{background:var(--dark);color:#fff;text-align:left;padding:.55em .8em}
+td{padding:.55em .8em;border:1px solid var(--line);vertical-align:middle}
+tbody tr:nth-child(even) td{background:var(--zb)}
+td:first-child{font-weight:700;background:var(--gray)!important}
+table.compact{font-size:.92em}
+table.compact th,table.compact td{padding:.38em .6em;line-height:1.4}
+.box{border:1px solid #D1D5DB;background:var(--gray);border-radius:3px;padding:.9em 1.2em}
+.box>b{display:block;margin-bottom:.35em;font-size:1.05em}
+.box.org{background:var(--accl);border-color:var(--accb)}.box.org>b{color:var(--acc)}
+.box.red{background:var(--redl);border-color:var(--redb)}.box.red>b{color:var(--red)}
+.box ul{margin:0;padding-left:1.2em}.box li+li{margin-top:.3em}
+.note{font-size:.78em;color:var(--mut)}
+.hero{background:var(--dark);color:#fff;text-align:center;padding:1.1em 1.4em;border-radius:3px}
+.hero small{display:block;color:var(--peach);font-weight:700;font-size:.8em}
+.hero strong{display:block;font-size:1.45em;line-height:1.3;margin:.15em 0}
+.hero span{display:block;color:var(--peach);font-size:.85em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:.9em}
+.cards>div{background:var(--zb);border:1px solid var(--line);border-radius:3px;padding:1em 1.1em}
+.cards i{display:block;font-style:normal;font-weight:800;font-size:1.6em;color:var(--acc);line-height:1.1}
+.cards b{display:block;margin:.3em 0 .25em;font-size:1.05em}
+.cards p{color:#374151;font-size:.92em}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.7em}
+.flow>div{background:var(--dark);color:#fff;text-align:center;padding:.8em .5em;border-radius:3px;position:relative}
+.flow>div.acc{background:var(--acc)}
+.flow b{display:block}.flow span{display:block;font-size:.8em;opacity:.85}
+.flow>div:not(:last-child)::after{content:"▶";position:absolute;right:-.62em;top:50%;transform:translateY(-50%);color:var(--dark);font-size:.65em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em}
+.lead{font-size:.98em;background:var(--gray);border-left:.3em solid var(--acc);padding:.4em .9em;border-radius:4px}
+.lead b{color:var(--acc)}
+.sec{font-size:.88em;font-weight:800;color:var(--acc);margin:0}
+ul.tight{margin:0;padding-left:1.15em}ul.tight li+li{margin-top:.22em}
+ol.tight{margin:0;padding-left:1.3em}ol.tight li+li{margin-top:.22em}
+.goal{background:var(--accl);border:1px solid var(--accb);border-radius:4px;padding:.45em .9em;line-height:1.45}
+.goal b{color:var(--acc)}
+.sample{background:#FFF8DB;border:1px solid #F2C94C;border-radius:4px;padding:.45em .9em;font-size:.92em}
+.sample b{color:var(--acc)}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.5em;padding:.5em 1em;background:rgba(255,255,255,.95);border-top:1px solid var(--line);font-size:14px;z-index:5}
+#bar .sp{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--mut)}
+#cnt{font-variant-numeric:tabular-nums;min-width:5.5em;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);z-index:6;transition:width .25s}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:.35em .9em;min-height:40px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ov{position:fixed;inset:0;background:#fff;z-index:10;overflow:auto;padding:2em 4vw 4em;display:none}
+.ov.on{display:block}.ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(16em,1fr));gap:.5em;margin-top:1em}
+.ov .g button{text-align:left;min-height:44px}.ov small{color:var(--mut);margin-right:.5em}
+.ov .x{position:fixed;top:1em;right:1.5em}
+@media(max-width:700px){
+  h2{font-size:1.35em}
+  .in>.pttl{font-size:1.26em}
+  .in>header{padding-right:0;padding-top:2.4em}
+  .slide-meta{top:1.1vh;right:4vw}
+  .cover .cv-logo{height:1.5em}
+  .cover h1{font-size:2em}
+  .grid2,.grid3,.cards,.flow{grid-template-columns:1fr!important}
+  .flow>div::after{display:none}
+  #bar{font-size:12px;gap:.25em;padding:.35em .45em}
+  #bar button{padding:.3em .45em;min-height:34px}
+  #cnt{min-width:3.2em}
+  table.compact{font-size:.8em}
+}
+@media (max-height:820px) and (min-width:701px){.body{zoom:.9}}
+@page{size:A4 landscape;margin:0}
+@media print{
+html,body{height:auto;overflow:visible;font-size:16pt}
+.body{zoom:1!important}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#deck{display:block;height:auto;overflow:visible}
+.slide{height:210mm;overflow:hidden;padding:6mm 6mm;break-after:page;page-break-after:always}
+.slide:last-child{break-after:auto;page-break-after:auto}
+.in{min-height:0;height:100%;padding:8mm 10mm;box-shadow:none}
+#bar,#prog,.ov{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<main id="deck">
+
+<section class="slide cover" data-t="표지 — AI 서비스 기획 첫걸음">
+  <div class="in">
+    <img class="cv-logo" src="./img/logo/sjcu_footer-logo.png" alt="세종사이버대학교">
+    <p class="kick">샘플 온라인 강의 · AI 서비스 기획 · 1강</p>
+    <h1>아이디어를 한 장 기획서로</h1>
+    <p class="tag">만들기 전에, 누구의 어떤 문제를 풀지 먼저 정합니다</p>
+    <p class="cv-quote">“기능부터 적으면 서비스가 커지고, 문제부터 적으면 서비스가 선명해진다”</p>
+    <p class="org">세종사이버대학교 박희순 · 샘플 교안</p>
+  </div>
+</section>
+
+<section class="slide" data-t="오늘의 흐름">
+  <div class="in">
+    <header><h2>오늘의 흐름</h2></header>
+    <div class="body">
+      <p class="lead">오늘은 코드를 짜지 않습니다. <b>한 장 기획서</b>를 채울 순서만 익힙니다.</p>
+      <div class="cards">
+        <div><i>01</i><b>문제</b><p>누구의 어떤 불편인가</p></div>
+        <div><i>02</i><b>범위</b><p>이번에 할 일과 미룰 일</p></div>
+        <div><i>03</i><b>근거</b><p>AI 답이 기대는 자료</p></div>
+        <div><i>04</i><b>확인</b><p>사람이 볼 지점과 성공 기준</p></div>
+      </div>
+      <div class="hero"><strong>오늘의 결과물 — 가상 사례 한 장 기획서</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="학습 목표">
+  <div class="in">
+    <header><span class="chip">목표</span><h2>학습 목표</h2></header>
+    <div class="body">
+      <div class="grid2">
+        <div class="box org"><b>이 강의가 끝나면</b>
+          <ul class="tight">
+            <li>AI 서비스 기획이 무엇인지 말할 수 있다</li>
+            <li>문제를 한 줄로 적을 수 있다</li>
+            <li>할 일과 미룰 일을 나눌 수 있다</li>
+            <li>한 장 기획서의 칸을 채울 수 있다</li>
+          </ul>
+        </div>
+        <div class="box"><b>이 강의에서 다루지 않는 것</b>
+          <ul class="tight">
+            <li>모델 학습과 코드 작성</li>
+            <li>화면 디자인 완성</li>
+            <li>실제 서비스 배포</li>
+            <li>비용·성능의 측정값</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">측정하지 않은 효과는 숫자로 말하지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="AI 서비스 기획이란">
+  <div class="in">
+    <header><span class="chip">개념</span><h2>AI 서비스 기획이란</h2></header>
+    <div class="body">
+      <p class="lead">AI 서비스 기획은 <b>누구에게, 어떤 도움을, 어떤 근거로, 어디까지</b> 줄지 정하는 일입니다.</p>
+      <table class="compact">
+        <thead><tr><th>칸</th><th>질문</th><th>적는 내용</th></tr></thead>
+        <tbody>
+          <tr><td>문제</td><td>무엇이 불편한가?</td><td>사용자가 지금 반복하는 일</td></tr>
+          <tr><td>사용자</td><td>누가 쓰는가?</td><td>한 사람과 그 장면</td></tr>
+          <tr><td>도움</td><td>무엇이 나아지는가?</td><td>쓰기 전과 후의 차이</td></tr>
+          <tr><td>근거</td><td>답은 어디에 기대는가?</td><td>문서, 규정, 기존 안내</td></tr>
+          <tr><td>범위</td><td>어디까지 하는가?</td><td>할 일, 미룰 일, 사람이 할 일</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="기획이 먼저인 이유">
+  <div class="in">
+    <header><span class="chip">개념</span><h2>기획이 먼저인 이유</h2></header>
+    <div class="body">
+      <div class="grid2">
+        <div class="box red"><b>기능부터 시작하면</b>
+          <ul class="tight">
+            <li>채팅창은 있는데 누구 일인지는 없다</li>
+            <li>답이 그럴듯해도 근거가 없다</li>
+            <li>나중에 범위를 줄이기 어렵다</li>
+          </ul>
+        </div>
+        <div class="box org"><b>문제부터 시작하면</b>
+          <ul class="tight">
+            <li>필요한 기능만 남는다</li>
+            <li>어떤 자료를 연결할지 보인다</li>
+            <li>사람이 확인할 지점이 먼저 정해진다</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hero"><strong>AI를 붙이기 전에, 붙일 자리를 정합니다</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="가상 사례 — 수강 문의 안내">
+  <div class="in">
+    <header><span class="chip">사례</span><h2>가상 사례 — 수강 문의 안내</h2></header>
+    <div class="body">
+      <p class="sample"><b>가상 사례</b> — 실제 학과 데이터가 아닙니다. 오늘 실습은 이 장면으로만 진행합니다.</p>
+      <div class="box org"><b>장면</b>
+        <p>학과 사무실에 수강 문의가 반복해서 들어옵니다. 담당자는 같은 안내문을 여러 번 찾아 답합니다. 학생은 마감과 제출 서류를 헷갈립니다.</p>
+      </div>
+      <div class="grid3">
+        <div class="box"><b>반복되는 질문</b><p>신청 기간, 제출 서류, 문의 창구</p></div>
+        <div class="box"><b>지금 하는 일</b><p>안내문 검색, 메일 회신, 전화 안내</p></div>
+        <div class="box red"><b>아직 정하지 않은 것</b><p>어떤 질문에만 답할지, 누가 최종 확인할지</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="문제 정의 한 줄">
+  <div class="in">
+    <header><span class="chip">문제</span><h2>문제 정의 한 줄</h2></header>
+    <div class="body">
+      <p class="lead">문제는 <b>사용자 + 장면 + 불편</b>으로 한 줄에 적습니다.</p>
+      <table class="compact">
+        <thead><tr><th>구분</th><th>문장</th></tr></thead>
+        <tbody>
+          <tr><td>흐린 문장</td><td>AI 챗봇을 만들고 싶다</td></tr>
+          <tr><td>기능 문장</td><td>질문에 자동으로 답하는 화면이 필요하다</td></tr>
+          <tr><td>문제 문장</td><td>수강 신청 기간에 학생이 마감과 제출 서류를 안내문에서 바로 찾지 못한다</td></tr>
+        </tbody>
+      </table>
+      <div class="goal"><b>점검</b> — 이 문장에 서비스 이름이나 모델 이름이 들어가 있으면, 아직 문제로 적히지 않은 상태입니다.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="사용자와 사용 장면">
+  <div class="in">
+    <header><span class="chip">사용자</span><h2>사용자와 사용 장면</h2></header>
+    <div class="body">
+      <p class="lead">사용자는 한 명으로 좁힙니다. 장면은 <b>언제, 어디서, 무엇을 하려다</b>로 적습니다.</p>
+      <div class="grid2">
+        <div class="box org"><b>주 사용자</b>
+          <ul class="tight">
+            <li>수강 신청을 앞둔 재학생</li>
+            <li>목표: 마감 전에 필요 서류를 확인한다</li>
+            <li>지금 방법: 학과 공지와 사무실 문의</li>
+          </ul>
+        </div>
+        <div class="box"><b>함께 보는 사람</b>
+          <ul class="tight">
+            <li>학과 사무실 담당자</li>
+            <li>목표: 같은 질문에 같은 기준으로 답한다</li>
+            <li>역할: AI 초안을 확인하고 예외를 처리한다</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">사용자가 둘이면 화면과 말투가 갈라집니다. 오늘은 학생을 주 사용자로 둡니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="가치 제안">
+  <div class="in">
+    <header><span class="chip">도움</span><h2>가치 제안</h2></header>
+    <div class="body">
+      <p class="lead">가치 제안은 <b>쓰기 전</b>과 <b>쓴 뒤</b>의 차이입니다.</p>
+      <table class="compact">
+        <thead><tr><th></th><th>쓰기 전</th><th>쓴 뒤</th></tr></thead>
+        <tbody>
+          <tr><td>학생</td><td>공지 여러 개를 열어 마감과 서류를 찾는다</td><td>질문하면 해당 안내 문장과 출처를 받는다</td></tr>
+          <tr><td>담당자</td><td>같은 문의를 반복해서 찾아 답한다</td><td>반복 문의는 초안을 확인하고, 예외만 직접 답한다</td></tr>
+        </tbody>
+      </table>
+      <div class="hero"><strong>도움의 핵심 — 답을 대신 내는 일이 아니라, 안내 근거를 바로 찾게 하는 일</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="기능 범위 — 할 일 · 미룰 일 · 사람 일">
+  <div class="in">
+    <header><span class="chip">범위</span><h2>기능 범위 — 할 일 · 미룰 일 · 사람 일</h2></header>
+    <div class="body">
+      <div class="grid3">
+        <div class="box org"><b>이번에 할 일</b>
+          <ul class="tight">
+            <li>수강 안내 질문에 답한다</li>
+            <li>답 옆에 안내문 출처를 붙인다</li>
+            <li>모르면 담당자 문의로 넘긴다</li>
+          </ul>
+        </div>
+        <div class="box"><b>다음에 미룰 일</b>
+          <ul class="tight">
+            <li>수강 신청 대행</li>
+            <li>성적·개인 기록 조회</li>
+            <li>여러 학과 통합 안내</li>
+          </ul>
+        </div>
+        <div class="box red"><b>사람이 할 일</b>
+          <ul class="tight">
+            <li>안내문 개정 반영</li>
+            <li>예외 민원 판단</li>
+            <li>최종 회신 승인</li>
+          </ul>
+        </div>
+      </div>
+      <div class="goal"><b>범위 문장</b> — 이 서비스는 공개된 수강 안내만 찾아 보여 주고, 신청과 예외 판단은 사람이 합니다.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="데이터와 답의 근거">
+  <div class="in">
+    <header><span class="chip">근거</span><h2>데이터와 답의 근거</h2></header>
+    <div class="body">
+      <p class="lead">AI 답은 <b>연결한 자료</b>만큼만 믿을 수 있습니다. 자료가 없으면 모른다고 말하게 합니다.</p>
+      <table class="compact">
+        <thead><tr><th>자료</th><th>쓰는 이유</th><th>주의</th></tr></thead>
+        <tbody>
+          <tr><td>수강 안내문</td><td>기간·서류·절차의 기준</td><td>개정일과 담당 부서를 함께 둔다</td></tr>
+          <tr><td>자주 묻는 질문</td><td>반복 문의의 표현을 맞춘다</td><td>안내문과 다르면 안내문이 우선이다</td></tr>
+          <tr><td>문의 창구 안내</td><td>범위 밖 질문을 넘긴다</td><td>개인 연락처는 넣지 않는다</td></tr>
+        </tbody>
+      </table>
+      <div class="box red"><b>넣지 않는 자료</b> — 학생 개인정보, 상담 기록, 내부 결재 문서. 가상 실습에서도 실제 명단은 쓰지 않습니다.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="화면 흐름">
+  <div class="in">
+    <header><span class="chip">흐름</span><h2>화면 흐름</h2></header>
+    <div class="body">
+      <p class="lead">화면은 다섯 칸이면 충분합니다. 예쁜 화면보다 <b>막히는 지점</b>을 먼저 그립니다.</p>
+      <div class="flow">
+        <div><b>1. 질문</b><span>학생이 한 줄로 묻는다</span></div>
+        <div><b>2. 찾기</b><span>안내문에서 관련 문장을 찾는다</span></div>
+        <div class="acc"><b>3. 답</b><span>짧은 답 + 출처</span></div>
+        <div><b>4. 모름</b><span>근거가 없으면 모른다고 한다</span></div>
+        <div><b>5. 넘김</b><span>담당자 문의 창구를 보여 준다</span></div>
+      </div>
+      <div class="grid2">
+        <div class="box org"><b>답 화면에 꼭 있는 것</b>
+          <ul class="tight">
+            <li>한두 문장 답</li>
+            <li>안내문 이름과 해당 항목</li>
+            <li>확인이 필요한 경우의 표시</li>
+          </ul>
+        </div>
+        <div class="box"><b>답 화면에 없는 것</b>
+          <ul class="tight">
+            <li>출처 없는 단정</li>
+            <li>신청을 대신 처리했다는 말</li>
+            <li>개인 기록을 조회한 결과</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="성공을 재는 기준">
+  <div class="in">
+    <header><span class="chip">기준</span><h2>성공을 재는 기준</h2></header>
+    <div class="body">
+      <p class="lead">성공은 “대화가 자연스럽다”가 아니라, <b>학생이 다음 행동을 할 수 있는가</b>입니다.</p>
+      <table class="compact">
+        <thead><tr><th>기준</th><th>확인 방법</th><th>통과로 보는 상태</th></tr></thead>
+        <tbody>
+          <tr><td>근거</td><td>답마다 출처가 있는가</td><td>안내문 이름과 항목이 보인다</td></tr>
+          <tr><td>범위</td><td>신청 대행을 약속하는가</td><td>조회·안내에서 멈춘다</td></tr>
+          <tr><td>모름</td><td>자료에 없는 질문을 받으면</td><td>모른다고 하고 창구를 안내한다</td></tr>
+          <tr><td>사람</td><td>예외 질문이 오면</td><td>담당자 확인으로 넘긴다</td></tr>
+        </tbody>
+      </table>
+      <p class="note">이 기준은 샘플 점검표입니다. 실제 수치는 써 보기 전에는 적지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="위험과 사람이 확인할 지점">
+  <div class="in">
+    <header><span class="chip">확인</span><h2>위험과 사람이 확인할 지점</h2></header>
+    <div class="body">
+      <div class="grid2">
+        <div class="box red"><b>위험</b>
+          <ul class="tight">
+            <li>지난 학기 안내를 올해 기준으로 말한다</li>
+            <li>없는 마감을 만들어 낸다</li>
+            <li>개인 사정을 묻고 기록한다</li>
+            <li>예외 민원을 일반 안내로 닫는다</li>
+          </ul>
+        </div>
+        <div class="box org"><b>사람이 확인할 지점</b>
+          <ul class="tight">
+            <li>안내문이 바뀐 날</li>
+            <li>출처가 비어 있는 답</li>
+            <li>학생이 이의를 제기한 답</li>
+            <li>범위 밖으로 넘어온 질문</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hero"><strong>되돌리기 어려운 안내는 사람이 보고 내보냅니다</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="실습 — 한 장 기획서">
+  <div class="in">
+    <header><span class="chip">실습</span><h2>실습 — 한 장 기획서</h2></header>
+    <div class="body">
+      <p class="lead">아래 칸을 가상 사례로 채웁니다. 빈칸이 있으면 그 칸이 오늘의 숙제입니다.</p>
+      <table class="compact">
+        <thead><tr><th style="width:22%">칸</th><th>적을 내용</th></tr></thead>
+        <tbody>
+          <tr><td>문제 한 줄</td><td>수강 신청 기간에 학생이 마감과 제출 서류를 안내문에서 바로 찾지 못한다</td></tr>
+          <tr><td>주 사용자</td><td>수강 신청을 앞둔 재학생</td></tr>
+          <tr><td>도움</td><td>질문하면 해당 안내 문장과 출처를 받는다</td></tr>
+          <tr><td>할 일</td><td>공개 안내 검색, 출처 표시, 모르면 창구 안내</td></tr>
+          <tr><td>미룰 일</td><td>신청 대행, 개인 기록 조회, 여러 학과 통합</td></tr>
+          <tr><td>근거 자료</td><td>수강 안내문, 자주 묻는 질문, 문의 창구 안내</td></tr>
+          <tr><td>사람 확인</td><td>안내 개정, 출처 없는 답, 예외 민원</td></tr>
+        </tbody>
+      </table>
+      <p class="note">자기 업무로 바꿔 쓸 때는 가상 이름만 쓰고, 실제 학생 정보는 넣지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="정리와 다음 할 일">
+  <div class="in">
+    <header><span class="chip">정리</span><h2>정리와 다음 할 일</h2></header>
+    <div class="body">
+      <div class="goal"><b>오늘의 한 줄</b> — AI 서비스는 기능 목록이 아니라, 문제·사용자·범위·근거·확인 지점으로 기획합니다.</div>
+      <ol class="tight">
+        <li>문제를 한 줄로 다시 읽는다</li>
+        <li>할 일에서 빠진 기능이 없는지 본다</li>
+        <li>답의 근거 자료 이름을 적는다</li>
+        <li>사람이 확인할 지점 세 가지를 남긴다</li>
+      </ol>
+      <div class="hero"><small>샘플 강의</small><strong>한 장 기획서가 있으면, 다음 강의에서 화면과 질문을 붙일 수 있습니다</strong></div>
+      <p class="note">과정 홈으로 돌아가려면 아래 H 버튼이나 키보드 H를 누릅니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<nav id="bar"><button id="hm" aria-label="목록으로" title="과정 홈으로 (H)">H</button><button id="fst" aria-label="처음으로" title="첫 장으로 (Home)">처음</button><button id="pv" aria-label="이전">◀ 이전</button><span id="cnt"></span><button id="nx" aria-label="다음">다음 ▶</button><span class="sp" id="ttl"></span><button id="ovb">전체 목록</button><button id="fs">전체화면</button></nav>
+<div class="ov" id="ov"><button class="x" id="ovx">닫기 ✕</button><h3>전체 목록</h3><div class="g" id="ovl"></div></div>
+<script>
+{
+const deck=document.getElementById('deck'),sl=[...deck.children],N=sl.length;
+sl.forEach(s=>{const box=s.querySelector('.in');if(!box||box.querySelector('.slide-meta'))return;const meta=document.createElement('div');meta.className='slide-meta';meta.innerHTML='<b>AI 서비스 기획 샘플 강의</b><span>1강 · 아이디어를 한 장 기획서로</span>';box.prepend(meta)});
+const cnt=document.getElementById('cnt'),ttl=document.getElementById('ttl'),prog=document.getElementById('prog');
+let cur=0;const stepOf=new Map();
+const setStep=(s,k)=>{stepOf.set(s,k);s.querySelectorAll('[data-step]').forEach(el=>el.classList.toggle('pending',+el.dataset.step>k))};
+sl.forEach(s=>setStep(s,0));
+let lock=0;
+const go=(i,smooth=true)=>{i=Math.max(0,Math.min(N-1,i));upd(i);clearTimeout(lock);lock=setTimeout(()=>lock=0,700);deck.scrollTo({left:sl[i].offsetLeft,behavior:smooth?'smooth':'auto'})};
+const upd=i=>{if(cur!==i||!sl[i].classList.contains('on'))sl.forEach((s,j)=>s.classList.toggle('on',j===i));cur=i;cnt.textContent=(i+1)+' / '+N;ttl.textContent=sl[i].dataset.t;prog.style.width=((i+1)/N*100)+'%';try{history.replaceState(null,'','#s'+(i+1))}catch(e){}};
+const io=new IntersectionObserver(es=>{if(lock)return;for(const x of es)if(x.isIntersecting&&x.intersectionRatio>.6)upd(sl.indexOf(x.target))},{root:deck,threshold:[.6]});
+sl.forEach(s=>io.observe(s));
+const next=()=>{const s=sl[cur],max=+(s.dataset.steps||0),k=stepOf.get(s)||0;if(k<max)setStep(s,k+1);else go(cur+1)};
+const prev=()=>{const s=sl[cur],k=stepOf.get(s)||0;if(k>0)setStep(s,k-1);else{const p=sl[cur-1];if(p)setStep(p,+(p.dataset.steps||0));go(cur-1)}};
+const toIndex=()=>{location.href='index.html'};
+document.getElementById('hm').onclick=toIndex;
+document.getElementById('fst').onclick=()=>go(0);
+document.getElementById('pv').onclick=prev;
+document.getElementById('nx').onclick=next;
+document.addEventListener('keydown',ev=>{
+ const ov=document.getElementById('ov');
+ if(ev.key==='Escape'){ov.classList.remove('on');return}
+ if(ov.classList.contains('on'))return;
+ if((ev.key===' '||ev.key==='Enter')&&ev.target.closest('button'))return;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(ev.key)){ev.preventDefault();next()}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(ev.key)){ev.preventDefault();prev()}
+ else if(ev.key==='Home'){ev.preventDefault();go(0)}
+ else if(ev.key==='h'||ev.key==='H'||ev.key==='ㅗ'){ev.preventDefault();toIndex()}
+ else if(ev.key==='End'){ev.preventDefault();go(N-1)}
+ else if(ev.key==='f'||ev.key==='F')fsT();
+});
+const fsT=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.getElementById('fs').onclick=fsT;
+const esc=t=>t.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+document.getElementById('ovl').innerHTML=sl.map((s,i)=>'<button data-go="'+i+'"><small>'+(i+1)+'</small>'+esc(s.dataset.t)+'</button>').join('');
+document.getElementById('ovl').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b){document.getElementById('ov').classList.remove('on');go(+b.dataset.go)}});
+document.getElementById('ovb').onclick=()=>document.getElementById('ov').classList.add('on');
+document.getElementById('ovx').onclick=()=>document.getElementById('ov').classList.remove('on');
+const m=/^#s(\d+)$/.exec(location.hash);const st=m?(+m[1]-1):0;
+requestAnimationFrame(()=>{go(st,false);upd(Math.max(0,Math.min(N-1,st)))});
+const fitBody=()=>{
+ if(innerWidth<=700)return;
+ const bds=[...document.querySelectorAll('.slide .body')];
+ const setZ=z=>bds.forEach(b=>{b.style.zoom=z>=0.999?'':z});
+ for(let z=1;z>=0.7;z-=0.01){
+  setZ(z); let over=0;
+  sl.forEach(s=>{const ins=s.querySelector('.in'); over=Math.max(over,s.scrollHeight-s.clientHeight,ins?ins.scrollHeight-ins.clientHeight:0)});
+  if(over<=1)break;
+ }
+};
+fitBody();
+addEventListener('load',fitBody);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBody);
+addEventListener('resize',()=>{go(cur,false);fitBody()});
+addEventListener('beforeprint',()=>document.querySelectorAll('.slide .body').forEach(b=>{b.style.zoom=''}));
+addEventListener('afterprint',fitBody);
+}
+</script>
+</body>
+</html>
