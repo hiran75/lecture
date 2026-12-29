@@ -465,15 +465,18 @@ figure img{max-height:120mm}
 .bye-slide h1{font-size:2.5em;line-height:1.2;margin:.2em 0 .45em}
 .bye-slide .tag{font-size:1.25em;color:var(--peach);margin:0 0 1.4em}
 /* 2026-12-30: 2.1 토큰 강조 · 2.8 쓸 만한 스킬 표 */
-.s7 .hero{margin-top:.5em;padding:.5em 1.1em}
-.s7 .hero strong{font-size:1.06em;line-height:1.35}
-.skillweb .body{font-size:.86em}
-.skillweb table.compact th:nth-child(1){width:19%}
-.skillweb table.compact th:nth-child(2){width:39%}
-.skillweb table.compact th:nth-child(3){width:42%}
-.skillweb table.compact th,.skillweb table.compact td{padding:.42em .7em;line-height:1.4}
-.skillweb table.compact td:first-child{white-space:nowrap;font-family:Consolas,monospace;font-size:.94em}
-.skillweb .note{font-size:.78em;line-height:1.5;margin-top:.5em}
+.s7 .hero{margin-top:.55em;padding:.45em 1.1em}
+.s7 .hero strong{font-size:1.06em;line-height:1.3;margin:.1em 0}
+.s7 .hero span{font-size:.86em;line-height:1.3}
+.s13c .body{font-size:.86em}
+.s13c .lead{font-size:.98em}
+.s13c table.compact th:nth-child(1){width:19%}
+.s13c table.compact th:nth-child(2){width:39%}
+.s13c table.compact th:nth-child(3){width:42%}
+.s13c table.compact th,.s13c table.compact td{padding:.42em .7em;line-height:1.4}
+.s13c table.compact td:first-child{white-space:nowrap;font-family:Consolas,monospace;font-size:.94em}
+.s13c .note{font-size:.78em;line-height:1.5;margin-top:.45em}
+@media(max-width:700px){.s13c table.compact td:first-child{white-space:normal}}
 </style>
 <div id="prog"></div>
 <main id="deck">
@@ -505,7 +508,7 @@ figure img{max-height:120mm}
           <ul class="tight">
             <li>먼저 지침, 그다음 스킬</li>
             <li>지침과 스킬, 무엇이 다른가</li>
-            <li>작성 순서 · 샘플</li>
+            <li>작성 순서 · 샘플 · 공개 스킬</li>
           </ul>
         </div>
         <div class="box" style="padding:.6em 1em"><b>3. AI 업무 시키기</b>
@@ -617,7 +620,7 @@ figure img{max-height:120mm}
           <tr><td>비유</td><td>책상 앞에 붙여둔 근무 수칙</td><td>책장에 꽂아둔 업무 매뉴얼</td></tr>
         </tbody>
       </table>
-      <div class="hero"><strong>지침은 답할 때마다 토큰을 쓴다 — 짧게. 스킬은 이름과 설명만 올라와 있고, 부를 때만 본문을 읽는다 — 토큰이 절약된다.</strong></div>
+      <div class="hero" style="margin-top:.7em"><strong>지침은 답할 때마다 토큰을 씁니다 — 짧게</strong><span>스킬은 이름과 설명 한두 줄만 올라와 있고, 부를 때만 본문을 읽습니다 — 토큰이 절약됩니다</span></div>
     </div>
   </div>
 </section>
@@ -789,11 +792,13 @@ figure img{max-height:120mm}
   </div>
 </section>
 
-<section class="slide skillweb" data-t="2.8 우리가 쓸 만한 스킬 — 웹에서 찾은 것" data-steps="0">
+<section class="slide s13c" data-t="2.8 우리가 쓸 만한 스킬 — 웹에서 찾은 것" data-steps="0">
   <div class="in">
     <header><h2>2. 스킬 작성법</h2></header>
     <h3 class="pttl">2.8 우리가 쓸 만한 스킬 — 웹에서 찾은 것</h3>
     <div class="body">
+      <p class="lead">직접 만들지 않아도, 웹에 공개된 스킬을 찾아 쓸 수 있습니다.</p>
+      <div class="tblwrap">
       <table class="compact">
         <thead><tr><th>스킬</th><th>해 주는 일</th><th>어디서</th></tr></thead>
         <tbody>
@@ -802,12 +807,14 @@ figure img{max-height:120mm}
           <tr><td>xlsx</td><td>엑셀 표·수식·차트</td><td>Anthropic 공식 document-skills</td></tr>
           <tr><td>internal-comms</td><td>사내 공지·소식지·현황 보고를 회사 양식으로</td><td>Anthropic 공식 예제</td></tr>
           <tr><td>email-html-mjml</td><td>HTML 뉴스레터(Outlook·Gmail에서 안 깨지는 메일)</td><td>공개 스킬 framix-team/skill-email-html-mjml ★92</td></tr>
-          <tr><td>email-drafter</td><td>보낸 메일 말투에 맞춘 회신 초안</td><td>공개 스킬(에이전트 스킬 디렉터리)</td></tr>
+          <tr><td>email-drafter</td><td>보낸 메일 말투에 맞춘 회신 초안</td><td>공개 스킬 github/awesome-copilot</td></tr>
           <tr><td>skill-creator</td><td>내 스킬 만들기·고치기·성능 재기</td><td>Anthropic 공식 예제</td></tr>
           <tr><td>Humanizer</td><td>AI 문체 티 빼기</td><td>blader/humanizer ★86k</td></tr>
         </tbody>
       </table>
-      <p class="note">출처 github.com/anthropics/skills ★213k · Apache 2.0, 2026-12-30 확인(★는 변함). 우리 수업에서 직접 써 보지는 않음(검증 전).<br>스킬은 코드처럼 출처를 확인하고 SKILL.md를 읽어 보고 등록 — 2026-12-21~22 skills.sh 가짜 스킬 사건(설치 순위 조작·악성코드) 있음.</p>
+      </div>
+      <p class="note"><b>출처</b> — github.com/anthropics/skills ★213k · Apache 2.0 · 2026-12-30 확인(★는 변함). 우리 수업에서 직접 써 보지는 않았습니다(검증 전).</p>
+      <p class="note"><b>등록 전</b> — 스킬은 코드처럼 출처를 확인하고 SKILL.md를 읽어 본 뒤 등록합니다. 2026-12-21~22 skills.sh 가짜 스킬 사건(설치 순위 조작·악성코드)이 있었습니다.</p>
     </div>
   </div>
 </section>
