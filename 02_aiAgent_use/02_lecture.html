@@ -464,19 +464,7 @@ figure img{max-height:120mm}
 .bye-slide .in{justify-content:center;text-align:left}
 .bye-slide h1{font-size:2.5em;line-height:1.2;margin:.2em 0 .45em}
 .bye-slide .tag{font-size:1.25em;color:var(--peach);margin:0 0 1.4em}
-/* 2026-12-30: 2.1 토큰 강조 · 2.8 쓸 만한 스킬 표 */
-.s7 .hero{margin-top:.55em;padding:.45em 1.1em}
-.s7 .hero strong{font-size:1.06em;line-height:1.3;margin:.1em 0}
-.s7 .hero span{font-size:.86em;line-height:1.3}
-.s13c .body{font-size:.86em}
-.s13c .lead{font-size:.98em}
-.s13c table.compact th:nth-child(1){width:19%}
-.s13c table.compact th:nth-child(2){width:39%}
-.s13c table.compact th:nth-child(3){width:42%}
-.s13c table.compact th,.s13c table.compact td{padding:.42em .7em;line-height:1.4}
-.s13c table.compact td:first-child{white-space:nowrap;font-family:Consolas,monospace;font-size:.94em}
-.s13c .note{font-size:.78em;line-height:1.5;margin-top:.45em}
-@media(max-width:700px){.s13c table.compact td:first-child{white-space:normal}}
+.cover-attend{align-self:flex-start;margin-top:1.1em;font-size:1.05em;padding:.48em 1.25em}
 </style>
 <div id="prog"></div>
 <main id="deck">
@@ -489,6 +477,7 @@ figure img{max-height:120mm}
     <p class="tag">메일 정리와 회신초안을 맡기고, 승인은 내가</p>
     <p class="cv-quote">“매일 아침 8시, 받은편지함은 이미 정리되어 있다”</p>
     <p class="org">세종사이버대학교 박희순 · 2026.12.30</p>
+    <a class="drive-btn cover-attend" href="https://docs.google.com/spreadsheets/d/1XADovXEmDxpGl7S9YvRC4TWgRfvqx5xoGqlzL9EA-i4/edit?gid=21198590#gid=21198590" target="_blank" rel="noopener">참석확인</a>
   </div>
 </section>
 
@@ -508,7 +497,7 @@ figure img{max-height:120mm}
           <ul class="tight">
             <li>먼저 지침, 그다음 스킬</li>
             <li>지침과 스킬, 무엇이 다른가</li>
-            <li>작성 순서 · 샘플 · 공개 스킬</li>
+            <li>작성 순서 · 샘플</li>
           </ul>
         </div>
         <div class="box" style="padding:.6em 1em"><b>3. AI 업무 시키기</b>
@@ -620,7 +609,6 @@ figure img{max-height:120mm}
           <tr><td>비유</td><td>책상 앞에 붙여둔 근무 수칙</td><td>책장에 꽂아둔 업무 매뉴얼</td></tr>
         </tbody>
       </table>
-      <div class="hero" style="margin-top:.7em"><strong>지침은 답할 때마다 토큰을 씁니다 — 짧게</strong><span>스킬은 이름과 설명 한두 줄만 올라와 있고, 부를 때만 본문을 읽습니다 — 토큰이 절약됩니다</span></div>
     </div>
   </div>
 </section>
@@ -788,33 +776,6 @@ figure img{max-height:120mm}
           </li>
         </ol>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide s13c" data-t="2.8 우리가 쓸 만한 스킬 — 웹에서 찾은 것" data-steps="0">
-  <div class="in">
-    <header><h2>2. 스킬 작성법</h2></header>
-    <h3 class="pttl">2.8 우리가 쓸 만한 스킬 — 웹에서 찾은 것</h3>
-    <div class="body">
-      <p class="lead">직접 만들지 않아도, 웹에 공개된 스킬을 찾아 쓸 수 있습니다.</p>
-      <div class="tblwrap">
-      <table class="compact">
-        <thead><tr><th>스킬</th><th>해 주는 일</th><th>어디서</th></tr></thead>
-        <tbody>
-          <tr><td>pptx</td><td>발표자료(PPT) 만들기·읽기·고치기</td><td>Anthropic 공식 document-skills</td></tr>
-          <tr><td>docx</td><td>Word 문서 만들기·고치기</td><td>Anthropic 공식 document-skills</td></tr>
-          <tr><td>xlsx</td><td>엑셀 표·수식·차트</td><td>Anthropic 공식 document-skills</td></tr>
-          <tr><td>internal-comms</td><td>사내 공지·소식지·현황 보고를 회사 양식으로</td><td>Anthropic 공식 예제</td></tr>
-          <tr><td>email-html-mjml</td><td>HTML 뉴스레터(Outlook·Gmail에서 안 깨지는 메일)</td><td>공개 스킬 framix-team/skill-email-html-mjml ★92</td></tr>
-          <tr><td>email-drafter</td><td>보낸 메일 말투에 맞춘 회신 초안</td><td>공개 스킬 github/awesome-copilot</td></tr>
-          <tr><td>skill-creator</td><td>내 스킬 만들기·고치기·성능 재기</td><td>Anthropic 공식 예제</td></tr>
-          <tr><td>Humanizer</td><td>AI 문체 티 빼기</td><td>blader/humanizer ★86k</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p class="note"><b>출처</b> — github.com/anthropics/skills ★213k · Apache 2.0 · 2026-12-30 확인(★는 변함). 우리 수업에서 직접 써 보지는 않았습니다(검증 전).</p>
-      <p class="note"><b>등록 전</b> — 스킬은 코드처럼 출처를 확인하고 SKILL.md를 읽어 본 뒤 등록합니다. 2026-12-21~22 skills.sh 가짜 스킬 사건(설치 순위 조작·악성코드)이 있었습니다.</p>
     </div>
   </div>
 </section>
@@ -990,27 +951,6 @@ figure img{max-height:120mm}
         </tbody>
       </table>
       <div class="quote">다음 주에는 오늘 만든 메일 업무를 바탕으로, 부서 일을 에이전트에게 맡기는 연습을 합니다.</div>
-    </div>
-  </div>
-</section>
-
-<section class="slide attend" data-t="출석 확인 — 출석현황에 이름 넣기" data-steps="0">
-  <div class="in">
-    <header><h2>출석 확인</h2></header>
-    <h3 class="pttl">출석현황에 이름을 넣어 주세요</h3>
-    <div class="body">
-      <div class="attend-row">
-        <a class="attend-qr" href="https://docs.google.com/spreadsheets/d/1jckny2krplRWFemdns7lKJZXWoCTv4KA_-v7BSIhlI4/edit?gid=490601597#gid=490601597" target="_blank" rel="noopener"><img src="./img/qr_attend.png" alt="출석 체크 QR 코드"></a>
-        <div>
-          <p class="attend-lead">QR을 찍거나 아래 바로가기로 들어가 <b>이름</b>을 넣습니다.</p>
-          <ol class="attend-steps">
-            <li>출석현황 시트를 엽니다</li>
-            <li>오늘 날짜 칸에 본인 이름을 넣습니다</li>
-            <li>입력이 끝나면 Zoom 채팅에 <b>출석 완료</b></li>
-          </ol>
-          <a class="drive-btn" href="https://docs.google.com/spreadsheets/d/1jckny2krplRWFemdns7lKJZXWoCTv4KA_-v7BSIhlI4/edit?gid=490601597#gid=490601597" target="_blank" rel="noopener">출석현황 바로가기</a>
-        </div>
-      </div>
     </div>
   </div>
 </section>
