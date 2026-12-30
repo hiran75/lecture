@@ -35,6 +35,7 @@ body{color:var(--ink);font:clamp(16px,min(1.9vw,3.4vh),34px)/1.5 Pretendard,"Mal
 .s7 table.compact{font-size:1.08em}
 .s7 table.compact th,.s7 table.compact td{padding:.85em 1em;line-height:1.5;vertical-align:middle}
 .s7 table.compact td:nth-child(2),.s7 table.compact td:nth-child(3){font-weight:700}
+.s7 td .fy{color:var(--acc);font-weight:800}
 .s8 .body,.s11 .body,.s12 .body{font-size:1.12em}
 .s10 .body,.s13b .body{font-size:1.05em}
 .rule7{margin:.45em 0 0;padding-left:1.3em}
@@ -52,14 +53,6 @@ body{color:var(--ink);font:clamp(16px,min(1.9vw,3.4vh),34px)/1.5 Pretendard,"Mal
 .sample-view .x{position:fixed;top:1.2vh;right:1.4vw;background:#fff;border:0;border-radius:3px;padding:.25em .7em;font:inherit;font-weight:800;cursor:pointer}
 .rule-detail{margin:.2em 0 0;padding-left:1.15em;font-size:.86em;line-height:1.38}
 .rule-detail li{margin:.12em 0}
-.detail-view{position:fixed;inset:0;z-index:40;background:rgba(17,24,39,.9);display:none;overflow:auto;padding:3.2vh 2vw 2vh}
-.detail-view.on{display:block}
-.detail-view .x{position:fixed;top:1.2vh;right:1.4vw;background:#fff;border:0;border-radius:3px;padding:.25em .7em;font:inherit;font-weight:800;cursor:pointer}
-.detail-doc{width:min(1180px,96vw);margin:0 auto;background:#fff;border-radius:6px;padding:1.1em 1.3em 1.3em;line-height:1.45}
-.detail-doc h3{margin:0 0 .55em;font-size:1.15em}
-.detail-doc p{margin:.45em 0 .15em}
-.detail-doc ol,.detail-doc ul{margin:.2em 0 .2em 1.2em;padding:0}
-.detail-doc li{margin:.18em 0}
 .s13 .body{font-size:1.12em}
 
 .chip{display:inline-block;background:var(--dark);color:#fff;font-size:.62em;font-weight:700;padding:.15em .7em;border-radius:3px;margin-bottom:.4em}
@@ -438,7 +431,10 @@ figure img{max-height:120mm}
 .prac-one p{margin:0;line-height:1.38}
 .prac-one a{color:var(--acc);font-weight:800}
 .inchat{display:inline;background:var(--accl);border:1px dashed var(--acc);border-radius:3px;padding:.02em .35em;font-weight:800}
-.drive-btn{display:inline-block;margin:.15em 0 .1em;background:var(--acc);color:#fff;border:0;border-radius:3px;padding:.32em .95em;font:inherit;font-weight:800;text-decoration:none}
+.drive-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.35em;margin:.15em 0 .1em;background:#8B2346;color:#fff;border:0;border-radius:6px;padding:.42em 1.25em;font:inherit;font-weight:800;text-decoration:none;box-shadow:0 2px 0 #641832}
+.drive-btn:hover,.drive-btn:focus-visible{background:#6E1832;outline:3px solid #E7B7C6;outline-offset:2px}
+.btn-center{margin:.85em 0 0;text-align:center}
+.btn-center .drive-btn+.drive-btn{margin-left:.55em}
 .slide.sample-slide .sample-doc>ol>li{break-inside:avoid;margin:.18em 0}
 @media(max-width:700px){
   .slide:not(.cover) .body{font-size:1em}
@@ -464,7 +460,8 @@ figure img{max-height:120mm}
 .bye-slide .in{justify-content:center;text-align:left}
 .bye-slide h1{font-size:2.5em;line-height:1.2;margin:.2em 0 .45em}
 .bye-slide .tag{font-size:1.25em;color:var(--peach);margin:0 0 1.4em}
-.cover-attend{align-self:flex-start;margin-top:1.1em;font-size:1.05em;padding:.48em 1.25em}
+.cover-attend{align-self:flex-start;margin-top:1.1em;min-height:0;background:var(--acc);border:2px solid #fff;border-radius:4px;padding:.42em 1.2em;font-size:1.05em;box-shadow:0 0 0 3px var(--dark),0 0 0 5px #fff}
+.cover-attend:hover,.cover-attend:focus-visible{background:#0B5F59;outline:2px solid #fff;outline-offset:5px}
 </style>
 <div id="prog"></div>
 <main id="deck">
@@ -563,6 +560,7 @@ figure img{max-height:120mm}
           <ul class="tight"><li>같은 미션을 같은 문장으로 1회 시켜 소요시간·개입 횟수·성공 여부 3칸에 적고, 거절·확인 요청 횟수도 센다</li></ul></div>
       </div>
       <div class="hero"><strong>이미 써온 AI 도구가 그 일을 할 수 있다면, 그대로 씁니다</strong></div>
+      <p class="btn-center"><a class="drive-btn" href="https://docs.google.com/document/d/1dLQVrDy9UWKyJIVNq__6JhmA9yHHSnTqYrw33Nz6Chs/edit?tab=t.0" target="_blank" rel="noopener">나에게 맞는 에이전트 알아보기</a></p>
     </div>
   </div>
 </section>
@@ -579,12 +577,12 @@ figure img{max-height:120mm}
         <table class="compact fit7">
           <thead><tr><th style="width:12%">에이전트</th><th style="width:26%">강점</th><th style="width:22%">약점</th><th style="width:18%">연동</th><th style="width:14%">가격</th><th style="width:8%">비고</th></tr></thead>
           <tbody>
-            <tr><td><b>피클</b></td><td>한국어 대리 전화, 국내 생활 업무</td><td>네이버 로그인·쿠팡·코레일·통신사 상담 차단</td><td>전화, 클라우드 브라우저</td><td>무료(하루 한도), 초과 시 이용권</td><td></td></tr>
-            <tr><td><b>젠스파크 슈퍼에이전트</b></td><td>조사·슬라이드·시트·전화를 한곳에서, 여러 에이전트로 팀 구성</td><td>실패한 작업도 크레딧 차감, 전화 1건에 500크레딧</td><td>Slack·텔레그램·카카오톡·라인 등(지역별 제한 가능)</td><td>무료 하루 100크레딧(평생 한도), Plus 월 24.99달러·1만 크레딧</td><td></td></tr>
-            <tr><td><b>클로드 듀엣</b></td><td>아침 브리핑, 메일·일정·문서 정리, 기억·스킬 승계</td><td>전화·문자 불가, 결제 미국만, 사용량 한도 공유</td><td>Gmail·캘린더·드라이브·Slack 등 15,000개+</td><td>클로드 유료 구독 포함(Pro 월 20달러부터)</td><td>거절 높음</td></tr>
-            <tr><td><b>닷츠</b></td><td>챗GPT 맥락 활용, 충실한 자료조사</td><td>확인 요청 많고 느림, 국내 결제는 본인 직접</td><td>올리브영·무신사·NOL·G마켓·컬리·요기요·교보문고·하나투어</td><td>챗GPT 플러스 월 2만 9,000원</td><td></td></tr>
-            <tr><td><b>뮤즈</b></td><td>무료 기능 많음, 인스타 활용, 영상 생성, 카카오페이</td><td>한국어 전화 불가, 복잡한 업무 약함, 사생활 우려</td><td>11번가·무신사/29CM·올리브영·G마켓·쏘카 등 국내 9곳, 메타 SNS</td><td>무료(주간 한도), 유료 월 2만 9,000원부터</td><td>인스타활용 좋음</td></tr>
-            <tr><td><b>그록봇</b></td><td>봇별 역할 분담, 웹앱 배포</td><td>국내 연동 거의 없음, 전화는 미국만</td><td>해외 서비스 중심</td><td>월 30달러 Premium부터</td><td></td></tr>
+            <tr><td><b>피클</b></td><td><b class="fy">한국어 대리 전화</b>, 국내 생활 업무</td><td>네이버 로그인·쿠팡·코레일·통신사 상담 차단</td><td>전화, 클라우드 브라우저</td><td>무료(하루 한도), 초과 시 이용권</td><td></td></tr>
+            <tr><td><b>젠스파크 슈퍼에이전트</b></td><td>조사·슬라이드·시트·전화를 한곳에서, <b class="fy">여러 에이전트로 팀 구성</b></td><td>실패한 작업도 크레딧 차감, 전화 1건에 500크레딧</td><td>Slack·텔레그램·카카오톡·라인 등(지역별 제한 가능)</td><td>무료 하루 100크레딧(평생 한도), Plus 월 24.99달러·1만 크레딧</td><td></td></tr>
+            <tr><td><b>클로드 듀엣</b></td><td>아침 브리핑, 메일·일정·<b class="fy">문서 정리</b>, 기억·스킬 승계</td><td>전화·문자 불가, 결제 미국만, 사용량 한도 공유</td><td>Gmail·캘린더·드라이브·Slack 등 15,000개+</td><td>클로드 유료 구독 포함(Pro 월 20달러부터)</td><td>거절 높음</td></tr>
+            <tr><td><b>닷츠</b></td><td>챗GPT 맥락 활용, <b class="fy">충실한 자료조사</b></td><td>확인 요청 많고 느림, 국내 결제는 본인 직접</td><td>올리브영·무신사·NOL·G마켓·컬리·요기요·교보문고·하나투어</td><td>챗GPT 플러스 월 2만 9,000원</td><td></td></tr>
+            <tr><td><b>뮤즈</b></td><td>무료 기능 많음, <b class="fy">인스타 활용</b>, <b class="fy">영상 생성</b>, 카카오페이</td><td>한국어 전화 불가, 복잡한 업무 약함, 사생활 우려</td><td>11번가·무신사/29CM·올리브영·G마켓·쏘카 등 국내 9곳, 메타 SNS</td><td>무료(주간 한도), 유료 월 2만 9,000원부터</td><td>인스타활용 좋음</td></tr>
+            <tr><td><b>그록봇</b></td><td><b class="fy">웹검색</b>, <b class="fy">봇별 역할 분담</b>, 웹앱 배포</td><td>국내 연동 거의 없음, 전화는 미국만</td><td>해외 서비스 중심</td><td>월 30달러 Premium부터</td><td></td></tr>
           </tbody>
         </table>
       </div>
@@ -605,7 +603,8 @@ figure img{max-height:120mm}
         <tbody>
           <tr><td>읽는 시점</td><td>대화 시작부터 모든 답변에 자동 적용</td><td>요청이 스킬 설명과 맞을 때만 본문을 읽음</td></tr>
           <tr><td>평소 상태</td><td>전문이 항상 올라와 있음</td><td>이름과 설명 한두 줄만 올라와 있음</td></tr>
-          <tr><td>담을 내용</td><td>늘 지켜야 할 원칙(한국어, 결론 먼저, 문체)</td><td>특정 업무의 절차·양식·예시</td></tr>
+          <tr><td>토큰</td><td><b class="fy">토큰 소모가 큼</b></td><td>필요할 때만 토큰을 사용</td></tr>
+          <tr><td>담을 내용</td><td><b class="fy">늘 지켜야 할 원칙</b>(한국어, 결론 먼저, 문체)</td><td><b class="fy">특정 업무의 절차·양식·예시</b></td></tr>
           <tr><td>비유</td><td>책상 앞에 붙여둔 근무 수칙</td><td>책장에 꽂아둔 업무 매뉴얼</td></tr>
         </tbody>
       </table>
@@ -634,6 +633,7 @@ figure img{max-height:120mm}
           </ul>
         </div>
       </div>
+      <p class="btn-center"><a class="drive-btn" href="https://app.notion.com/library/private?spaceId=0ad7ece5e5dd44d1aaa4db08b1a462dc&amp;p=43db663bba3a81c4af12eb222ef8ab4c&amp;pm=s" target="_blank" rel="noopener">지침 샘플보기</a></p>
     </div>
   </div>
 </section>
@@ -671,7 +671,7 @@ figure img{max-height:120mm}
             <li><b>공통이다</b> — 메일 정리에 같은 규칙을 적용한다</li>
             <li><b>사실이 있다</b> — 원문에 없는 내용은 쓰지 않는다</li>
             <li><b>금지가 분명하다</b> — 보내기 전에 나에게 확인받는다</li>
-            <li><b>개인정보를 가린다</b> — 학번·연락처는 요약에 그대로 쓰지 않는다</li>
+            <li><b>기본 보안지침이 있다</b> — 학번·연락처는 요약에 그대로 쓰지 않는다</li>
           </ul>
         </div>
         <div class="box red"><b>나쁜 지침</b>
@@ -734,7 +734,7 @@ figure img{max-height:120mm}
           <li><b>결과 모양</b> — 메일 정리 보고 + 회신초안</li>
         </ol>
       </div>
-      <button type="button" class="sample-btn" id="detailOpen">상세보기</button>
+      <p class="note">해당 스킬 이름 아래 <b>skill.md</b>로 저장됩니다.</p>
     </div>
   </div>
 </section>
@@ -776,6 +776,7 @@ figure img{max-height:120mm}
           </li>
         </ol>
       </div>
+      <p class="btn-center"><a class="drive-btn" href="https://docs.google.com/document/d/1Ex9vR2bKMdjZQ8gmdgy2sfJzOl0NPjMH61TLvOibuI4/edit?tab=t.0" target="_blank" rel="noopener">샘플보기</a><a class="drive-btn" href="https://docs.google.com/document/d/1C4FRcfeYhNZax9yQozE1Yun-EuBHAZ5AhzJ5f5slzEA/edit?tab=t.0" target="_blank" rel="noopener">스킬로 만들기</a></p>
     </div>
   </div>
 </section>
@@ -971,43 +972,6 @@ figure img{max-height:120mm}
   <button type="button" class="x" id="sampleClose">닫기 ✕</button>
   <img src="./img/skill_sample_mail.png" alt="메일회신처리 스킬 샘플">
 </div>
-<div class="detail-view" id="detailView" aria-hidden="true">
-  <button type="button" class="x" id="detailClose">닫기 ✕</button>
-  <div class="detail-doc">
-    <h3>메일회신처리 — 상세</h3>
-    <p><b>이름</b> — 메일회신처리</p>
-    <p><b>언제 쓰나</b> — “메일 회신 처리해줘” · 매일 아침 8시</p>
-    <p><b>단계</b></p>
-    <ul>
-      <li>받은편지함에서 새 메일을 읽고 메일 정리를 한다.</li>
-      <li>메일마다 셋 중 하나로 나눈다.
-        <ul>
-          <li>답신할 일</li>
-          <li>빨리 확인할 일</li>
-          <li>참고</li>
-        </ul>
-      </li>
-      <li>회신이 필요한 메일에는 초안만 붙인다.</li>
-      <li>스팸함에서 잘못 걸린 정상 메일만 골라 이유 한 줄로 적는다.</li>
-      <li>메일 정리 결과와 회신초안을 보고한다.</li>
-    </ul>
-    <p><b>규칙</b></p>
-    <ul>
-      <li>메일정리 공통지침을 그대로 따른다.</li>
-      <li>메일은 옮기거나 삭제하지 않는다.</li>
-      <li>회신초안은 붙이되 발송하지 않는다.</li>
-      <li>원문에 없는 내용은 쓰지 않고, 모르면 확인 필요라고 적는다.</li>
-    </ul>
-    <p><b>결과 모양</b></p>
-    <ul>
-      <li>답신할 일 — 건수, 제목</li>
-      <li>빨리 확인할 일 — 이유 한 줄</li>
-      <li>참고 — 건수만</li>
-      <li>회신초안 — 보내지 않은 제안</li>
-      <li>확인한 범위 — 받은편지함, 확인 기간</li>
-    </ul>
-  </div>
-</div>
 <nav id="bar"><button id="hm" aria-label="목록으로" title="강의 목록으로 (H)">H</button><button id="fst" aria-label="처음으로" title="첫 장으로 (Home)">처음</button><button id="pv" aria-label="이전">◀ 이전</button><span id="cnt"></span><button id="nx" aria-label="다음">다음 ▶</button><span class="sp" id="ttl"></span><button id="ovb">전체 목록</button><button id="fs">전체화면</button></nav>
 <div class="ov" id="ov"><button class="x" id="ovx">닫기 ✕</button><h3>전체 목록</h3><div class="g" id="ovl"></div></div>
 <script>
@@ -1032,12 +996,6 @@ const sampleOpen=document.getElementById('sampleOpen');
 if(sampleOpen)sampleOpen.onclick=()=>{sampleView.classList.add('on');sampleView.setAttribute('aria-hidden','false')};
 document.getElementById('sampleClose').onclick=sampleClose;
 sampleView.onclick=ev=>{if(ev.target===sampleView)sampleClose()};
-const detailView=document.getElementById('detailView');
-const detailClose=()=>{detailView.classList.remove('on');detailView.setAttribute('aria-hidden','true')};
-const detailOpen=()=>{detailView.classList.add('on');detailView.setAttribute('aria-hidden','false')};
-document.getElementById('detailOpen').onclick=detailOpen;
-document.getElementById('detailClose').onclick=detailClose;
-detailView.onclick=ev=>{if(ev.target===detailView)detailClose()};
 const toIndex=()=>{location.href='index.html'};
 document.getElementById('hm').onclick=toIndex;
 document.getElementById('fst').onclick=()=>go(0);
@@ -1045,8 +1003,8 @@ document.getElementById('pv').onclick=prev;
 document.getElementById('nx').onclick=next;
 document.addEventListener('keydown',ev=>{
  const ov=document.getElementById('ov');
- if(ev.key==='Escape'){ov.classList.remove('on');document.querySelectorAll('.shot.big').forEach(f=>f.classList.remove('big'));sampleClose();detailClose();return}
- if(ov.classList.contains('on')||document.getElementById('sampleView').classList.contains('on')||document.getElementById('detailView').classList.contains('on'))return;
+ if(ev.key==='Escape'){ov.classList.remove('on');document.querySelectorAll('.shot.big').forEach(f=>f.classList.remove('big'));sampleClose();return}
+ if(ov.classList.contains('on')||document.getElementById('sampleView').classList.contains('on'))return;
  if((ev.key===' '||ev.key==='Enter')&&ev.target.closest('button'))return;
  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(ev.key)){ev.preventDefault();next()}
  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(ev.key)){ev.preventDefault();prev()}
