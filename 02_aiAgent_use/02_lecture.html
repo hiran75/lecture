@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2주차 AI 에이전트 활용 — 나에게 맞는 에이전트, 메일 업무 자동화</title>
-<meta name="claude:search" content="교직원 대상 AI 에이전트 실무 과정 2주차 강의 슬라이드를 한 장씩 넘겨 보는 발표용 페이지. 화살표 키나 버튼으로 다음 장으로 넘기고 목록에서 원하는 장으로 이동한다. 흰 바탕에 차콜과 청록 포인트의 표·카드·흐름도로 구성된 나에게 맞는 에이전트, 메일 업무 자동화 강의 슬라이드 덱이다.">
+<title>2주차 AI 에이전트 활용 — 나에게 맞는 에이전트와 지침과 스킬 만들기</title>
+<meta name="claude:search" content="교직원 대상 AI 에이전트 실무 과정 2주차 강의 슬라이드를 한 장씩 넘겨 보는 발표용 페이지. 화살표 키나 버튼으로 다음 장으로 넘기고 목록에서 원하는 장으로 이동한다. 흰 바탕에 차콜과 청록 포인트의 표·카드·흐름도로 구성된 나에게 맞는 에이전트와 지침과 스킬 만들기 강의 슬라이드 덱이다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{color-scheme:light;--ink:#1F2933;--mut:#6B7280;--dark:#1F2933;--acc:#0F766E;--accl:#EEF7F6;--accb:#9FCFCA;--gray:#F3F4F6;--zb:#F9FAFB;--line:#E5E7EB;--red:#C62828;--redl:#FDEDED;--redb:#E8A5A5;--peach:#9ED9D3}
@@ -466,11 +466,11 @@ figure img{max-height:120mm}
 <div id="prog"></div>
 <main id="deck">
 
-<section class="slide cover" data-t="표지 — 나에게 맞는 에이전트, 메일 업무 자동화">
+<section class="slide cover" data-t="표지 — 나에게 맞는 에이전트와 지침과 스킬 만들기">
   <div class="in">
     <img class="cv-logo" src="./img/logo/sjcu_footer-logo.png" alt="세종사이버대학교">
     <p class="kick">교직원을 위한 AI 에이전트 실무 과정 · 2주차</p>
-    <h1>나에게 맞는 에이전트, 메일 업무 자동화</h1>
+    <h1>나에게 맞는 에이전트와 지침과 스킬 만들기</h1>
     <p class="tag">메일 정리와 회신초안을 맡기고, 승인은 내가</p>
     <p class="cv-quote">“매일 아침 8시, 받은편지함은 이미 정리되어 있다”</p>
     <p class="org">세종사이버대학교 박희순 · 2026.12.30</p>
@@ -977,7 +977,7 @@ figure img{max-height:120mm}
 <script>
 {
 const deck=document.getElementById('deck'),sl=[...deck.children],N=sl.length;
-sl.forEach(s=>{const box=s.querySelector('.in');if(!box||box.querySelector('.slide-meta'))return;const meta=document.createElement('div');meta.className='slide-meta';meta.innerHTML='<b>교직원을 위한 AI에이전트 활용</b><span>2주차 · 나에게 맞는 에이전트, 메일 업무 자동화</span>';box.prepend(meta)});
+sl.forEach(s=>{const box=s.querySelector('.in');if(!box||box.querySelector('.slide-meta'))return;const meta=document.createElement('div');meta.className='slide-meta';meta.innerHTML='<b>교직원을 위한 AI에이전트 활용</b><span>2주차 · 나에게 맞는 에이전트와 지침과 스킬 만들기</span>';box.prepend(meta)});
 const cnt=document.getElementById('cnt'),ttl=document.getElementById('ttl'),prog=document.getElementById('prog');
 let cur=0;const stepOf=new Map();
 const setStep=(s,k)=>{stepOf.set(s,k);s.querySelectorAll('[data-step]').forEach(el=>el.classList.toggle('pending',+el.dataset.step>k))};
